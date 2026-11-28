@@ -166,6 +166,8 @@ fun FloorSceneView(
     val sceneFrames = remember { intArrayOf(0) }
     val checking = remember { booleanArrayOf(false) }
     val clearLogged = remember { booleanArrayOf(false) }
+    // The skybox last recoloured and the surface colour it was given ([builder:3d-black-sky]).
+    val skyApplied = remember { arrayOfNulls<Any>(2) }
     var drawn by remember { mutableStateOf(false) }
     val window = androidx.compose.ui.platform.LocalView.current.context.findWindow()
     val sceneRect = remember { android.graphics.Rect() }
@@ -286,6 +288,15 @@ fun FloorSceneView(
                         clear = true
                         clearColor = wantClear
                     }
+                }
+                // An opaque SceneView builds its own black skybox ([createEnvironment] with isOpaque), and a skybox paints
+                // over the clear: the 1f04d878 run was still black above the walls. Give that skybox the surface colour.
+                val sky = filamentView.scene?.skybox
+                if (sky != null && (sky !== skyApplied[0] || skyApplied[1] != surfaceNow)) {
+                    sky.setColor(SceneClearColor.skybox(surfaceNow))
+                    if (skyApplied[0] == null) Log.i(PERF_TAG, "skybox set to the surface colour")
+                    skyApplied[0] = sky
+                    skyApplied[1] = surfaceNow
                 }
                 if (draws > 0) {
                     stats.onFrame(nanos)

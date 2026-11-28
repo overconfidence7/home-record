@@ -26,6 +26,12 @@ object SceneClearColor {
         !clear || current == null || current.size != wanted.size ||
             current.indices.any { kotlin.math.abs(current[it] - wanted[it]) > 1e-3 }
 
+    /**
+     * The colour for the scene's skybox, which SceneView makes black for an opaque view and which paints over the clear:
+     * the surface colour as stored, like [forDirectOutput], as Filament's `Skybox.setColor` takes it.
+     */
+    fun skybox(argb: Int): FloatArray = FloatArray(4) { forDirectOutput(argb)[it].toFloat() }
+
     fun linear(argb: Int): DoubleArray = doubleArrayOf(
         toLinear((argb shr 16) and 0xFF),
         toLinear((argb shr 8) and 0xFF),
