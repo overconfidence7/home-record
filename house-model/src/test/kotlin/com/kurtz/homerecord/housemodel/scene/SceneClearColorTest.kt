@@ -53,4 +53,14 @@ class SceneClearColorTest {
         val roundTrip = want.map { it.toFloat().toDouble() }.toDoubleArray()
         org.junit.Assert.assertFalse(SceneClearColor.needsReapply(true, roundTrip, want))
     }
+
+    // AC-C20 [builder:3d-black-sky]: SceneView's opaque view has a black skybox over the clear; it gets the surface colour.
+    @Test
+    fun skyboxTakesTheSurfaceColourAsStored() {
+        val dark = SceneClearColor.skybox(0xFF1D1B20.toInt())
+        org.junit.Assert.assertArrayEquals(floatArrayOf(0x1D / 255f, 0x1B / 255f, 0x20 / 255f, 1f), dark, 1e-6f)
+        val light = SceneClearColor.skybox(0x00F4F3FA)
+        org.junit.Assert.assertEquals(1f, light[3], 0f)
+        org.junit.Assert.assertNotEquals(0f, light[0])
+    }
 }
