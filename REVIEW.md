@@ -4266,3 +4266,74 @@ Walkthrough steps exercised by flows: field-log F01 Pass, field-log F02 Pass, fi
 Not built yet or skipped: handoff variants (no _tour.yaml for handoff)
 
 Tested: 102 device stages, 2371 unit tests, 222 backend tests, coverage 495/495 ACs. Passed: 98. New issues: 3. Critical: 0. Product gaps: n/a (judge entry follows).
+
+## QA judge 2026-11-28 (commit 06e9f8bc)
+
+Judged the suite results for 06e9f8bc (run of 2026-11-29 01:07 UTC, 102 stages, 98 passed). `build` HEAD is ce90df0c; app code changed after this sha only in 49ba115a (the 3D drawn check), so the pictures here are what HEAD shows. The 1f04d878 run was not judged separately; this entry covers both.
+
+Verdict: House Manual: the 3D is finally real: Main and All floors open as the whole house fitted on screen with coloured rooms, windows and readable labels, the room view stands in a corner with two walls and the floor in frame, and "KITCHEN NORTH WALL" now reads the right way round with the pipe on it. Nate would say first that the House tab, the blueprint he opens most, still came up as a bare spinner in the dark and 200% tours, a fifth time after four fixes. / Field Log: every jobsite screen still works and the job's 3D now shows the Hale kitchen as a box on the page and a corner of the room inside it, with no black anywhere. Nate would say first that it is right but bare: a one-room rough-in job with no wall photos is four brown walls, so the handoff's 3D only sells once the crew has photographed the walls.
+
+- [ ] [UI] The House tab is back to a bare spinner in the dark and 200% tours (no hint line, no Edit plan or 3D view, Export PDF greyed: rooms empty and planPending true) while the landscape tour draws the plan. This time the rebuilt-ViewModel cause 884bf2f4 addressed is ruled out: logcat has exactly one "House tab ViewModel built (plan already drawn: false)" per tour process (dark pid 26919 at 00:38:50.890), the tour's wait saw `hm_house_blueprint` 830 ms later (00:38:51.643-.728, 85 ms; 200%: 76 ms), and the shot 1 ms after that shows the spinner. So within one HouseViewModel the state goes from rooms drawn back to rooms empty plus planPending; in HouseViewModel the only paths that do that are the initial state and SelectFloor with no remembered plan, so check whether a SelectFloor (or a second HouseRoute/HouseScreen instance with its own state, e.g. a pane or a saved-state restore) fires right after the first plan arrives. Add the log line on every planPending true transition with its cause [judge:hm-house-tab-spinner-5] - steps: seed, dark theme or font scale 2.0, open the House tab (tour dark / font200) - expected: PRODUCT.md H3 (clean blueprint), ui-standards rule 10 (loading is brief; a loaded screen never goes back to loading) - actual: centred spinner between the floor chips and the layer chips - screenshot: qa-results:latest/house-manual/screenshots/tour-dark-house.png (also tour-font200-house.png; tour-landscape-house.png draws the plan)
+
+Auto entry review:
+- [auto:flow:house-manual:H03-blueprint-room] and [auto:flow:field-log:F10-house-3d]: the failure shots (flow-H03-blueprint-room-step-097-assertCondition-hm_3d_scene_drawn.png, flow-F10-house-3d-step-074-assertCondition-fl_3d_scene_drawn.png) show a correctly drawn room view (corner, two walls, floor, surface-colour sky), so the app's view was right and only the drawn check missed it; the builder's 49ba115a fix to SceneFrameCheck is the right fix. No [judge: flow error] tag needed.
+- [auto:jank:field-log:field-log] 13%: agree with the builder's reading as software-renderer spread (no list code changed; 5-7% in the three previous runs). If the next run is over 10% again, it is not noise.
+
+Fixes checked on this sha: [judge:hm-3d-wall-photo-mirrored] fixed (H09 and H11: "KITCHEN NORTH WALL" upright and left to right; the pipe runs across it in H11); [judge:3d-default-framing] fixed (F10 floor view shows the whole Hale kitchen box with margin; H10 Main and All floors fit the house; room views in H03, H09, H10 and F10 start in a corner with the side wall, the long wall and the floor in frame); [judge:hm-3d-labels-overlap] fixed (All floors: nine labels, none overprinted); [builder:3d-black-sky] fixed (no black in any 3D shot, sky is the surface colour). 3D first frame on the 3,000 sq ft reference house is still 23 s at 10-13 fps on SwiftShader (3d-perf); emulator-only, not refiled.
+
+Seen this run and unchanged from 56adcda2 (only 3D code changed): Home, Floors, Items, Reminders, More and plan editor in dark and 200%; Field Log Clock with crew card, Company, Jobs, Today, More, Schedule, Team in dark and 200%.
+
+### House Manual walkthrough
+
+| Step | Score | Note | Screenshot |
+| --- | --- | --- | --- |
+| H1 | Pass | Onboarding, Home with Add item, Scan data plate, Emergency | qa-results:latest/house-manual/screenshots/tour-font200-home.png |
+| H2 | Pass | Flows pass; plan editor draws in every tour | qa-results:latest/house-manual/screenshots/tour-dark-plan-editor.png |
+| H3 | Clunky | Room 3D now a real corner view (flow failed only on the drawn check, fixed in 49ba115a); House tab spinner in dark and 200% tours | qa-results:latest/house-manual/screenshots/flow-H03-blueprint-room-step-097-assertCondition-hm_3d_scene_drawn.png |
+| H4 | Pass | Item form with make and model | qa-results:latest/house-manual/screenshots/flow-H04-add-item-H04-item-form.png |
+| H5 | Pass | Grouped type picker, items by category and room | qa-results:latest/house-manual/screenshots/flow-H05-add-items-H05-type-picker.png |
+| H6 | Pass | By category, by room, Expired filter | qa-results:latest/house-manual/screenshots/tour-dark-items.png |
+| H7 | Pass | Place on plan, On a wall, Move to room | qa-results:latest/house-manual/screenshots/flow-H07-item-page-H07-place-on-plan.png |
+| H8 | Pass | Warranty shown offline | qa-results:latest/house-manual/screenshots/flow-H08-offline-item-H08-offline-item.png |
+| H9 | Pass | Photo painted on the north wall, upright and readable, corner view | qa-results:latest/house-manual/screenshots/flow-H09-wall-photo-H09-wall-in-3d.png |
+| H10 | Pass | Main fitted with faded basement; All floors stacked with clean labels; kitchen room view with photos on 4 walls | qa-results:latest/house-manual/screenshots/flow-H10-3d-H10-floor-3d.png |
+| H11 | Pass | Pipe drawn across the photographed wall in 3D | qa-results:latest/house-manual/screenshots/flow-H11-overlay-pipe-H11-3d-pipe.png |
+| H12 | Pass | Panel, slot 12 Refrigerator | qa-results:latest/house-manual/screenshots/flow-H12-breaker-panel-H12-breaker-labeled.png |
+| H13 | Pass | Emergency from Home, item and tile | qa-results:latest/house-manual/screenshots/flow-H13-emergency-H13-emergency.png |
+| H14 | Pass | Due now and Upcoming, Done, Snooze, zone | qa-results:latest/house-manual/screenshots/tour-dark-reminders.png |
+| H15 | Pass | Paywall on free, PDF shared with Pro | qa-results:latest/house-manual/screenshots/flow-H15-home-report-H15-report-share.png |
+| H16 | Pass | Backup and restore | qa-results:latest/house-manual/screenshots/flow-H16-backup-restore-H16-restored-items.png |
+| H17 | Pass | Sign in, second phone, edit arrives | qa-results:latest/house-manual/screenshots/flow-H17b-second-phone-H17b-edit-arrived.png |
+| H18 | Pass | File and claim-link imports | qa-results:latest/handoff/screenshots/flow-X02-claim-link-X02-import-done.png |
+| H19 | Clunky | Paywall shows "Can't load prices" with Retry (no RevenueCat key on the runner) | qa-results:latest/house-manual/screenshots/flow-H19-paywall-H19-paywall.png |
+
+Not built yet: none.
+
+### Field Log walkthrough
+
+| Step | Score | Note | Screenshot |
+| --- | --- | --- | --- |
+| F1 | Pass | Welcome, sign in, code, Today | qa-results:latest/field-log/screenshots/tour-font200-today.png |
+| F2 | Pass | Invite code, members | qa-results:latest/field-log/screenshots/tour-dark-team.png |
+| F3 | Pass | Jobs list and overview | qa-results:latest/field-log/screenshots/tour-dark-jobs.png |
+| F4 | Pass | Clock with crew card in every variant | qa-results:latest/field-log/screenshots/tour-dark-clock.png |
+| F5 | Pass | Catalog and unit tests; no flow | qa-results:latest/field-log/crawler/field-log/clock-working-light.png |
+| F6 | Pass | Timesheets flow passes | qa-results:latest/field-log/crawler/field-log/timesheets-week-light.png |
+| F7 | Pass | Markup with version history | qa-results:latest/field-log/screenshots/flow-F07c-markup-F07c-version-history.png |
+| F8 | Pass | Capture and photos by day | qa-results:latest/field-log/screenshots/flow-F08b-capture-photo-F08b-photos-today.png |
+| F9 | Pass | Log sent | qa-results:latest/field-log/screenshots/flow-F09b-log-send-F09b-log-sent.png |
+| F10 | Pass | Job 3D fits the kitchen, room view is a corner with floor, no black; flow failed only on the drawn check (fixed in 49ba115a); behind-the-wall, installed item and handoff pass | qa-results:latest/field-log/screenshots/flow-F10-house-3d-F10-3d.png |
+| F11 | Pass | Task pins on plan and PDF | qa-results:latest/field-log/screenshots/flow-F11b-task-pin-F11b-house-pin.png |
+| F12 | Pass | Signed change order | qa-results:latest/field-log/screenshots/flow-F12-change-order-F12-change-order-signed.png |
+| F13 | Pass | Week view, Tomorrow on Today | qa-results:latest/field-log/screenshots/tour-dark-schedule.png |
+| F14 | Pass | Receipt and materials by job | qa-results:latest/field-log/screenshots/flow-F14-materials-F14-materials-list.png |
+| F15 | Pass | Job summaries and photo reports | qa-results:latest/field-log/screenshots/flow-F15-reports-F15-job-summaries.png |
+| F16 | Pass | Saved here, then synced | qa-results:latest/field-log/screenshots/flow-F16-offline-F16-offline-synced.png |
+| F17 | Pass | Trial and lapsed plan | qa-results:latest/field-log/screenshots/flow-F17-trial-expiry-F17-plan-lapsed.png |
+| F18 | Pass | Every More screen opens | qa-results:latest/field-log/screenshots/tour-dark-more.png |
+
+Not built yet: none.
+
+Coverage note: the auto entry reports coverage 495/495 ACs; no ticked task is without tests or flows.
+
+Judged: 42 screenshots (10 3D flow shots opened full size with 2 crops, 30 portrait tour shots in two contact sheets, the landscape House tab), 37 walkthrough steps. New issues: 1. Product gaps: 0.
