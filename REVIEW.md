@@ -4349,3 +4349,73 @@ Walkthrough steps exercised by flows: field-log F01 Pass, field-log F02 Pass, fi
 Not built yet or skipped: handoff variants (no _tour.yaml for handoff)
 
 Tested: 102 device stages, 2374 unit tests, 222 backend tests, coverage 495/495 ACs. Passed: 100. New issues: 1. Critical: 0. Product gaps: n/a (judge entry follows).
+
+## QA judge 2026-11-29 (commit e7eb1199)
+
+Judged the suite results for e7eb1199 (run of 2026-11-29 06:06 UTC, 102 stages, 100 passed; every H and F flow passed). `build` HEAD is 49c862ca; app code is unchanged after this sha (1542f6b0 touched an androidTest only), so these pictures are what HEAD shows.
+
+Verdict: House Manual: for the first time every walkthrough flow passes and the House tab draws the blueprint in the dark, 200% and landscape tours, so the record of the house is there end to end, 3D included. Nate would say first that every date he types shows back as "2026-11-29" in the form while the rest of the app says "Nov 29, 2026", and that the paywall on this runner still can't show a price. / Field Log: all 29 jobsite flows pass, from clock-in through the signed change order and the handoff the homeowner imports. Nate would say first that it is right but plain: the seeded one-room Hale kitchen with no wall photos gives a handoff of "Rooms 1" and a brown box in 3D, and the receipt and task forms show machine dates ("2026-11-29", "2026-10-25").
+
+- [ ] [Minor] The shared `DateField` shows the picked date as raw ISO in every form of both apps: New receipt "Date 2026-11-29", Edit task "Due 2026-10-25"; the same field backs the item form (Manufactured, Purchased, In service on), Add reminder (Due), and job start and end, while every read-only screen says "Nov 29, 2026" [judge:date-field-iso] - steps: Field Log More > Materials and receipts > Add receipt (F14), or any task with a due date; House Manual Add item, pick Purchased on - expected: ui-standards rule 22 (formatted values), docs/voice.md (plain wording), the medium-date format used on Items, Reminders and Home - actual: `OutlinedTextField(value = isoDate.orEmpty())` in core-ui Forms.kt `DateField` prints yyyy-MM-dd; keep storing ISO, format only the shown value - screenshot: qa-results:latest/field-log/screenshots/flow-F14-materials-F14-receipt-form.png (also qa-results:latest/field-log/crawler/field-log/task-form-pinned-landscape.png)
+
+Auto entry review:
+- [auto:instrumented:field-log:field-log] (1 of 27 failing): the builder's reading in 1542f6b0 (the scan acceptance test closed Room while the FilesViewModel still had a read in flight) is a test teardown race; agree no app change was needed. Not a flow, so no [judge: flow error] tag.
+
+Fixes checked on this sha: [judge:hm-house-tab-spinner-5] fixed (tour-dark-house.png and tour-font200-house.png both show the blueprint with dimensions, hint line, layer chips, Edit plan and 3D view; landscape too). [auto:flow:house-manual:H03-blueprint-room] and [auto:flow:field-log:F10-house-3d] fixed (both pass; room views are corner views with floor, no black). Field Log jank 3% (06e9f8bc's 13% was spread, as read last run).
+
+Seen this run and unchanged from 06e9f8bc: Home, Floors, Items, Reminders, More, plan editor; 3D floor, all floors and room views; breaker panel; emergency; backup; sign-in, share and claim link; Field Log Today, Jobs, Clock with crew card, Schedule, Team, Company, More, log, markup, capture, change order, handoff. Paywalls in H15, H17, H18b, H19 and F17 show "Can't load prices right now" with Retry (no RevenueCat key on the runner; Needs Nate per docs/billing.md, not refiled).
+
+### House Manual walkthrough
+
+| Step | Score | Note | Screenshot |
+| --- | --- | --- | --- |
+| H1 | Pass | Onboarding, Home with Add item, Scan data plate, Emergency | qa-results:latest/house-manual/screenshots/flow-H01-onboarding-H01-home-after-onboarding.png |
+| H2 | Pass | Rooms drawn, shape edit, stairs; plan editor in every tour | qa-results:latest/house-manual/screenshots/flow-H02b-shape-doors-stairs-H02b-stairs.png |
+| H3 | Pass | Blueprint in all tours (spinner gone), room page, layers, room 3D corner view | qa-results:latest/house-manual/screenshots/tour-dark-house.png |
+| H4 | Pass | Item form with make and model (dates would show ISO, [judge:date-field-iso]) | qa-results:latest/house-manual/screenshots/flow-H04-add-item-H04-item-form.png |
+| H5 | Pass | Type picker with search, items by category and room | qa-results:latest/house-manual/screenshots/flow-H05-add-items-H05-type-picker.png |
+| H6 | Pass | By category, by room, Expired filter | qa-results:latest/house-manual/screenshots/flow-H06-items-H06-items-expired.png |
+| H7 | Pass | Place on plan, on a wall, move to room, item reminder | qa-results:latest/house-manual/screenshots/flow-H07-item-page-H07-placed.png |
+| H8 | Pass | Item readable offline | qa-results:latest/house-manual/screenshots/flow-H08-offline-item-H08-offline-item.png |
+| H9 | Pass | Wall outline and photo painted on the north wall, upright | qa-results:latest/house-manual/screenshots/flow-H09-wall-photo-H09-wall-in-3d.png |
+| H10 | Pass | Floor, all floors and kitchen 3D | qa-results:latest/house-manual/screenshots/flow-H10-3d-H10-all-floors-3d.png |
+| H11 | Pass | Pipe on wall photo, blueprint and 3D; search finds it | qa-results:latest/house-manual/screenshots/flow-H11-overlay-pipe-H11-3d-pipe.png |
+| H12 | Pass | Panel, slot 12 Refrigerator, breaker search, mapping | qa-results:latest/house-manual/screenshots/flow-H12-breaker-panel-H12-breaker-labeled.png |
+| H13 | Pass | Emergency from Home, item and tile | qa-results:latest/house-manual/screenshots/flow-H13-emergency-H13-emergency.png |
+| H14 | Pass | Due now and Upcoming, Done, zone | qa-results:latest/house-manual/screenshots/flow-H14-reminders-H14-reminders-done.png |
+| H15 | Pass | Paywall on free, PDF shared | qa-results:latest/house-manual/screenshots/flow-H15-home-report-H15-report-share.png |
+| H16 | Pass | Backup, wrong passphrase, restore | qa-results:latest/house-manual/screenshots/flow-H16-backup-restore-H16-restored-house.png |
+| H17 | Pass | Sign in, second phone, edit arrives | qa-results:latest/house-manual/screenshots/flow-H17b-second-phone-H17b-edit-arrived.png |
+| H18 | Pass | File and claim-link imports | qa-results:latest/handoff/screenshots/flow-X02-claim-link-X02-house-after-claim.png |
+| H19 | Clunky | Paywall shows "Can't load prices" with Retry (no RevenueCat key on the runner) | qa-results:latest/house-manual/screenshots/flow-H19-paywall-H19-paywall.png |
+
+Not built yet: none.
+
+### Field Log walkthrough
+
+| Step | Score | Note | Screenshot |
+| --- | --- | --- | --- |
+| F1 | Pass | Welcome, sign in, code, empty Today with Add a job | qa-results:latest/field-log/screenshots/flow-F01-welcome-F01-today-empty.png |
+| F2 | Pass | Invite code, lead, remove | qa-results:latest/field-log/screenshots/flow-F02-invite-join-F02-team-lead.png |
+| F3 | Pass | Jobs list and overview | qa-results:latest/field-log/screenshots/flow-F03-jobs-F03-job-overview.png |
+| F4 | Pass | Clock with crew card in every variant | qa-results:latest/field-log/screenshots/tour-dark-clock.png |
+| F5 | Pass | Catalog and unit tests; no flow | qa-results:latest/field-log/crawler/field-log/today-crew-out-landscape.png |
+| F6 | Pass | Timesheets flow passes | qa-results:latest/field-log/screenshots/flow-F09-daily-log-F09-daily-log-reports-delay.png |
+| F7 | Pass | Markup with version history | qa-results:latest/field-log/screenshots/flow-F07c-markup-F07c-version-history.png |
+| F8 | Pass | Capture, photos by day, gallery link | qa-results:latest/field-log/screenshots/flow-F08b-capture-photo-F08b-photos-today.png |
+| F9 | Pass | Log with weather and delay, sent, changed since sent | qa-results:latest/field-log/screenshots/flow-F09b-log-send-F09b-log-sent.png |
+| F10 | Pass | Job 3D, behind the wall, installed item, handoff sent | qa-results:latest/field-log/screenshots/flow-F10-house-3d-F10-3d.png |
+| F11 | Pass | Task pin on plan and file | qa-results:latest/field-log/screenshots/flow-F11b-task-pin-F11b-house-pin.png |
+| F12 | Pass | Signed change order, share, duplicate | qa-results:latest/field-log/screenshots/flow-F12-change-order-F12-change-order-signed.png |
+| F13 | Pass | Week view, conflict, Tomorrow on Today | qa-results:latest/field-log/screenshots/flow-F13-schedule-F13-schedule-conflict.png |
+| F14 | Pass | Receipt and materials by job (form date ISO, [judge:date-field-iso]) | qa-results:latest/field-log/screenshots/flow-F14-materials-F14-materials-list.png |
+| F15 | Pass | Hours, photo reports, job summaries | qa-results:latest/field-log/screenshots/flow-F15-reports-F15-job-summaries.png |
+| F16 | Pass | Saved here, then synced | qa-results:latest/field-log/screenshots/flow-F16-offline-F16-offline-synced.png |
+| F17 | Pass | Trial and lapsed plan (prices not loaded on the runner) | qa-results:latest/field-log/screenshots/flow-F17-trial-expiry-F17-plan-lapsed.png |
+| F18 | Pass | Every More screen opens | qa-results:latest/field-log/screenshots/flow-F18-more-F18-settings.png |
+
+Not built yet: none.
+
+Coverage note: the auto entry reports coverage 495/495 ACs; no ticked task is without tests or flows.
+
+Judged: 268 screenshots (186 flow shots and 30 portrait tour shots in contact sheets, 4 handoff, 48 crawler shots sampled across font200 and landscape), 37 walkthrough steps. New issues: 1. Product gaps: 0.
