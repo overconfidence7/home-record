@@ -89,4 +89,24 @@ class SceneFrameCheckTest {
         assertThat(SceneFrameCheck.check(frame(litCream to 700, litFloor to 300), 0xFFF4F3FA.toInt()).drawn).isTrue()
         assertThat(SceneFrameCheck.check(frame(litCream to 700, litFloor to 300), 0xFF1D1B20.toInt()).drawn).isTrue()
     }
+
+    // [auto:flow:field-log:F10-house-3d] on 06e9f8bc: standing in the kitchen from a corner, the lit wall (887553) filled
+    // the whole middle of the view and the floor (817568) was within a step of it; nothing stood out, so the tag never came.
+    @AcceptanceCriterion("AC-C20")
+    @Test fun oneWallFillingTheViewIsDrawn() {
+        val lightSurface = 0xFFF4F3FA.toInt()
+        val darkSurface = 0xFF1D1B20.toInt()
+        val litWall = 0xFF887553.toInt()
+        val litFloor = 0xFF817568.toInt()
+        assertThat(SceneFrameCheck.check(frame(litWall to 1000), lightSurface).drawn).isTrue()
+        assertThat(SceneFrameCheck.check(frame(litWall to 800, litFloor to 200), darkSurface).drawn).isTrue()
+        assertThat(SceneFrameCheck.check(frame(litWall to 1000)).drawn).isTrue()
+    }
+
+    @AcceptanceCriterion("AC-C20")
+    @Test fun aBlackViewOnTheDarkSurfaceIsStillNotDrawn() {
+        // Black stands a step away from the dark surface, but it is no scene colour.
+        assertThat(SceneFrameCheck.check(frame(black to 1000), 0xFF1D1B20.toInt()).drawn).isFalse()
+        assertThat(SceneFrameCheck.check(frame(white to 400, 0xFFFFF7FE.toInt() to 600), 0xFFF4F3FA.toInt()).drawn).isFalse()
+    }
 }

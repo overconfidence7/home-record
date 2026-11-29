@@ -13,10 +13,18 @@ import kotlin.math.max
  * Given the [surface] the scene clears to, the same share must also stand out from that colour
  * ([judge:hm-3d-room-blank-recurs]): a room view that came out white or the surface colour, with a few lines of text or
  * a lighter wash as its most common colour, is blank even if something stands out from that wash.
+ *
+ * Standing in a room up close, one wall can fill the whole middle of the view ([auto:flow:field-log:F10-house-3d] on
+ * 06e9f8bc: 100% wall colour 887553, nothing standing out from it). So a frame also counts as drawn when at least
+ * [MIN_FILL_SHARE] of it is scene colour: more than [MIN_STEP] from the surface, from white and from black, which a
+ * blank, washed-out or black view never is.
  */
 object SceneFrameCheck {
     const val MIN_STEP = 24
     const val MIN_SHARE = 0.06f
+    const val MIN_FILL_SHARE = 0.5f
+    private const val WHITE = 0xFFFFFFFF.toInt()
+    private const val BLACK = 0xFF000000.toInt()
 
     data class Result(val drawn: Boolean, val share: Float)
 
@@ -26,11 +34,16 @@ object SceneFrameCheck {
         val background = dominant(pixels)
         var standOut = 0
         var offSurface = 0
+        var sceneColour = 0
         for (p in pixels) {
             if (distance(p, background) > MIN_STEP) standOut++
-            if (surface == null || distance(p, surface) > MIN_STEP) offSurface++
+            val awayFromSurface = surface == null || distance(p, surface) > MIN_STEP
+            if (awayFromSurface) offSurface++
+            if (awayFromSurface && distance(p, WHITE) > MIN_STEP && distance(p, BLACK) > MIN_STEP) sceneColour++
         }
         val share = minOf(standOut, offSurface).toFloat() / pixels.size
+        val fill = sceneColour.toFloat() / pixels.size
+        if (share < MIN_SHARE && fill >= MIN_FILL_SHARE) return Result(true, fill)
         return Result(share >= MIN_SHARE, share)
     }
 
