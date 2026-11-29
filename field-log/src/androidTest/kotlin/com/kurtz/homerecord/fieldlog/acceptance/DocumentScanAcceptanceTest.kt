@@ -10,6 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -25,7 +26,9 @@ import com.kurtz.homerecord.fieldlog.files.FilesScreen
 import com.kurtz.homerecord.fieldlog.files.FilesUiState
 import com.kurtz.homerecord.fieldlog.files.FilesViewModel
 import com.kurtz.homerecord.fieldlog.files.importScan
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -94,14 +97,19 @@ class DocumentScanAcceptanceTest {
         assertThat(pageCount(copy)).isEqualTo(3)
 
         val db = Room.inMemoryDatabaseBuilder(context, HomeRecordDatabase::class.java).build()
+        var vm: FilesViewModel? = null
         try {
-            val vm = withContext(Dispatchers.Main) { FilesViewModel(FilesDeps("j-garage", db.jobFileDao(), JobFiles(db), "m-owner")) }
-            withContext(Dispatchers.Main) { vm.scanned(file, "Scan Oct 31, 2026") }
-            val row = withTimeout(10_000) { vm.state.first { it.files.isNotEmpty() } }.files.single()
+            val files = withContext(Dispatchers.Main) { FilesViewModel(FilesDeps("j-garage", db.jobFileDao(), JobFiles(db), "m-owner")) }
+            vm = files
+            withContext(Dispatchers.Main) { files.scanned(file, "Scan Oct 31, 2026") }
+            val row = withTimeout(10_000) { files.state.first { it.files.isNotEmpty() } }.files.single()
             assertThat(row.name).isEqualTo("Scan Oct 31, 2026.pdf")
             assertThat(row.mime).isEqualTo("application/pdf")
             assertThat(db.jobFileDao().listFor("j-garage").single().path).isEqualTo(copy.absolutePath)
         } finally {
+            // Stop the ViewModel's Room collectors before the database closes, or a read still in flight fails the
+            // test with "connection pool has been closed" (QA auto e7eb1199).
+            vm?.viewModelScope?.coroutineContext?.job?.cancelAndJoin()
             db.close()
         }
     }
