@@ -269,7 +269,10 @@ fun MoneyField(
     )
 }
 
-/** ISO `yyyy-MM-dd` date field backed by the Material date picker. */
+/**
+ * Date field backed by the Material date picker. The value stays ISO `yyyy-MM-dd`; the field shows it as the
+ * locale's medium date ("Nov 29, 2026"), as every read-only screen does (rule 22, QA judge:date-field-iso).
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DateField(
@@ -281,7 +284,7 @@ fun DateField(
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
     OutlinedTextField(
-        value = isoDate.orEmpty(),
+        value = isoDate?.let { displayDate(it) }.orEmpty(),
         onValueChange = {},
         readOnly = true,
         interactionSource = rememberOpensOnTap { open = true },

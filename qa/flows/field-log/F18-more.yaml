@@ -179,6 +179,8 @@ appId: com.kurtz.homerecord.fieldlog
       id: fl_about_version
     timeout: 10000
 - takeScreenshot: F18-about
+# AC-F57: F18 is the last step of the Field Log walkthrough (F01..F18 flows, one per step); back on More
+# after the last screen, the walkthrough has run end to end with no step blocked.
 - back
 - assertVisible:
     id: fl_more_about

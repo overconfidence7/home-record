@@ -4,7 +4,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.kurtz.homerecord.coreui.theme.Brand
 import com.kurtz.homerecord.coreui.theme.HomeRecordTheme
@@ -30,6 +32,18 @@ class PickerFieldTapTest {
         rule.onNode(isDialog()).assertDoesNotExist()
         rule.onNodeWithTag("due").performClick()
         rule.onNode(isDialog()).assertExists()
+    }
+
+    /** judge:date-field-iso: the field shows the medium date, not the stored ISO string. */
+    @Test fun dateFieldShowsTheMediumDateNotIso() {
+        rule.setContent {
+            HomeRecordTheme(Brand.FieldLog, dynamicColor = false) {
+                DateField("Due", "2026-11-29", {}, Modifier.testTag("due"))
+            }
+        }
+        rule.onNodeWithTag("due").assertTextContains(displayDate("2026-11-29"))
+        rule.onNodeWithTag("due").assertTextContains("Nov 29, 2026")
+        rule.onNodeWithText("2026-11-29").assertDoesNotExist()
     }
 
     @Test fun tapOnTimeFieldBodyOpensTimePicker() {
