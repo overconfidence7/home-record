@@ -153,6 +153,23 @@ class HouseViewModelTest {
         assertThat(seen).doesNotContain(true)
     }
 
+    // judge:hm-house-tab-spinner-5 (rule 10): every time the spinner turns on or off the House tab logs it with its
+    // cause, so a tour shot of the spinner can be told apart from a frame not yet on screen
+    @Test fun theSpinnerLogsEachTurnOnAndOffWithItsCause() = test {
+        val (homeId, floorId) = setUpHome()
+        val lines = java.util.Collections.synchronizedList(mutableListOf<String>())
+        val vm = HouseViewModel(repo, homeId, store, SavedStateHandle(), "Maple St", "Colonial", log = { lines += it }).also { created += it }
+        vm.untilRooms(2)
+        withTimeout(10_000) { vm.state.first { it.floors.size >= 2 && !it.planPending } }
+        assertThat(lines.first()).startsWith("spinner on: first open")
+        assertThat(lines.filter { it.startsWith("spinner on") }).hasSize(1)
+        assertThat(lines.last()).isEqualTo("spinner off, plan drawn: plan read for floor $floorId, 2 rooms")
+        val other = vm.state.value.floors.first { it.id != floorId }.id
+        vm.onEvent(HouseEvent.SelectFloor(other))
+        withTimeout(10_000) { vm.state.first { it.floorId == other && !it.planPending } }
+        assertThat(lines).contains("spinner on: floor picked, floor $other")
+    }
+
     // judge:hm-house-tab-spinner-recurs: going back to a floor already drawn shows it at once, not the spinner
     @Test fun aFloorAlreadyDrawnShowsAtOnceWhenPickedAgain() = test {
         val (homeId, floorId) = setUpHome()

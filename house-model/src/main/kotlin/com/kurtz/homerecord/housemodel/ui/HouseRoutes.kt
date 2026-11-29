@@ -69,6 +69,7 @@ fun HouseRoute(
                     wallKeys = { ids -> overlays?.observeWallKeys(ids) ?: kotlinx.coroutines.flow.flowOf(emptyMap()) },
                     itemSpots = overlays?.observeItemSpots(homeId) ?: kotlinx.coroutines.flow.flowOf(emptyList()),
                     planMemory = HousePlanMemory.Process,
+                    log = { android.util.Log.i("HouseTab", it) },
                 ).also {
                     // Each build is logged so a House tab that shows its spinner again can be told apart from a slow read.
                     android.util.Log.i("HouseTab", "House tab ViewModel built (plan already drawn: ${it.state.value.rooms.isNotEmpty()})")

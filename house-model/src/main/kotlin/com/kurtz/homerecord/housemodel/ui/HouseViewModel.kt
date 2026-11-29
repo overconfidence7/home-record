@@ -53,6 +53,8 @@ class HouseViewModel(
     itemSpots: Flow<List<ItemSpot>> = flowOf(emptyList()),
     /** The plans already drawn in this process, so a rebuilt ViewModel opens on its plan, not the spinner. */
     private val planMemory: HousePlanMemory = HousePlanMemory(),
+    /** Gets one line each time the spinner turns on or off, with its cause ([judge:hm-house-tab-spinner-5]). */
+    private val log: (String) -> Unit = {},
 ) : ViewModel() {
     /** The plan this home's House tab last drew, if any: shown at once while the fresh read runs. */
     private val shown: ShownPlan? = planMemory.recall(homeId, saved[FLOOR])
@@ -75,6 +77,7 @@ class HouseViewModel(
     private var latestOverlays: Map<String, Overlay> = emptyMap()
 
     init {
+        if (_state.value.planPending) log("spinner on: first open, floor ${_state.value.floorId} not drawn yet in this process")
         viewModelScope.launch {
             repo.observeFloors(homeId).collect { floors ->
                 val current = _state.value.floorId
@@ -83,7 +86,7 @@ class HouseViewModel(
                 // A plan already on screen stays there until the new floor's plan arrives, so a floor list that
                 // re-emits (a sync rewriting floor rows) never drops a loaded blueprint back to the spinner
                 // (rule 10, [judge:hm-house-tab-spinner-returns]); only the first read shows it.
-                _state.update {
+                updatePlan("floor list read (${floors.size} floors)") {
                     it.copy(floors = floors, floorId = chosen?.id, loading = false, planPending = chosen != null && chosen.id != planFloorId && planFloorId == null)
                 }
                 saved[FLOOR] = chosen?.id
@@ -102,7 +105,9 @@ class HouseViewModel(
                 if (view.floorId != _state.value.floorId) return@collect
                 planFloorId = view.floorId
                 planMemory.remember(homeId, ShownPlan(view.floorId, view.rooms, view.overlays, view.marks))
-                _state.update { it.copy(rooms = view.rooms, overlays = view.overlays, marks = view.marks, planPending = false) }
+                updatePlan("plan read for floor ${view.floorId}") {
+                    it.copy(rooms = view.rooms, overlays = view.overlays, marks = view.marks, planPending = false)
+                }
             }
         }
     }
@@ -117,7 +122,7 @@ class HouseViewModel(
                 // A floor already drawn this session shows its plan at once; its fresh read follows.
                 val known = planMemory.recall(homeId, event.floorId)
                 if (known != null) planFloorId = known.floorId
-                _state.update {
+                updatePlan("floor picked") {
                     it.copy(
                         floorId = event.floorId, rooms = known?.rooms.orEmpty(), overlays = known?.overlays.orEmpty(),
                         marks = known?.marks.orEmpty(), planPending = known == null && event.floorId != planFloorId,
@@ -138,6 +143,19 @@ class HouseViewModel(
             is HouseEvent.ConfirmDelete -> edit { it.delete(event.roomId) }
             HouseEvent.ExportPdf -> export()
             HouseEvent.ExportHandled -> _state.update { it.copy(shareUri = null, exportFailed = false) }
+        }
+    }
+
+    /** Applies [change] and logs the spinner turning on or off, with [cause] and what is on screen after. */
+    private fun updatePlan(cause: String, change: (HouseUiState) -> HouseUiState) {
+        val before = _state.value.planPending
+        _state.update(change)
+        val after = _state.value
+        if (after.planPending != before) {
+            log(
+                if (after.planPending) "spinner on: $cause, floor ${after.floorId}"
+                else "spinner off, plan drawn: $cause, ${after.rooms.size} rooms",
+            )
         }
     }
 
