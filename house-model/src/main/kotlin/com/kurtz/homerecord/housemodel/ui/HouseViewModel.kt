@@ -148,14 +148,19 @@ class HouseViewModel(
 
     /** Applies [change] and logs the spinner turning on or off, with [cause] and what is on screen after. */
     private fun updatePlan(cause: String, change: (HouseUiState) -> HouseUiState) {
-        val before = _state.value.planPending
-        _state.update(change)
-        val after = _state.value
-        if (after.planPending != before) {
-            log(
-                if (after.planPending) "spinner on: $cause, floor ${after.floorId}"
-                else "spinner off, plan drawn: $cause, ${after.rooms.size} rooms",
-            )
+        // The line is logged before the new state is published, so anyone who sees the spinner change (a tour shot,
+        // a test on another thread) also finds its log line; a retry after a lost race never logs the same line twice.
+        var logged: String? = null
+        while (true) {
+            val before = _state.value
+            val after = change(before)
+            if (after.planPending != before.planPending) {
+                val line = if (after.planPending) "spinner on: $cause, floor ${after.floorId}"
+                else "spinner off, plan drawn: $cause, ${after.rooms.size} rooms"
+                if (line != logged) log(line)
+                logged = line
+            }
+            if (_state.compareAndSet(before, after)) return
         }
     }
 
