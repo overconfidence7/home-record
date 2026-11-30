@@ -55,6 +55,7 @@ class ItemDetailWarrantyTest {
     private lateinit var docs: com.kurtz.homerecord.housemodel.documents.DocumentRepository
     private var result: ApiResult<WarrantyTerms> = ApiResult.Ok(WarrantyTerms(partsMonths = 72, laborMonths = 12, confidence = "HIGH", sourceUrl = "https://rheem.com/w"))
     private val vms = mutableListOf<ItemDetailViewModel>()
+    private val slowImport = kotlinx.coroutines.CompletableDeferred<Unit>()
 
     @Before fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -65,7 +66,8 @@ class ItemDetailWarrantyTest {
             db,
             object : com.kurtz.homerecord.core.media.DocumentFiles {
                 override suspend fun import(uri: String) =
-                    if (uri == "u/manual.pdf") com.kurtz.homerecord.core.media.StoredDocument("documents/a.pdf", "Water heater manual.pdf", "application/pdf", 2048)
+                    if (uri == "u/slow.pdf") slowImport.await().let { com.kurtz.homerecord.core.media.StoredDocument("documents/s.pdf", "Slow manual.pdf", "application/pdf", 4096) }
+                    else if (uri == "u/manual.pdf") com.kurtz.homerecord.core.media.StoredDocument("documents/a.pdf", "Water heater manual.pdf", "application/pdf", 2048)
                     else if (uri == "u/notes.txt") com.kurtz.homerecord.core.media.StoredDocument("documents/c.txt", "notes.txt", "text/plain", 10) else null
                 override fun discard(path: String) = Unit
             },
@@ -301,6 +303,21 @@ class ItemDetailWarrantyTest {
         assertThat(vm.await { it.showAttach && it.attachable.any { d -> d.id == homeDoc } }.documents).hasSize(1)
         vm.onEvent(ItemDetailEvent.AttachDocument(homeDoc))
         assertThat(vm.await { !it.showAttach && it.documents.size == 2 }.attachable).isEmpty()
+    }
+
+    @AcceptanceCriterion("AC-C37")
+    @Test fun aGoodImportFinishingAfterARefusedOneKeepsTheRefusedNotice() = runTest {
+        // AC-C37: picks can finish out of order; the refused file's notice stays until dismissed
+        val vm = vm(heater())
+        vm.onEvent(ItemDetailEvent.DocumentPicked("u/slow.pdf"))
+        vm.onEvent(ItemDetailEvent.DocumentPicked("u/notes.txt"))
+        assertThat(vm.await { it.documentNotice }.documents).isEmpty()
+        slowImport.complete(Unit)
+        val done = vm.await { it.documents.size == 1 }
+        assertThat(done.documents.single().name).isEqualTo("Slow manual.pdf")
+        assertThat(done.documentNotice).isTrue()
+        vm.onEvent(ItemDetailEvent.DismissDocumentNotice)
+        assertThat(vm.await { !it.documentNotice }.documents).hasSize(1)
     }
 
     @AcceptanceCriterion("AC-B12")

@@ -243,9 +243,13 @@ class ItemDetailViewModel(
                 setUpkeepDelete(null)
                 setForms(FormsUi())
             }
-            is ItemDetailEvent.DocumentPicked -> viewModelScope.launch {
-                val id = documents.add(homeId, DocumentScope.Item(itemId), e.uri)
-                documentUi.update { it.copy(notice = id == null) }
+            is ItemDetailEvent.DocumentPicked -> {
+                // A new pick clears an old notice now; only a failed import raises it. A slow good import that finishes
+                // after a later refused one must not clear the refused one's notice (picks finish out of order).
+                documentUi.update { it.copy(notice = false) }
+                viewModelScope.launch {
+                    if (documents.add(homeId, DocumentScope.Item(itemId), e.uri) == null) documentUi.update { it.copy(notice = true) }
+                }
             }
             ItemDetailEvent.DocumentScanFailed -> documentUi.update { it.copy(notice = true) }
             ItemDetailEvent.DismissDocumentNotice -> documentUi.update { it.copy(notice = false) }
