@@ -34,4 +34,24 @@ class JobsRowsTest {
         rule.onNodeWithText("Dana Hale, 418 Linden Ave").assertIsDisplayed()
         rule.onNodeWithText("No client or address yet").assertIsDisplayed()
     }
+
+    // AC-U11: the trailing date is formatted once with the row, not while the list scrolls
+    @Test fun theNextDayIsFormattedWithTheRowAndShownAsTrailingMeta() {
+        val previous = java.util.Locale.getDefault()
+        java.util.Locale.setDefault(java.util.Locale.US)
+        try {
+            val row = JobRow(JobSummary("j1", "Hale kitchen", JobStatus.ACTIVE), "Dana Hale", "418 Linden Ave", "2026-11-06")
+            org.junit.Assert.assertEquals("Nov 6, 2026", row.nextDayLabel)
+            org.junit.Assert.assertNull(JobRow(JobSummary("j2", "Garage subpanel", JobStatus.ACTIVE), null, null, null).nextDayLabel)
+            org.junit.Assert.assertEquals("not-a-date", JobRow(JobSummary("j3", "Deck", JobStatus.ACTIVE), null, null, "not-a-date").nextDayLabel)
+            rule.setContent {
+                HomeRecordTheme(Brand.FieldLog, dynamicColor = false) {
+                    JobsScreen(JobsUiState(loading = false, groups = JobRowGroups(listOf(row), emptyList(), emptyList(), emptyList()), today = "2026-11-05"), {})
+                }
+            }
+            rule.onNodeWithText("Nov 6, 2026").assertIsDisplayed()
+        } finally {
+            java.util.Locale.setDefault(previous)
+        }
+    }
 }

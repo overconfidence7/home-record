@@ -1,6 +1,7 @@
 package com.kurtz.homerecord.coreui.components
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.Icons
@@ -34,9 +35,13 @@ fun RecordListItem(
     onClickLabel: String? = null,
     colors: ListItemColors = ListItemDefaults.colors(),
 ) {
-    val click = if (onClick != null || onLongClick != null) {
-        Modifier.combinedClickable(onClickLabel = onClickLabel, onClick = { onClick?.invoke() }, onLongClick = onLongClick)
-    } else Modifier
+    // Plain clickable unless the row has a long press: combinedClickable adds a long-press gesture detector to every
+    // row, which rows composed while a 200-row list flings pay for (AC-U11).
+    val click = when {
+        onLongClick != null -> Modifier.combinedClickable(onClickLabel = onClickLabel, onClick = { onClick?.invoke() }, onLongClick = onLongClick)
+        onClick != null -> Modifier.clickable(onClickLabel = onClickLabel, onClick = onClick)
+        else -> Modifier
+    }
     ListItem(
         headlineContent = { Text(headline, maxLines = headlineMaxLines, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge) },
         supportingContent = supporting?.let { { Text(it, maxLines = supportingMaxLines, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium) } },

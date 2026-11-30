@@ -22,7 +22,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -35,9 +34,6 @@ import com.kurtz.homerecord.coreui.components.ErrorState
 import com.kurtz.homerecord.coreui.components.LoadingState
 import com.kurtz.homerecord.coreui.components.RecordListItem
 import com.kurtz.homerecord.fieldlog.R
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
 /** FL-Jobs. Jobs grouped Active / Upcoming / Done with client, address and next date (AC-F6). */
 @Composable
@@ -175,13 +171,13 @@ private fun androidx.compose.foundation.lazy.LazyListScope.section(
             // on every row so each one reads as tappable.
             // A row with no next day composes the chevron alone, without the Row and date (AC-U11: rows composed while
             // flinging the 200-row list ran the UI thread past the frame budget, [auto:jank:field-log:field-log]).
-            trailing = row.nextDay?.let { day ->
+            trailing = row.nextDayLabel?.let { day ->
                 {
                     androidx.compose.foundation.layout.Row(
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                         horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp),
                     ) {
-                        Text(shortDate(day), style = MaterialTheme.typography.labelLarge)
+                        Text(day, style = MaterialTheme.typography.labelLarge)
                         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
                     }
                 }
@@ -193,8 +189,3 @@ private fun androidx.compose.foundation.lazy.LazyListScope.section(
 }
 
 private val chevron: @Composable () -> Unit = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) }
-
-@Composable
-private fun shortDate(iso: String): String = remember(iso) {
-    runCatching { LocalDate.parse(iso).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)) }.getOrDefault(iso)
-}

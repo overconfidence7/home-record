@@ -23,6 +23,25 @@ data class JobRow(
 ) {
     /** "Client, address", built once with the row instead of on every composition while the list scrolls. */
     val supporting: String? = listOfNotNull(clientName, address).joinToString(", ").ifBlank { null }
+
+    /**
+     * [nextDay] as the row shows it ("Dec 3, 2026"), formatted once with the row on the mapping dispatcher instead of
+     * in each row as it scrolls in (AC-U11, [auto:jank:field-log:field-log]).
+     */
+    val nextDayLabel: String? = nextDay?.let(ShortDate::format)
+}
+
+/** Medium localized date for list rows; the formatter is built once per locale. */
+internal object ShortDate {
+    @Volatile private var cached: Pair<java.util.Locale, java.time.format.DateTimeFormatter>? = null
+
+    fun format(iso: String): String {
+        val locale = java.util.Locale.getDefault()
+        val formatter = cached?.takeIf { it.first == locale }?.second
+            ?: java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(locale)
+                .also { cached = locale to it }
+        return runCatching { java.time.LocalDate.parse(iso).format(formatter) }.getOrDefault(iso)
+    }
 }
 
 @Immutable
