@@ -4528,3 +4528,72 @@ Tested: 102 device stages, 2375 unit tests, 222 backend tests, coverage 497/497 
 ## Builder notes 2026-11-30 (testing-apks)
 
 - [x] [Major] Testing APKs workflow has not published since 2026-11-06: every run since (177 failed, 123 cancelled by the next push) was killed about 9 minutes into "Unit tests and screenshot checks" with "The runner has received a shutdown signal" (exit 143), the same runner OOM qa.yml's JVM checks hit in run 41730041438, so the rolling "testing" pre-release Nate installs from is still the 2026-11-06 build [ci:testing-apks-oom] - steps: Actions > Testing APKs, any run since 2026-11-06 (e.g. 46380787239 on 27b3d09b) - expected: CLAUDE.md "Builds and publishes testing APKs on every push to build" - actual: no APK artifact or release for three weeks - fix: the qa.yml recipe: 6 GB swap, testDebugUnitTest (2 workers) and validateDebugScreenshotTest (1 worker) as separate Gradle invocations, Kotlin compiling in-process, APK build at 2 workers, timeout 45 → 75 min - fixed in da06e87f (run 46388129091 green in 28 min, every step success; "testing" pre-release republished as Testing build da06e87 with 4 APKs and SHA256SUMS; the testing keystore cache had expired so the key rotated: uninstall the 2026-11-06 build before installing)
+
+## QA judge 2026-11-30 (commit 8deaeacf)
+
+Judged the suite results for 8deaeacf (run of 2026-11-30 06:29 UTC, 102 stages, 100 passed, handoff variants skipped; every H and F flow passed). `build` HEAD is ba7a8932; app code changed after 8deaeacf only in 954525c4 (Jobs row date formatting and RecordListItem click handling for the jank fix), which this run has not tested. The only app change since the last judged sha 6de1dee6 is 8deaeacf itself (task form clear-due-date label).
+
+Verdict: House Manual: no change since the last judgment; the homeowner's record works end to end, from onboarding and plan to items, wall photos, overlays, breaker panel, emergency, reminders, report, backup and sharing. Nate would say first that the paywall on this runner still can't show a price, so he can't see what Pro costs. / Field Log: all 29 jobsite flows pass and the task form now reads "Due Oct 25, 2026 / Clear due date", which fixes the last open judge finding. Nate would say first that the Jobs list stuttered on this run (the auto entry's jank finding, already worked on in 954525c4) and that the seeded one-room Hale kitchen still makes handoff and 3D look thin.
+
+No new findings.
+
+Auto entry review: [auto:jank:field-log:field-log] (12% janky frames) is a real app finding, not a flow error; the builder already fixed it in 954525c4, and the next suite run will show whether that fix holds.
+
+Fixes checked on this sha: [judge:fl-task-due-clear-label] fixed. Crawler task-form-edit (dark and font200) shows the orange text button "Clear due date" under "Due Oct 25, 2026". The label wraps cleanly at 200% font.
+
+Seen this run and unchanged from 6de1dee6: every House Manual flow and tour shot (Home, House, Floors, Items, Reminders, More and plan editor in light, dark, 200% and landscape; onboarding, plan, shape and stairs; 3D floor, all floors and room; wall outline and photo; overlays on wall, plan and 3D; breaker panel and mapping; emergency; reminders and zone; report; backup and restore; sign-in, second phone, share viewer and claim link; contacts and documents) and every Field Log flow and tour shot (welcome, invite, jobs, clock, capture, markup and versions, log send and changed since sent, job 3D, behind the wall, installed item, handoff sent, task and file pins, change order signed, schedule conflict, receipts, reports, sync offline and synced, plan lapsed, More). As before: the F14 scanner can't load on the CI emulator; paywalls in H15, H17, H18b, H19 and F17 show "Can't load prices right now" because the runner has no RevenueCat key (Needs Nate, not refiled); and the after-monkey shots are launcher frames.
+
+### House Manual walkthrough
+
+| Step | Score | Note | Screenshot |
+| --- | --- | --- | --- |
+| H1 | Pass | Onboarding, Home with Add item, Scan data plate, Emergency | qa-results:latest/house-manual/screenshots/flow-H01-onboarding-H01-home-after-onboarding.png |
+| H2 | Pass | Rooms drawn, shape edit, stairs | qa-results:latest/house-manual/screenshots/flow-H02b-shape-doors-stairs-H02b-stairs.png |
+| H3 | Pass | Blueprint, room page, electrical layer, room 3D | qa-results:latest/house-manual/screenshots/flow-H03-blueprint-room-H03-3d-room.png |
+| H4 | Pass | Item form with make and model | qa-results:latest/house-manual/screenshots/flow-H04-add-item-H04-item-form.png |
+| H5 | Pass | Type picker, items by category and room | qa-results:latest/house-manual/screenshots/flow-H05-add-items-H05-type-picker.png |
+| H6 | Pass | By category, by room, Expired filter | qa-results:latest/house-manual/screenshots/flow-H06-items-H06-items-expired.png |
+| H7 | Pass | Place on plan, on a wall, move to room, reminder | qa-results:latest/house-manual/screenshots/flow-H07-item-page-H07-dragged.png |
+| H8 | Pass | Item readable offline | qa-results:latest/house-manual/screenshots/flow-H08-offline-item-H08-offline-item.png |
+| H9 | Pass | Wall outline and photo in 3D | qa-results:latest/house-manual/screenshots/flow-H09-wall-photo-H09-wall-in-3d.png |
+| H10 | Pass | Floor, all floors and kitchen 3D | qa-results:latest/house-manual/screenshots/flow-H10-3d-H10-all-floors-3d.png |
+| H11 | Pass | Pipe on wall photo, blueprint and 3D; search finds it | qa-results:latest/house-manual/screenshots/flow-H11-overlay-pipe-H11-3d-pipe.png |
+| H12 | Pass | Panel, slot 12 Refrigerator, search, mapping | qa-results:latest/house-manual/screenshots/flow-H12-breaker-panel-H12-search-panel-highlight.png |
+| H13 | Pass | Emergency from Home, item and tile | qa-results:latest/house-manual/screenshots/flow-H13-emergency-H13-emergency.png |
+| H14 | Pass | Due now and Upcoming, Done, zone | qa-results:latest/house-manual/screenshots/flow-H14-reminders-H14-reminders-done.png |
+| H15 | Pass | Paywall on free, PDF shared | qa-results:latest/house-manual/screenshots/flow-H15-home-report-H15-report-share.png |
+| H16 | Pass | Backup, wrong passphrase, restore | qa-results:latest/house-manual/screenshots/flow-H16-backup-restore-H16-restored-house.png |
+| H17 | Pass | Sign in, second phone, edit arrives | qa-results:latest/house-manual/screenshots/flow-H17b-second-phone-H17b-edit-arrived.png |
+| H18 | Pass | File and claim-link imports | qa-results:latest/handoff/screenshots/flow-X02-claim-link-X02-house-after-claim.png |
+| H19 | Clunky | Paywall shows "Can't load prices" with Retry (no RevenueCat key on the runner) | qa-results:latest/house-manual/screenshots/flow-H19-paywall-H19-paywall.png |
+
+Not built yet: none.
+
+### Field Log walkthrough
+
+| Step | Score | Note | Screenshot |
+| --- | --- | --- | --- |
+| F1 | Pass | Welcome, sign in, code, empty Today with Add a job | qa-results:latest/field-log/screenshots/flow-F01-welcome-F01-today-empty.png |
+| F2 | Pass | Invite code, lead, remove | qa-results:latest/field-log/screenshots/flow-F02-invite-join-F02-team-lead.png |
+| F3 | Pass | Jobs list and overview | qa-results:latest/field-log/screenshots/flow-F03-jobs-F03-job-overview.png |
+| F4 | Pass | Clock with crew card in every variant | qa-results:latest/field-log/screenshots/tour-dark-clock.png |
+| F5 | Pass | Catalog and unit tests; no flow | qa-results:latest/field-log/screenshots/tour-font200-clock.png |
+| F6 | Pass | Timesheets flow passes; hours empty state | qa-results:latest/field-log/screenshots/flow-F09-daily-log-F09-daily-log-reports-delays.png |
+| F7 | Pass | Markup with version history | qa-results:latest/field-log/screenshots/flow-F07c-markup-F07c-version-history.png |
+| F8 | Pass | Capture, photos by day, gallery link | qa-results:latest/field-log/screenshots/flow-F08b-capture-photo-F08b-photos-today.png |
+| F9 | Pass | Log with weather and delay, sent, changed since sent | qa-results:latest/field-log/screenshots/flow-F09b-log-send-F09b-log-sent.png |
+| F10 | Pass | Job 3D, behind the wall, installed item, handoff sent | qa-results:latest/field-log/screenshots/flow-F10e-handoff-send-F10e-handoff-sent.png |
+| F11 | Pass | Task pin on plan and file; task form now "Clear due date" | qa-results:latest/field-log/crawler/field-log/task-form-edit-dark.png |
+| F12 | Pass | Signed change order, share, duplicate | qa-results:latest/field-log/screenshots/flow-F12-change-order-F12-change-order-signed.png |
+| F13 | Pass | Week view, conflict, Tomorrow on Today | qa-results:latest/field-log/screenshots/flow-F13-schedule-F13-schedule-conflict.png |
+| F14 | Pass | Receipt form, materials by job (scanner unavailable on CI) | qa-results:latest/field-log/screenshots/flow-F14-materials-F14-receipt-form.png |
+| F15 | Pass | Hours, photo reports, job summaries | qa-results:latest/field-log/screenshots/flow-F15-reports-F15-job-summaries.png |
+| F16 | Pass | Saved here, then synced | qa-results:latest/field-log/screenshots/flow-F16-offline-F16-offline-synced.png |
+| F17 | Pass | Trial and lapsed plan (prices not loaded on the runner) | qa-results:latest/field-log/screenshots/flow-F17-trial-expiry-F17-plan-lapsed.png |
+| F18 | Pass | Every More screen opens | qa-results:latest/field-log/screenshots/flow-F18-more-F18-settings.png |
+
+Not built yet: none.
+
+Coverage note: the auto entry reports coverage 497/497 ACs; no ticked task is without tests or flows.
+
+Judged: 293 screenshots (187 House Manual, 100 Field Log, 4 handoff flow and tour shots in contact sheets, 2 crawler task-form shots), 37 walkthrough steps. New issues: 0. Product gaps: 0.
