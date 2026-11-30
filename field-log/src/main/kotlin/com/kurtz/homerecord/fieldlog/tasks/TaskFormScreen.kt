@@ -116,7 +116,7 @@ fun TaskFormScreen(state: TaskFormUiState, onEvent: (TaskFormEvent) -> Unit, mod
         )
         if (state.draft.due != null) {
             TextButton({ onEvent(TaskFormEvent.Due(null)) }, Modifier.heightIn(min = 48.dp).testTag("fl_task_form_due_clear")) {
-                Text(stringResource(R.string.task_form_due_clear))
+                Text(stringResource(R.string.task_form_due_clear_action))
             }
         }
         PickerField(
