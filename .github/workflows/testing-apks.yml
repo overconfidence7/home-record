@@ -25,7 +25,7 @@ permissions:
 jobs:
   apks:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     env:
       ANDROID_HOME: ${{ github.workspace }}/.android-sdk
       # RevenueCat public SDK keys (docs/billing.md). Optional repository secrets;
@@ -111,12 +111,30 @@ jobs:
             echo "homerecord.keyPassword=testing123"
           } > local.properties
 
+      # Every run from 2026-11-06 to 2026-11-30 was killed ~9 min into the combined
+      # testDebugUnitTest+validateDebugScreenshotTest step ("The runner has received a shutdown
+      # signal", exit 143): Gradle, the Kotlin daemon, parallel Robolectric JVMs and the ~6.5 GB
+      # screenshot renderers outgrow the runner. Same fix as qa.yml's JVM checks: swap, the two
+      # checks one after another, two workers (one for screenshots), Kotlin compiling in-process.
+      - name: Add swap for the Gradle JVMs
+        if: steps.probe.outputs.skip != 'true'
+        run: |
+          sudo swapoff -a 2>/dev/null || true
+          sudo fallocate -l 6G /mnt/apks-swap && sudo chmod 600 /mnt/apks-swap && sudo mkswap /mnt/apks-swap >/dev/null && sudo swapon /mnt/apks-swap || true
+          free -m
+
       # Gradle output is piped through scripts/ci-gradle.sh, which turns a failure into a
       # check-run annotation (readable through the REST API, which is what the builder
       # has; raw logs sit behind a blob host it cannot reach).
-      - name: Unit tests and screenshot checks
+      - name: Unit tests
         if: steps.probe.outputs.skip != 'true'
-        run: bash scripts/ci-gradle.sh testDebugUnitTest validateDebugScreenshotTest
+        run: bash scripts/ci-gradle.sh --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process testDebugUnitTest
+
+      - name: Screenshot checks
+        if: steps.probe.outputs.skip != 'true'
+        run: |
+          free -m
+          bash scripts/ci-gradle.sh --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process validateDebugScreenshotTest
 
       - name: Backend tests
         if: steps.probe.outputs.skip != 'true' && hashFiles('backend/package.json') != ''
@@ -124,7 +142,7 @@ jobs:
 
       - name: Build APKs
         if: steps.probe.outputs.skip != 'true'
-        run: bash scripts/ci-gradle.sh :house-manual:assembleDebug :field-log:assembleDebug :house-manual:assembleRelease :field-log:assembleRelease
+        run: bash scripts/ci-gradle.sh --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process :house-manual:assembleDebug :field-log:assembleDebug :house-manual:assembleRelease :field-log:assembleRelease
 
       - name: Collect APKs
         if: steps.probe.outputs.skip != 'true'

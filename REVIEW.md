@@ -4524,3 +4524,7 @@ Walkthrough steps exercised by flows: field-log F01 Pass, field-log F02 Pass, fi
 Not built yet or skipped: handoff variants (no _tour.yaml for handoff)
 
 Tested: 102 device stages, 2375 unit tests, 222 backend tests, coverage 497/497 ACs. Passed: 100. New issues: 1. Critical: 0. Product gaps: n/a (judge entry follows).
+
+## Builder notes 2026-11-30 (testing-apks)
+
+- [ ] [Major] Testing APKs workflow has not published since 2026-11-06: every run since (177 failed, 123 cancelled by the next push) was killed about 9 minutes into "Unit tests and screenshot checks" with "The runner has received a shutdown signal" (exit 143), the same runner OOM qa.yml's JVM checks hit in run 41730041438, so the rolling "testing" pre-release Nate installs from is still the 2026-11-06 build [ci:testing-apks-oom] - steps: Actions > Testing APKs, any run since 2026-11-06 (e.g. 46380787239 on 27b3d09b) - expected: CLAUDE.md "Builds and publishes testing APKs on every push to build" - actual: no APK artifact or release for three weeks - fix: the qa.yml recipe: 6 GB swap, testDebugUnitTest (2 workers) and validateDebugScreenshotTest (1 worker) as separate Gradle invocations, Kotlin compiling in-process, APK build at 2 workers, timeout 45 → 75 min
