@@ -11,6 +11,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.DisposableEffect
@@ -137,7 +138,7 @@ fun FloorSceneView(
     val lookAtY = scene.lookAtY
     val viewpoint = remember(room) { room?.let(RoomViewpoint::inside) }
     // The floor view fits the whole floor in the view whatever its shape ([SceneFraming]); set once the view is measured.
-    var aspect by remember { mutableStateOf(0f) }
+    var aspect by remember { mutableFloatStateOf(0f) }
     val manipulator = remember(bounds, lookAtY, resetCount, room, viewpoint, aspect) {
         if (room != null && viewpoint != null) return@remember LookAroundManipulator(LookAround(viewpoint, room))
         val target = Position(bounds.centerX, lookAtY, bounds.centerZ)
