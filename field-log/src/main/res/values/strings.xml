@@ -362,6 +362,8 @@
     <string name="jobs_show_archived">Show archived</string>
     <string name="jobs_new">New job</string>
     <string name="jobs_row_no_details">No client or address yet</string>
+    <!-- Jobs row at large text: client and address, then the next day on site on its own line. -->
+    <string name="jobs_row_details_and_day">%1$s\n%2$s</string>
     <string name="job_edit_new">New job</string>
     <string name="job_edit_title">Edit job</string>
     <string name="job_name">Job name</string>

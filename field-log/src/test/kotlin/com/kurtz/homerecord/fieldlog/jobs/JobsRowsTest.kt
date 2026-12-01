@@ -2,6 +2,7 @@ package com.kurtz.homerecord.fieldlog.jobs
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import com.kurtz.homerecord.core.model.JobStatus
 import com.kurtz.homerecord.core.model.JobSummary
@@ -50,6 +51,29 @@ class JobsRowsTest {
                 }
             }
             rule.onNodeWithText("Nov 6, 2026").assertIsDisplayed()
+        } finally {
+            java.util.Locale.setDefault(previous)
+        }
+    }
+
+    // AC-U11 / rule 32 [judge:fl-jobs-date-200]: at 200% text the date moves under the client and address
+    @Test fun atLargeTextTheNextDaySitsUnderTheDetailsInsteadOfBesideTheName() {
+        val previous = java.util.Locale.getDefault()
+        java.util.Locale.setDefault(java.util.Locale.US)
+        try {
+            val row = JobRow(JobSummary("j1", "Panel upgrade 200A", JobStatus.ACTIVE), "Dana Hale", "418 Linden Ave", "2026-11-06")
+            rule.setContent {
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density, fontScale = 2f),
+                ) {
+                    HomeRecordTheme(Brand.FieldLog, dynamicColor = false) {
+                        JobsScreen(JobsUiState(loading = false, groups = JobRowGroups(listOf(row), emptyList(), emptyList(), emptyList()), today = "2026-11-05"), {})
+                    }
+                }
+            }
+            rule.onNodeWithText("Dana Hale, 418 Linden Ave\nNov 6, 2026").assertIsDisplayed()
+            org.junit.Assert.assertTrue(rule.onAllNodesWithText("Nov 6, 2026").fetchSemanticsNodes().isEmpty())
         } finally {
             java.util.Locale.setDefault(previous)
         }

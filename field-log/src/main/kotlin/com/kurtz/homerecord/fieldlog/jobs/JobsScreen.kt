@@ -158,20 +158,26 @@ private fun androidx.compose.foundation.lazy.LazyListScope.section(
         )
     }
     items(rows, key = { it.summary.id }, contentType = { "job" }) { row ->
+        // A job with no client or address still gets a second line, so it does not read as a bare heading.
+        val details = row.supporting ?: stringResource(R.string.jobs_row_no_details)
+        // At large text the trailing date took about 40% of the row and squeezed the job name to one word per line;
+        // there the date moves under the client and address and the trailing slot keeps only the chevron
+        // (rules 7 and 32, [judge:fl-jobs-date-200]).
+        val dateBelow = row.nextDayLabel != null &&
+            androidx.compose.ui.platform.LocalDensity.current.fontScale >= LARGE_FONT_SCALE
         RecordListItem(
             headline = row.summary.name,
-            // A job with no client or address still gets a second line, so it does not read as a bare heading.
-            supporting = row.supporting ?: stringResource(R.string.jobs_row_no_details),
+            supporting = if (dateBelow) stringResource(R.string.jobs_row_details_and_day, details, row.nextDayLabel.orEmpty()) else details,
             leading = { Icon(Icons.Rounded.Work, contentDescription = null) },
             // The job name and address are how the crew tells jobs apart; at 200% beside the date
             // they wrap rather than end in "…" (rule 32).
             headlineMaxLines = 4,
-            supportingMaxLines = 4,
+            supportingMaxLines = if (dateBelow) 5 else 4,
             // One row pattern (rule 7): the next day on site as trailing meta when there is one, then the chevron
             // on every row so each one reads as tappable.
             // A row with no next day composes the chevron alone, without the Row and date (AC-U11: rows composed while
             // flinging the 200-row list ran the UI thread past the frame budget, [auto:jank:field-log:field-log]).
-            trailing = row.nextDayLabel?.let { day ->
+            trailing = row.nextDayLabel?.takeUnless { dateBelow }?.let { day ->
                 {
                     androidx.compose.foundation.layout.Row(
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
@@ -187,5 +193,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.section(
         )
     }
 }
+
+/** Font scale from which a row's next day moves under its details (the 200% preview and system "Largest"). */
+internal const val LARGE_FONT_SCALE = 1.5f
 
 private val chevron: @Composable () -> Unit = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) }
