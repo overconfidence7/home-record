@@ -4773,3 +4773,72 @@ Walkthrough steps exercised by flows: field-log F01 Pass, field-log F02 Pass, fi
 Not built yet or skipped: handoff variants (no _tour.yaml for handoff)
 
 Tested: 102 device stages, 2380 unit tests, 222 backend tests, coverage 497/497 ACs. Passed: 101. New issues: 0. Critical: 0. Product gaps: n/a (judge entry follows).
+
+## QA judge 2026-12-02 (commit 5d05826b)
+
+Judged the suite results for 5d05826b (run of 2026-12-02 11:26 UTC, 102 stages, 101 passed, handoff variants skipped; every H and F flow passed). `build` HEAD is d51602cc; nothing after 5d05826b touches app code (PROGRESS, REVIEW and qa/last-tested.txt only). The only app change since the last judged sha 75a72960 is 515eb1ff (WallOverlaysViewModel keeps a just-saved overlay selected when a stale list arrives, plus its process-death test in 5d05826b); it has no composable, string or theme change.
+
+Verdict: House Manual: unchanged and still complete; a pipe drawn on a wall photo now stays selected with Edit, Delete and Done after Save, which is what a homeowner expects. Nate would say first that the paywall still can't show a price on this runner, so he can't see what Pro costs. / Field Log: unchanged; clock, capture, logs, handoff and reports all pass. Nate would say first that the seeded one-room Hale kitchen still makes handoff and 3D look thin, so the contractor story doesn't sell itself on this data.
+
+No new findings.
+
+Auto entry review: no auto findings for this sha; nothing to tag.
+
+Fix checked on this sha: 515eb1ff holds. H11 overlay-picked shows "Kitchen sink cold, Cold water · Behind drywall · Finished stage" selected on the North wall with Edit, Delete and Done right after Save; H11 3D and blueprint shots show the same pipe. Crawler wall-overlays-selected (dark, 200%) unchanged.
+
+Screens opened this run: because only a ViewModel changed, I opened the shots that exercise it (H11 wall drawing, overlay form, overlay picked, blueprint pipe, 3D pipe; crawler wall-overlays-selected dark and 200%) plus a sample of root screens (House Manual tour dark Home, 200% Items; Field Log tour dark Today, landscape Clock) and the H19 paywall. All match what the 75a72960 judge saw. As before: paywalls in H15, H17, H18b, H19 and F17 show "Can't load prices right now" because the runner has no RevenueCat key (Needs Nate, not refiled); the F14 scanner can't load on the CI emulator; the 3D stage ran at 11.5 fps on SwiftShader (software renderer, not a device number).
+
+### House Manual walkthrough
+
+| Step | Score | Note | Screenshot |
+| --- | --- | --- | --- |
+| H1 | Pass | Onboarding, Home with Add item, Scan data plate, Emergency | qa-results:latest/house-manual/screenshots/flow-H01-onboarding-H01-home-after-onboarding.png |
+| H2 | Pass | Rooms drawn, shape edit, stairs | qa-results:latest/house-manual/screenshots/flow-H02b-shape-doors-stairs-H02b-stairs.png |
+| H3 | Pass | Blueprint, room page, electrical layer, room 3D | qa-results:latest/house-manual/screenshots/flow-H03-blueprint-room-H03-3d-room.png |
+| H4 | Pass | Item form with make and model | qa-results:latest/house-manual/screenshots/flow-H04-add-item-H04-item-form.png |
+| H5 | Pass | Type picker, items by category and room | qa-results:latest/house-manual/screenshots/flow-H05-add-items-H05-type-picker.png |
+| H6 | Pass | By category, by room, Expired filter | qa-results:latest/house-manual/screenshots/flow-H06-items-H06-items-expired.png |
+| H7 | Pass | Place on plan, on a wall, move to room, reminder | qa-results:latest/house-manual/screenshots/flow-H07-item-page-H07-dragged.png |
+| H8 | Pass | Item readable offline | qa-results:latest/house-manual/screenshots/flow-H08-offline-item-H08-offline-item.png |
+| H9 | Pass | Wall outline and photo in 3D | qa-results:latest/house-manual/screenshots/flow-H09-wall-photo-H09-wall-in-3d.png |
+| H10 | Pass | Floor, all floors and kitchen 3D | qa-results:latest/house-manual/screenshots/flow-H10-3d-H10-all-floors-3d.png |
+| H11 | Pass | Pipe drawn on wall photo stays selected after Save (515eb1ff holds); blueprint, 3D and search show it | qa-results:latest/house-manual/screenshots/flow-H11-overlay-pipe-H11-3d-pipe.png |
+| H12 | Pass | Panel, slot 12 Refrigerator, search, mapping | qa-results:latest/house-manual/screenshots/flow-H12-breaker-panel-H12-search-panel-highlight.png |
+| H13 | Pass | Emergency from Home, item and tile | qa-results:latest/house-manual/screenshots/flow-H13-emergency-H13-emergency.png |
+| H14 | Pass | Due now and Upcoming, Done, zone | qa-results:latest/house-manual/screenshots/flow-H14-reminders-H14-reminders-done.png |
+| H15 | Pass | Paywall on free, PDF shared | qa-results:latest/house-manual/screenshots/flow-H15-home-report-H15-report-share.png |
+| H16 | Pass | Backup, wrong passphrase, restore | qa-results:latest/house-manual/screenshots/flow-H16-backup-restore-H16-restored-house.png |
+| H17 | Pass | Sign in, second phone, edit arrives | qa-results:latest/house-manual/screenshots/flow-H17b-second-phone-H17b-edit-arrived.png |
+| H18 | Pass | File and claim-link imports | qa-results:latest/handoff/screenshots/flow-X02-claim-link-X02-house-after-claim.png |
+| H19 | Clunky | Paywall shows "Can't load prices" with Retry (no RevenueCat key on the runner) | qa-results:latest/house-manual/screenshots/flow-H19-paywall-H19-paywall.png |
+
+Not built yet: none.
+
+### Field Log walkthrough
+
+| Step | Score | Note | Screenshot |
+| --- | --- | --- | --- |
+| F1 | Pass | Welcome, sign in, code, empty Today with Add a job | qa-results:latest/field-log/screenshots/flow-F01-welcome-F01-today-empty.png |
+| F2 | Pass | Invite code, lead, remove | qa-results:latest/field-log/screenshots/flow-F02-invite-join-F02-team-lead.png |
+| F3 | Pass | Jobs list and overview; large-text rows readable | qa-results:latest/field-log/crawler/field-log/jobs-list-font200.png |
+| F4 | Pass | Clock with crew card in every variant | qa-results:latest/field-log/screenshots/tour-dark-clock.png |
+| F5 | Pass | Catalog and unit tests; no flow | qa-results:latest/field-log/screenshots/tour-font200-clock.png |
+| F6 | Pass | Timesheets flow passes; hours empty state | qa-results:latest/field-log/screenshots/flow-F09-daily-log-F09-daily-log-reports-delays.png |
+| F7 | Pass | Markup with version history | qa-results:latest/field-log/screenshots/flow-F07c-markup-F07c-version-history.png |
+| F8 | Pass | Capture, photos by day, gallery link | qa-results:latest/field-log/screenshots/flow-F08b-capture-photo-F08b-photos-today.png |
+| F9 | Pass | Log with weather and delay, sent, changed since sent | qa-results:latest/field-log/screenshots/flow-F09b-log-send-F09b-log-sent.png |
+| F10 | Pass | Job 3D, behind the wall, installed item, handoff sent | qa-results:latest/field-log/screenshots/flow-F10e-handoff-send-F10e-handoff-sent.png |
+| F11 | Pass | Task pin on plan and file | qa-results:latest/field-log/screenshots/flow-F11b-task-pin-F11b-house-pin.png |
+| F12 | Pass | Signed change order, share, duplicate | qa-results:latest/field-log/screenshots/flow-F12-change-order-F12-change-order-signed.png |
+| F13 | Pass | Week view, conflict, Tomorrow on Today | qa-results:latest/field-log/screenshots/flow-F13-schedule-F13-schedule-conflict.png |
+| F14 | Pass | Receipt form, materials by job (scanner unavailable on CI) | qa-results:latest/field-log/screenshots/flow-F14-materials-F14-receipt-form.png |
+| F15 | Pass | Hours, photo reports, job summaries | qa-results:latest/field-log/screenshots/flow-F15-reports-F15-job-summaries.png |
+| F16 | Pass | Saved here, then synced | qa-results:latest/field-log/screenshots/flow-F16-offline-F16-offline-synced.png |
+| F17 | Pass | Trial and lapsed plan (prices not loaded on the runner) | qa-results:latest/field-log/screenshots/flow-F17-trial-expiry-F17-plan-lapsed.png |
+| F18 | Pass | Every More screen opens | qa-results:latest/field-log/screenshots/flow-F18-more-F18-settings.png |
+
+Not built yet: none.
+
+Coverage note: the auto entry reports coverage 497/497 ACs; no ticked task is without tests or flows.
+
+Judged: 12 screenshots opened (of 291 flow, tour and handoff shots and 1752 crawler shots on the branch; the rest come from an unchanged UI), 37 walkthrough steps. New issues: 0. Product gaps: 0.
