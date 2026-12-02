@@ -50,6 +50,9 @@ class WallOverlaysViewModel(
     private var homeId: String? = null
     private var photos: Map<WallStage, WallPhoto> = emptyMap()
 
+    /** The overlay Save just stored; a list Room emitted before the insert must not drop its selection. */
+    private var justSaved: String? = null
+
     init {
         _state.value = restore(defaultStage, selectId).copy(roomId = roomId, canAddPhoto = media != null)
         viewModelScope.launch {
@@ -73,7 +76,8 @@ class WallOverlaysViewModel(
         }
         viewModelScope.launch {
             overlays.observeForWall(wallId).collect { list ->
-                _state.update { s -> s.copy(overlays = list, selectedId = s.selectedId?.takeIf { id -> list.any { it.id == id } }) }
+                if (list.any { it.id == justSaved }) justSaved = null
+                _state.update { s -> s.copy(overlays = list, selectedId = s.selectedId?.takeIf { id -> id == justSaved || list.any { it.id == id } }) }
             }
         }
     }
@@ -111,6 +115,7 @@ class WallOverlaysViewModel(
             WallOverlaysEvent.CancelDelete -> _state.update { it.copy(confirmDelete = false) }
             WallOverlaysEvent.ConfirmDelete -> {
                 val id = _state.value.selectedId
+                justSaved = null
                 savedState[KEY_SELECTED] = null
                 _state.update { it.copy(confirmDelete = false, selectedId = null) }
                 if (id != null) viewModelScope.launch { overlays.delete(id) }
@@ -166,6 +171,7 @@ class WallOverlaysViewModel(
             }
             if (result is OverlaySave.Saved) {
                 setForm(null)
+                justSaved = result.id
                 savedState[KEY_SELECTED] = result.id
                 _state.update { it.copy(selectedId = result.id) }
             } else {

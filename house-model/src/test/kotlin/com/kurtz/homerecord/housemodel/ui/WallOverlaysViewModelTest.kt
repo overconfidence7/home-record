@@ -143,6 +143,16 @@ class WallOverlaysViewModelTest {
 
     @Test
     @AcceptanceCriterion("AC-C25")
+    fun savingBeforeTheFirstOverlayListArrivesStillSelectsTheNewOverlay() = test {
+        // CI run 46801321458: a list Room queried before the insert landed after Save and dropped the new selection.
+        val model = vm()
+        val id = drawPipe(model)
+        assertThat(model.state.value.selectedId).isEqualTo(id)
+        assertThat(stored().single().id).isEqualTo(id)
+    }
+
+    @Test
+    @AcceptanceCriterion("AC-C25")
     fun oneTapMakesASpotAndUndoAndCancelDropPoints() = test {
         val model = vm()
         loaded(model)
