@@ -3282,6 +3282,8 @@ S1 recheck (2026-11-26, after e4f33e3f): 149 warnings, 0 errors. Fixed: Autoboxi
 - PluralsCandidate (3): HM panel_two_pole_description and breaker_where_two ("Slots %1$d and %2$d") and FL log_drop_photo ("Leave photo %1$d out of the log") put an ordinal slot or photo number before a word, not a count; no plural form applies.
 - ConfigurationScreenWidthHeight (1): BarLabelSize reads LocalWindowInfo.containerSize and falls back to Configuration.screenWidthDp only while that is 0 (first frame, tests).
 
+S1 recheck (2026-12-02, after 515eb1ff): 149 warnings, 0 errors, all of the kinds justified above (VisibleForTests 60, UseKtx 52, GradleDependency 18, ComposableNaming 5, ExifInterface 4, PluralsCandidate 3, NewerVersionAvailable 2, FrequentlyChangingValue 2, AndroidGradlePluginVersion 2, ConfigurationScreenWidthHeight 1). The only hits in WallOverlaysViewModel.kt are the existing VisibleForTests default handle and a UseKtx style suggestion on line 37; the 515eb1ff fix added none.
+
 S1 recheck (2026-11-26, after 555d27cc): 151 warnings, 0 errors. The 2 new ones are GradleDependency/NewerVersionAvailable for upstream releases published since (AGP 9.5.3, sceneview 4.76.0, Compose BOM 2026.11.01 and others); same justification as above. 555d27cc's FloorSceneView change adds no warning beyond its existing UseKtx createBitmap.
 
 ## Builder ship-ready S3: strings (2026-11-07)
