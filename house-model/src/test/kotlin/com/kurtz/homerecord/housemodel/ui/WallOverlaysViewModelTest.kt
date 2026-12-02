@@ -264,6 +264,20 @@ class WallOverlaysViewModelTest {
     }
 
     @Test
+    fun aJustSavedOverlayStaysSelectedAfterProcessDeath() = test {
+        // S5 recheck after 515eb1ff: the in-memory justSaved guard is lost with the process; the saved key must carry it.
+        val saved = SavedStateHandle()
+        val first = vm(saved = saved)
+        loaded(first)
+        val id = drawPipe(first)
+        val second = vm(saved = saved)
+        val state = withTimeout(10_000) { second.state.first { !it.loading && it.overlays.isNotEmpty() } }
+        assertThat(state.selectedId).isEqualTo(id)
+        assertThat(state.selected?.label).isEqualTo("Sink supply")
+        assertThat(state.form).isNull()
+    }
+
+    @Test
     fun opensWithTheOverlayPickedFromTheRoomPageAndPlainWallWithoutAPhoto() = test {
         val draft = com.kurtz.homerecord.housemodel.overlays.OverlayDraft(OverlayKind.OUTLET, listOf(OverlayPoint(0.5f, 0.8f)), WallStage.FINISHED)
         val homeId = homes.roomLocation("k")!!.homeId
