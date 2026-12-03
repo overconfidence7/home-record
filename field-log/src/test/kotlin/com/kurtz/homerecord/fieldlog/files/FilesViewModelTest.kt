@@ -85,7 +85,7 @@ class FilesViewModelTest {
 
     @Test fun unreadableFileShowsNotice() {
         vm.added(null)
-        assertThat(current().notice).isEqualTo(FilesNotice.AddFailed)
+        assertThat(current { it.notice != null }.notice).isEqualTo(FilesNotice.AddFailed)
     }
 
     @Test fun renameAndDeleteAskFirst() {
@@ -113,7 +113,7 @@ class FilesViewModelTest {
         vm.onEvent(FilesEvent.Query("PERMIT"))
         assertThat(current { it.results.isNotEmpty() }.results.map { it.name }).containsExactly("Electrical permit.pdf")
         vm.onEvent(FilesEvent.Query(""))
-        assertThat(current().results).isEmpty()
+        assertThat(current { it.query.isEmpty() }.results).isEmpty()
     }
 
     @Test fun uploadStatusAndOfflineToggleReachTheRow() {
