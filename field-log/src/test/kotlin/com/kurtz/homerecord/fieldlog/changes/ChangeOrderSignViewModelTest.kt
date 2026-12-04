@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.fieldlog.changes
 
+import com.kurtz.homerecord.fieldlog.ViewModelScopes
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelProvider
@@ -42,6 +43,7 @@ class ChangeOrderSignViewModelTest {
     private lateinit var db: HomeRecordDatabase
     private lateinit var orders: JobChangeOrders
     private val store = ViewModelStore()
+    private val scopes = ViewModelScopes()
     private var made = 0
     private var coId = ""
     private val written = mutableListOf<List<SignatureStroke>>()
@@ -61,6 +63,7 @@ class ChangeOrderSignViewModelTest {
     }
 
     @After fun tearDown() {
+        scopes.cancelAll()
         store.clear()
         db.close()
         Dispatchers.resetMain()
@@ -68,7 +71,7 @@ class ChangeOrderSignViewModelTest {
 
     private fun vm(manage: Boolean = true, saved: SavedStateHandle = SavedStateHandle(), id: String = coId): ChangeOrderSignViewModel {
         val deps = ChangeOrderSignDeps("j1", id, orders, flowOf(manage), writeImage = { s -> written += s; if (writeOk) "/m/sig-${written.size}.png" else null })
-        return ViewModelProvider.create(store, viewModelFactory { initializer { ChangeOrderSignViewModel(deps, saved) } })["vm${made++}", ChangeOrderSignViewModel::class]
+        return scopes.track(ViewModelProvider.create(store, viewModelFactory { initializer { ChangeOrderSignViewModel(deps, saved) } })["vm${made++}", ChangeOrderSignViewModel::class])
     }
 
     private fun ChangeOrderSignViewModel.current(until: (ChangeOrderSignUiState) -> Boolean = { true }) = runBlocking {

@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.fieldlog.changes
 
+import com.kurtz.homerecord.fieldlog.ViewModelScopes
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelProvider
@@ -45,6 +46,7 @@ class ChangeOrderFormViewModelTest {
     private lateinit var db: HomeRecordDatabase
     private lateinit var orders: JobChangeOrders
     private val store = ViewModelStore()
+    private val scopes = ViewModelScopes()
     private var made = 0
     private var lineIds = 0
 
@@ -57,6 +59,7 @@ class ChangeOrderFormViewModelTest {
     }
 
     @After fun tearDown() {
+        scopes.cancelAll()
         store.clear()
         db.close()
         Dispatchers.resetMain()
@@ -112,7 +115,7 @@ class ChangeOrderFormViewModelTest {
             signatureImage = { coId -> orders.signatureImage(coId) { drawn += coId; "/m/drawn-$coId.png" } },
             now = { clock },
         )
-        return ViewModelProvider.create(store, viewModelFactory { initializer { ChangeOrderFormViewModel(deps, saved) } })["vm${made++}", ChangeOrderFormViewModel::class]
+        return scopes.track(ViewModelProvider.create(store, viewModelFactory { initializer { ChangeOrderFormViewModel(deps, saved) } })["vm${made++}", ChangeOrderFormViewModel::class])
     }
 
     private fun ChangeOrderFormViewModel.current(until: (ChangeOrderFormUiState) -> Boolean = { true }) = runBlocking {

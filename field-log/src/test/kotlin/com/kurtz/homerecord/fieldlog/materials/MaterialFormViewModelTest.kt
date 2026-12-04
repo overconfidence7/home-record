@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.fieldlog.materials
 
+import com.kurtz.homerecord.fieldlog.ViewModelScopes
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelProvider
@@ -40,6 +41,7 @@ class MaterialFormViewModelTest {
     private lateinit var db: HomeRecordDatabase
     private lateinit var materials: JobMaterials
     private val store = ViewModelStore()
+    private val scopes = ViewModelScopes()
     private var made = 0
     private val jobs = listOf(JobOption("j1", "Hale kitchen"))
     private val read = mutableListOf<String>()
@@ -54,6 +56,7 @@ class MaterialFormViewModelTest {
     }
 
     @After fun tearDown() {
+        scopes.cancelAll()
         store.clear()
         db.close()
         Dispatchers.resetMain()
@@ -67,7 +70,7 @@ class MaterialFormViewModelTest {
             id, materials, flowOf(jobs), receipts = { uri -> read += uri; receipt }, today = { LocalDate.of(2026, 11, 4) },
             fetchReceipt = { mid -> fetches += mid; fetched },
         )
-        return ViewModelProvider.create(store, viewModelFactory { initializer { MaterialFormViewModel(deps, saved) } })["vm${made++}", MaterialFormViewModel::class]
+        return scopes.track(ViewModelProvider.create(store, viewModelFactory { initializer { MaterialFormViewModel(deps, saved) } })["vm${made++}", MaterialFormViewModel::class])
     }
 
     private fun MaterialFormViewModel.current(until: (MaterialFormUiState) -> Boolean = { true }) = runBlocking {
