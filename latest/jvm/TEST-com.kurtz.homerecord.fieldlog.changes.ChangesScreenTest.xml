@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.changes.ChangesScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:14.885Z" hostname="runnervm5g69j" time="0.719">
+  <properties/>
+  <testcase name="photosShowWithRemoveAndTheSheetTicksAPhoto" classname="com.kurtz.homerecord.fieldlog.changes.ChangesScreenTest" time="0.238"/>
+  <testcase name="formShowsLineAmountsTotalAndSpeak" classname="com.kurtz.homerecord.fieldlog.changes.ChangesScreenTest" time="0.185"/>
+  <testcase name="listShowsStatusClientAndTotalAndOpensForManagers" classname="com.kurtz.homerecord.fieldlog.changes.ChangesScreenTest" time="0.101"/>
+  <testcase name="crewGetNoNewButton" classname="com.kurtz.homerecord.fieldlog.changes.ChangesScreenTest" time="0.067"/>
+  <testcase name="aBadQuantityShowsItsErrorAndSaveStaysOff" classname="com.kurtz.homerecord.fieldlog.changes.ChangesScreenTest" time="0.124"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

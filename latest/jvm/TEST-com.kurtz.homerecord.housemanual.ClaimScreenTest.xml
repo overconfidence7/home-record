@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.ClaimScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:02.471Z" hostname="runnervm5g69j" time="0.665">
+  <properties/>
+  <testcase name="signInExplainsItselfOnce" classname="com.kurtz.homerecord.housemanual.ClaimScreenTest" time="0.134"/>
+  <testcase name="offlineOffersRetryAndClose" classname="com.kurtz.homerecord.housemanual.ClaimScreenTest" time="0.096"/>
+  <testcase name="signedOutShowsTheIntroAndTheSignInForm" classname="com.kurtz.homerecord.housemanual.ClaimScreenTest" time="0.199"/>
+  <testcase name="downloadingNamesTheContractor" classname="com.kurtz.homerecord.housemanual.ClaimScreenTest" time="0.12"/>
+  <testcase name="anExpiredLinkOnlyCloses" classname="com.kurtz.homerecord.housemanual.ClaimScreenTest" time="0.098"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

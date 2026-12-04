@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:52:02.332Z" hostname="runnervm5g69j" time="0.541">
+  <properties/>
+  <testcase name="buildsTheFloorWithRoomsAtItsCeilingHeight" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.055"/>
+  <testcase name="overlaysAndPlacedItemsBecomeMarkersShownByTheSharedLayerToggles" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.048"/>
+  <testcase name="theFloorAboveShowsOverAFadedMainAndAllFloorsSurvivesProcessDeath" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.086"/>
+  <testcase name="theLayersOpenAsTheHouseTabLeftThem" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.043"/>
+  <testcase name="aNewWallPhotoShowsAtItsStageAndTheStageSurvivesProcessDeath" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.063"/>
+  <testcase name="resetViewBumpsTheCounterAndAFailedBuildOffersRetry" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.046"/>
+  <testcase name="opensOnTheGivenFloorAndSwitchesFloors" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.033"/>
+  <testcase name="viewIn3DFromTheRoomPageOpensInsideTheRoom" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.04"/>
+  <testcase name="fieldLogOpensOnRoughInWithTheCrewsPhotoPaintedOn" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.046"/>
+  <testcase name="aRoomViewCountsOnlyThatRoomsWalls" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.034"/>
+  <testcase name="aTappedRoomPutsTheCameraInsideUntilBackToFloorAndSurvivesProcessDeath" classname="com.kurtz.homerecord.housemodel.ui.House3DViewModelTest" time="0.041"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

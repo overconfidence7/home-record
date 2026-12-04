@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.walls.ReplacedFilesTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:52:04.656Z" hostname="runnervm5g69j" time="0.229">
+  <properties/>
+  <testcase name="aPhotoSharedWithTheOtherPartOfASplitWallIsKept" classname="com.kurtz.homerecord.housemodel.walls.ReplacedFilesTest" time="0.064"/>
+  <testcase name="replacingOrRemovingAnOverlayPhotoDeletesTheOldFile" classname="com.kurtz.homerecord.housemodel.walls.ReplacedFilesTest" time="0.04"/>
+  <testcase name="deletingAWallPhotoDeletesItsFiles" classname="com.kurtz.homerecord.housemodel.walls.ReplacedFilesTest" time="0.019"/>
+  <testcase name="retakingAWallPhotoDeletesTheOldPhotoAndItsStraightenedCopy" classname="com.kurtz.homerecord.housemodel.walls.ReplacedFilesTest" time="0.019"/>
+  <testcase name="aPhotoWhoseCopyIsItselfIsDeletedOnce" classname="com.kurtz.homerecord.housemodel.walls.ReplacedFilesTest" time="0.028"/>
+  <testcase name="aFailedDeleteDoesNotFailTheSave" classname="com.kurtz.homerecord.housemodel.walls.ReplacedFilesTest" time="0.02"/>
+  <testcase name="deletingAnOverlayDeletesItsPhoto" classname="com.kurtz.homerecord.housemodel.walls.ReplacedFilesTest" time="0.017"/>
+  <testcase name="aPhotoAtAnotherStageIsLeftAlone" classname="com.kurtz.homerecord.housemodel.walls.ReplacedFilesTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

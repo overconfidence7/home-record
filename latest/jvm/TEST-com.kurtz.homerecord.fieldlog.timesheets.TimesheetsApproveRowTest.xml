@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsApproveRowTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:45.712Z" hostname="runnervm5g69j" time="0.318">
+  <properties/>
+  <testcase name="openedRowOffersApproveForThatPersonOnly" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsApproveRowTest" time="0.059"/>
+  <testcase name="approvedWeekShowsNoApproveEvenWhenOpen" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsApproveRowTest" time="0.081"/>
+  <testcase name="collapsedRowsHaveNoApproveButtons" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsApproveRowTest" time="0.171"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

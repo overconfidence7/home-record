@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:31.981Z" hostname="runnervm5g69j" time="0.496">
+  <properties/>
+  <testcase name="loads caption rooms and phases of the job" classname="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" time="0.022"/>
+  <testcase name="delete asks first then removes the photo" classname="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" time="0.023"/>
+  <testcase name="unknown photo is reported missing" classname="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" time="0.022"/>
+  <testcase name="photo on this phone is shown without a download" classname="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" time="0.038"/>
+  <testcase name="unsaved caption survives process death" classname="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" time="0.045"/>
+  <testcase name="crew and an off-job lead cannot delete" classname="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" time="0.224"/>
+  <testcase name="photo from another phone downloads with offline and retry" classname="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" time="0.018"/>
+  <testcase name="crew may delete their own photo and sees who took it" classname="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" time="0.015"/>
+  <testcase name="caption and tags are saved and queued for sync" classname="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" time="0.04"/>
+  <testcase name="before toggles on and off and keeps the phase" classname="com.kurtz.homerecord.fieldlog.photos.PhotoDetailViewModelTest" time="0.045"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

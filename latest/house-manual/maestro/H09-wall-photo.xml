@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="118.514" timestamp="2026-12-04T21:05:12">
+    <testcase id="H09-wall-photo" name="H09-wall-photo" classname="H09-wall-photo" file="/home/runner/work/home-record/home-record/qa/flows/house-manual/H09-wall-photo.yaml" time="118.482" timestamp="2026-12-04T21:05:12" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

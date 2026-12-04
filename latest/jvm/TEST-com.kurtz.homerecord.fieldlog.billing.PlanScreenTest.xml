@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.billing.PlanScreenTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:04.952Z" hostname="runnervm5g69j" time="0.77">
+  <properties/>
+  <testcase name="pricesFailedShowsRetry" classname="com.kurtz.homerecord.fieldlog.billing.PlanScreenTest" time="0.086"/>
+  <testcase name="planRowIsTheOwnersOnly" classname="com.kurtz.homerecord.fieldlog.billing.PlanScreenTest" time="0.237"/>
+  <testcase name="crewAfterThePlanEndsSeesRenewAndNoClockIn" classname="com.kurtz.homerecord.fieldlog.billing.PlanScreenTest" time="0.081"/>
+  <testcase name="lapsedOwnerSeesPricesBuysAndCanSignOutButHasNoBack" classname="com.kurtz.homerecord.fieldlog.billing.PlanScreenTest" time="0.126"/>
+  <testcase name="currentPlanHasNoBuyButton" classname="com.kurtz.homerecord.fieldlog.billing.PlanScreenTest" time="0.113"/>
+  <testcase name="trialFromMoreShowsDaysLeftAndBack" classname="com.kurtz.homerecord.fieldlog.billing.PlanScreenTest" time="0.118"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

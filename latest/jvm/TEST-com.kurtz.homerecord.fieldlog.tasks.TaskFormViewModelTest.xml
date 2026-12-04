@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:42.108Z" hostname="runnervm5g69j" time="0.388">
+  <properties/>
+  <testcase name="pinOnPlanDropsThePinAndFillsTheRoom" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.028"/>
+  <testcase name="editLoadsTheTaskAndSavesOverIt" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.02"/>
+  <testcase name="aTaskArrivingOnAnotherJobKeepsTheError" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.018"/>
+  <testcase name="crewCannotOpenTheForm" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.016"/>
+  <testcase name="removeFilePinTakesTheTaskOffTheFile" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.019"/>
+  <testcase name="savingTheFormKeepsAFilePinDroppedWhileItWasOpen" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.02"/>
+  <testcase name="crewOpenTheirOwnTaskReadOnly" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.018"/>
+  <testcase name="managersStillGetTheFormForTheirOwnTask" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.023"/>
+  <testcase name="noPlanMeansNoPinPicker" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.017"/>
+  <testcase name="crewTaskArrivingBySyncLoadsReadOnly" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.016"/>
+  <testcase name="pinOnAnotherFloorKeepsTheRoomAlreadyChosenAndCanBeRemoved" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.016"/>
+  <testcase name="newTaskSavesEveryField" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.016"/>
+  <testcase name="crewCannotOpenSomeoneElsesTask" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.015"/>
+  <testcase name="readOnlyChangesNothing" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.018"/>
+  <testcase name="newTaskHereSavesPinnedOnThePage" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.017"/>
+  <testcase name="theFormLoadsOnceTheRightToEditArrives" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.016"/>
+  <testcase name="aTaskFromAnotherJobDoesNotOpen" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.015"/>
+  <testcase name="typingSurvivesProcessDeath" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.015"/>
+  <testcase name="aTaskArrivingBySyncLoadsTheFormThatWasOnTheError" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.016"/>
+  <testcase name="blankTitleDoesNotSaveAndShowsTheError" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.016"/>
+  <testcase name="deleteAsksThenRemoves" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.015"/>
+  <testcase name="openSheetSurvivesProcessDeath" classname="com.kurtz.homerecord.fieldlog.tasks.TaskFormViewModelTest" time="0.015"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

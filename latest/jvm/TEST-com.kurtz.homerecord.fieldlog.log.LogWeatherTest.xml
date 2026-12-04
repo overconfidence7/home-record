@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.log.LogWeatherTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:29.045Z" hostname="runnervm5g69j" time="0.226">
+  <properties/>
+  <testcase name="formParsesTemperaturesAndRainAndFlagsBadInput" classname="com.kurtz.homerecord.fieldlog.log.LogWeatherTest" time="0.021"/>
+  <testcase name="lookItUpAgainClearsTheHandEditAndFetchesTheProxy" classname="com.kurtz.homerecord.fieldlog.log.LogWeatherTest" time="0.051"/>
+  <testcase name="saveWithErrorsShowsThemAndSavesNothing" classname="com.kurtz.homerecord.fieldlog.log.LogWeatherTest" time="0.025"/>
+  <testcase name="lookItUpAgainOfflineKeepsTheTypedWeatherShownButNoLongerHandEntered" classname="com.kurtz.homerecord.fieldlog.log.LogWeatherTest" time="0.041"/>
+  <testcase name="noLogOnThePhoneOrCrewShowTheErrorState" classname="com.kurtz.homerecord.fieldlog.log.LogWeatherTest" time="0.025"/>
+  <testcase name="typedWeatherIsSavedAndALaterLookupNeverReplacesIt" classname="com.kurtz.homerecord.fieldlog.log.LogWeatherTest" time="0.033"/>
+  <testcase name="theTypedFormSurvivesProcessDeath" classname="com.kurtz.homerecord.fieldlog.log.LogWeatherTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

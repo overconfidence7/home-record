@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.home.HomeSummaryBuilderTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:59.999Z" hostname="runnervm5g69j" time="0.009">
+  <properties/>
+  <testcase name="listsExpiringWarrantiesOverdueRemindersAndMissingMakeModel" classname="com.kurtz.homerecord.housemodel.home.HomeSummaryBuilderTest" time="0.008"/>
+  <testcase name="nothingToShowIsEmptyAndSnoozedRemindersWait" classname="com.kurtz.homerecord.housemodel.home.HomeSummaryBuilderTest" time="0.001"/>
+  <testcase name="countsShutoffsAndKeepsFiveNewestItems" classname="com.kurtz.homerecord.housemodel.home.HomeSummaryBuilderTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

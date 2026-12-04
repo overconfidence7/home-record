@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.billing.CompanyBillingRulesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:19.248Z" hostname="runnervm5g69j" time="0.008">
+  <properties/>
+  <testcase name="appUserIdIsTheCompanyIdTheWebhookExpects" classname="com.kurtz.homerecord.core.billing.CompanyBillingRulesTest" time="0.002"/>
+  <testcase name="packagesMapToSoloOrCrewByIdentifier" classname="com.kurtz.homerecord.core.billing.CompanyBillingRulesTest" time="0.002"/>
+  <testcase name="offersAreSoloThenCrewOncePerPlan" classname="com.kurtz.homerecord.core.billing.CompanyBillingRulesTest" time="0.001"/>
+  <testcase name="activeEntitlementPrefersCrew" classname="com.kurtz.homerecord.core.billing.CompanyBillingRulesTest" time="0.0"/>
+  <testcase name="unavailableBillingFailsEveryCall" classname="com.kurtz.homerecord.core.billing.CompanyBillingRulesTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

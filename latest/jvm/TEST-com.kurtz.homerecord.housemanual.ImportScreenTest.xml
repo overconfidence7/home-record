@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.ImportScreenTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:11.456Z" hostname="runnervm5g69j" time="0.261">
+  <properties/>
+  <testcase name="countsConflictPickAndImport" classname="com.kurtz.homerecord.housemanual.ImportScreenTest" time="0.085"/>
+  <testcase name="doneOffersToShowTheHome" classname="com.kurtz.homerecord.housemanual.ImportScreenTest" time="0.06"/>
+  <testcase name="nothingNewDisablesImport" classname="com.kurtz.homerecord.housemanual.ImportScreenTest" time="0.066"/>
+  <testcase name="doneSaysOnlyWhatTheHandoffHeld" classname="com.kurtz.homerecord.housemanual.ImportScreenTest" time="0.046"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

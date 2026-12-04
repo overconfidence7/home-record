@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.photo.PhotoEditsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:42.502Z" hostname="runnervm5g69j" time="0.094">
+  <properties/>
+  <testcase name="missingPhotoChangesNothing" classname="com.kurtz.homerecord.core.photo.PhotoEditsTest" time="0.024"/>
+  <testcase name="captionIsTrimmedAndBlankClearsIt" classname="com.kurtz.homerecord.core.photo.PhotoEditsTest" time="0.025"/>
+  <testcase name="beforeMarkKeepsThePhaseAndCanBeTakenOff" classname="com.kurtz.homerecord.core.photo.PhotoEditsTest" time="0.022"/>
+  <testcase name="deleteIsSoftAndQueued" classname="com.kurtz.homerecord.core.photo.PhotoEditsTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

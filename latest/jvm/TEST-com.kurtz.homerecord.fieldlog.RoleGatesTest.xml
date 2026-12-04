@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.RoleGatesTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:01.943Z" hostname="runnervm5g69j" time="2.999">
+  <properties/>
+  <testcase name="todayEmptyStateForOwnerOffersAddJob" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.197"/>
+  <testcase name="todayEmptyStateForOwnerOffersInvite" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.13"/>
+  <testcase name="jobsShowNewJobForOwner" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.148"/>
+  <testcase name="officeSeesTeamAndCompany" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.157"/>
+  <testcase name="photoHasNoDeleteWithoutTheRight" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.603"/>
+  <testcase name="jobOverviewHidesEditWithoutTheRight" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.077"/>
+  <testcase name="leadSeesMaterials" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.133"/>
+  <testcase name="crewDoesNotSeeTeamOrCompany" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.084"/>
+  <testcase name="signOutAsksFirst" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.435"/>
+  <testcase name="jobsHideNewJobWithoutTheRight" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.073"/>
+  <testcase name="filesAreViewOnlyWithoutTheRight" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.358"/>
+  <testcase name="todayEmptyStateForCrewHasNoInviteButton" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.09"/>
+  <testcase name="leadDoesNotSeeTeamOrCompany" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.12"/>
+  <testcase name="photoActionsAreEvents" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.16"/>
+  <testcase name="ownerSeesTeamAndCompany" classname="com.kurtz.homerecord.fieldlog.RoleGatesTest" time="0.218"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

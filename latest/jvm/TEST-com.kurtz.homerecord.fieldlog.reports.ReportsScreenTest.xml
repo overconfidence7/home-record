@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.reports.ReportsScreenTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:40.156Z" hostname="runnervm5g69j" time="0.478">
+  <properties/>
+  <testcase name="noDelaysSaysSo" classname="com.kurtz.homerecord.fieldlog.reports.ReportsScreenTest" time="0.075"/>
+  <testcase name="aPhotoReportRowSharesAndAJobWithNoPhotosDoesNot" classname="com.kurtz.homerecord.fieldlog.reports.ReportsScreenTest" time="0.075"/>
+  <testcase name="eachReportIsOneTabAway" classname="com.kurtz.homerecord.fieldlog.reports.ReportsScreenTest" time="0.05"/>
+  <testcase name="noHoursIsOneRowAndTheDelaysStayInView" classname="com.kurtz.homerecord.fieldlog.reports.ReportsScreenTest" time="0.089"/>
+  <testcase name="delaysShowPerJobAndOpenTheDaysLog" classname="com.kurtz.homerecord.fieldlog.reports.ReportsScreenTest" time="0.095"/>
+  <testcase name="aJobSummaryRowAsksForItsPdfAndAFailureSaysSo" classname="com.kurtz.homerecord.fieldlog.reports.ReportsScreenTest" time="0.085"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

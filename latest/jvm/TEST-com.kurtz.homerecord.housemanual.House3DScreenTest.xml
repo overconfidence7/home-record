@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.House3DScreenTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:08.921Z" hostname="runnervm5g69j" time="1.839">
+  <properties/>
+  <testcase name="theRoomPageOffersViewIn3D" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.106"/>
+  <testcase name="allFloorsTitlesTheView" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.2"/>
+  <testcase name="aFailedBuildOffersRetry" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.153"/>
+  <testcase name="tappingAShownMarkerOpensIt" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.132"/>
+  <testcase name="layerChipsToggleTheMarkersAndEachShownMarkerOffersAnOpenAction" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.139"/>
+  <testcase name="theSceneTagAndDescriptionSitOnAComposeBoxAroundTheRenderer" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.125"/>
+  <testcase name="showsTheFloorWithResetViewStagesAndFloors" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.188"/>
+  <testcase name="allFloorsChipShowsTheStackAndTheFadedFloorsAreNamed" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.202"/>
+  <testcase name="anEmptyFloorOffersEditPlanAndAFailureOffersRetry" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.193"/>
+  <testcase name="standingInARoomNamesItAndBackToFloorLeavesIt" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.118"/>
+  <testcase name="theFloorViewHasNoBackToFloorAndATapOnARoomStandsInIt" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.111"/>
+  <testcase name="theChosenStageIsExposedAsChecked" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.083"/>
+  <testcase name="theHouseTabOpens3DOnlyWhenTheFloorHasRooms" classname="com.kurtz.homerecord.housemanual.House3DScreenTest" time="0.08"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

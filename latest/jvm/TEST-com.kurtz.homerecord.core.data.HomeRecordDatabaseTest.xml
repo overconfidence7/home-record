@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.data.HomeRecordDatabaseTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:33.424Z" hostname="runnervm5g69j" time="0.211">
+  <properties/>
+  <testcase name="homeRoundTrips" classname="com.kurtz.homerecord.core.data.HomeRecordDatabaseTest" time="0.052"/>
+  <testcase name="floorsListInOrder" classname="com.kurtz.homerecord.core.data.HomeRecordDatabaseTest" time="0.033"/>
+  <testcase name="upsertReplacesSameId" classname="com.kurtz.homerecord.core.data.HomeRecordDatabaseTest" time="0.028"/>
+  <testcase name="outboxReturnsPendingInOrderAndMarksSent" classname="com.kurtz.homerecord.core.data.HomeRecordDatabaseTest" time="0.023"/>
+  <testcase name="fieldLogEntitiesPersist" classname="com.kurtz.homerecord.core.data.HomeRecordDatabaseTest" time="0.028"/>
+  <testcase name="softDeleteHidesRowAndBumpsUpdatedAt" classname="com.kurtz.homerecord.core.data.HomeRecordDatabaseTest" time="0.044"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

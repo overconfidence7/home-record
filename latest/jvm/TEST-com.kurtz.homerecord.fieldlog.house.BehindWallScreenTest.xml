@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.house.BehindWallScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:22.645Z" hostname="runnervm5g69j" time="0.551">
+  <properties/>
+  <testcase name="eachWallSaysWhichPhotoComesNextAndOpensTheCameraSheet" classname="com.kurtz.homerecord.fieldlog.house.BehindWallScreenTest" time="0.083"/>
+  <testcase name="noRoomsOffersEditPlan" classname="com.kurtz.homerecord.fieldlog.house.BehindWallScreenTest" time="0.063"/>
+  <testcase name="theHouseTabOffersBehindTheWallOnceRoomsAreDrawn" classname="com.kurtz.homerecord.fieldlog.house.BehindWallScreenTest" time="0.159"/>
+  <testcase name="roomsShowTheirWallProgressAndOpenTheirWalls" classname="com.kurtz.homerecord.fieldlog.house.BehindWallScreenTest" time="0.071"/>
+  <testcase name="theSheetNamesTheWallAndTheStage" classname="com.kurtz.homerecord.fieldlog.house.BehindWallScreenTest" time="0.171"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.coreui.platform.IntentsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:33.688Z" hostname="runnervm5g69j" time="0.361">
+  <properties/>
+  <testcase name="mapUriPinsTheLabelledPoint" classname="com.kurtz.homerecord.coreui.platform.IntentsTest" time="0.031"/>
+  <testcase name="copyWritesTheContentAndReportsAnUnreadableUri" classname="com.kurtz.homerecord.coreui.platform.IntentsTest" time="0.155"/>
+  <testcase name="shareTextOpensAChooserWithTheText" classname="com.kurtz.homerecord.coreui.platform.IntentsTest" time="0.052"/>
+  <testcase name="shareOfAMissingFileDoesNothing" classname="com.kurtz.homerecord.coreui.platform.IntentsTest" time="0.029"/>
+  <testcase name="openMapFiresAViewIntentOrNothingWithoutAMapsApp" classname="com.kurtz.homerecord.coreui.platform.IntentsTest" time="0.073"/>
+  <testcase name="openAppSettingsTargetsThisPackage" classname="com.kurtz.homerecord.coreui.platform.IntentsTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

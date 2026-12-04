@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.PanelViewModelTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:18.299Z" hostname="runnervm5g69j" time="0.659">
+  <properties/>
+  <testcase name="tappingAnOpenSlotAddsALabeledBreakerThatFeedsARoomAndAnItem" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.056"/>
+  <testcase name="aDeletedItemShowsTheMissingStateAndMakesNoPanel" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.027"/>
+  <testcase name="panelDetailsSaveSlotCountMainAmpsAndBrandButNotBelowTheBreakersInUse" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.049"/>
+  <testcase name="touchAndHoldOnASinglePoleBreakerAddsATandemInTheSameSlot" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.038"/>
+  <testcase name="openedFromABreakerChipTheSlotIsMarkedForTwoSecondsAndNotAgainAfterRotation" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.046"/>
+  <testcase name="openedFromMoreThePanelMarksNoSlot" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.039"/>
+  <testcase name="twoPolesIntoATakenSlotSaysWhichSlotAndDoesNotSave" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.082"/>
+  <testcase name="openingAPanelItemMakesItsFortySlotPanelOnceAndNamesTheScreenAfterTheItem" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.048"/>
+  <testcase name="openPhotoSheetSurvivesProcessDeath" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.048"/>
+  <testcase name="aPanelPhotoComesFromTheCameraOrThePickerAndCanBeRemoved" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.062"/>
+  <testcase name="aTwoPoleBreakerShowsAsOneTallCellAndATandemAsTwoHalves" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.04"/>
+  <testcase name="editingABreakerSurvivesProcessDeathAndDeleteAsksThenFreesTheSlot" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.066"/>
+  <testcase name="shareLegendExportsThePanelWithFeedsAndClearsAfterHandled" classname="com.kurtz.homerecord.housemanual.PanelViewModelTest" time="0.048"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

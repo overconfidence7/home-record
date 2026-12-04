@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.today.TodayPhotosScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:46.935Z" hostname="runnervm5g69j" time="0.336">
+  <properties/>
+  <testcase name="noPhotosNoRowAndNoLiveJobNoButton" classname="com.kurtz.homerecord.fieldlog.today.TodayPhotosScreenTest" time="0.07"/>
+  <testcase name="theCameraButtonIsAFullTouchTarget" classname="com.kurtz.homerecord.fieldlog.today.TodayPhotosScreenTest" time="0.054"/>
+  <testcase name="pickingAJobInTheSheetCapturesForIt" classname="com.kurtz.homerecord.fieldlog.today.TodayPhotosScreenTest" time="0.102"/>
+  <testcase name="theCameraButtonAsksToCapture" classname="com.kurtz.homerecord.fieldlog.today.TodayPhotosScreenTest" time="0.047"/>
+  <testcase name="recentPhotosOpenOnTapAndSayWhichJob" classname="com.kurtz.homerecord.fieldlog.today.TodayPhotosScreenTest" time="0.05"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

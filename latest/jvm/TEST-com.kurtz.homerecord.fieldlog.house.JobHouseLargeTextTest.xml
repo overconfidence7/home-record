@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.house.JobHouseLargeTextTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:23.413Z" hostname="runnervm5g69j" time="0.22">
+  <properties/>
+  <testcase name="atDoubleTextThePlanKeepsMostOfTheScreenAndTheRestOfTheActionsSitInAMenu" classname="com.kurtz.homerecord.fieldlog.house.JobHouseLargeTextTest" time="0.076"/>
+  <testcase name="handOffIsAnActionOnlyWhenTheJobOffersIt" classname="com.kurtz.homerecord.fieldlog.house.JobHouseLargeTextTest" time="0.052"/>
+  <testcase name="atNormalTextEveryActionIsAButtonAndTheHeaderStaysOff" classname="com.kurtz.homerecord.fieldlog.house.JobHouseLargeTextTest" time="0.044"/>
+  <testcase name="withoutTheHandoffThereIsNoHandOffButton" classname="com.kurtz.homerecord.fieldlog.house.JobHouseLargeTextTest" time="0.046"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

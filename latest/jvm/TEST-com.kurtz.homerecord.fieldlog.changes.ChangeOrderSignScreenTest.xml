@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.changes.ChangeOrderSignScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:13.929Z" hostname="runnervm5g69j" time="0.787">
+  <properties/>
+  <testcase name="signedFormShowsSignerAndDuplicateAndNoSignButton" classname="com.kurtz.homerecord.fieldlog.changes.ChangeOrderSignScreenTest" time="0.108"/>
+  <testcase name="draftFormSignsOnlyWithAPricedLine" classname="com.kurtz.homerecord.fieldlog.changes.ChangeOrderSignScreenTest" time="0.184"/>
+  <testcase name="linkSectionSendsAndTurnsOffAndHidesWithoutTheRole" classname="com.kurtz.homerecord.fieldlog.changes.ChangeOrderSignScreenTest" time="0.272"/>
+  <testcase name="signAndClearSendTheirEventsOnceDrawn" classname="com.kurtz.homerecord.fieldlog.changes.ChangeOrderSignScreenTest" time="0.098"/>
+  <testcase name="drawingOnThePadSendsAStrokeAndSignStaysOffWhileBlank" classname="com.kurtz.homerecord.fieldlog.changes.ChangeOrderSignScreenTest" time="0.119"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

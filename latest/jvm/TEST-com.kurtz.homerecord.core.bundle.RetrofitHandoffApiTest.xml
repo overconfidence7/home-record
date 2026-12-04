@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.bundle.RetrofitHandoffApiTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:31.466Z" hostname="runnervm5g69j" time="0.173">
+  <properties/>
+  <testcase name="offlineTooLargeAndServerErrorsAreTold" classname="com.kurtz.homerecord.core.bundle.RetrofitHandoffApiTest" time="0.134"/>
+  <testcase name="emailRuleAcceptsAddressesAndRefusesTheRest" classname="com.kurtz.homerecord.core.bundle.RetrofitHandoffApiTest" time="0.001"/>
+  <testcase name="postsTheFileWithCompanyJobEmailAndHomeName" classname="com.kurtz.homerecord.core.bundle.RetrofitHandoffApiTest" time="0.022"/>
+  <testcase name="noJobLeavesTheParameterOut" classname="com.kurtz.homerecord.core.bundle.RetrofitHandoffApiTest" time="0.016"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.RoomShutoffsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:26.495Z" hostname="runnervm5g69j" time="0.137">
+  <properties/>
+  <testcase name="aRoomWithoutShutoffsSaysHowToAddOne" classname="com.kurtz.homerecord.housemanual.RoomShutoffsTest" time="0.062"/>
+  <testcase name="shutoffsHereListsTheRoomsShutoffsMainsFirstAndOpensOne" classname="com.kurtz.homerecord.housemanual.RoomShutoffsTest" time="0.069"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

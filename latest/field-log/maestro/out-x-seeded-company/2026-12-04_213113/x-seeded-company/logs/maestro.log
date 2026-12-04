@@ -1,0 +1,43 @@
+21:31:18.134 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+21:31:18.137 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+21:31:18.137 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+21:31:18.137 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+21:31:18.138 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run _seed.yaml RUNNING
+21:31:18.138 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+21:31:18.138 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+21:31:18.138 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.kurtz.homerecord.fieldlog" with clear state RUNNING
+21:31:18.139 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.kurtz.homerecord.fieldlog
+21:31:18.782 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.kurtz.homerecord.fieldlog
+21:31:18.782 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.kurtz.homerecord.fieldlog app during launch
+21:31:18.902 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.kurtz.homerecord.fieldlog" with clear state COMPLETED
+21:31:18.903 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop com.kurtz.homerecord.fieldlog RUNNING
+21:31:18.904 [ INFO] maestro.Maestro.stopApp$lambda$7: Stopping app com.kurtz.homerecord.fieldlog
+21:31:18.996 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop com.kurtz.homerecord.fieldlog COMPLETED
+21:31:18.997 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open homerecord-qa-fl://seed?scenario=regression RUNNING
+21:31:19.005 [ INFO] maestro.Maestro.openLink: Opening link homerecord-qa-fl://seed?scenario=regression for app: com.kurtz.homerecord.fieldlog with autoVerify config as false
+21:31:19.860 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open homerecord-qa-fl://seed?scenario=regression COMPLETED
+21:31:19.860 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: fl_tab_today is visible RUNNING
+21:31:23.438 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: fl_tab_today is visible COMPLETED
+21:31:23.438 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run _seed.yaml COMPLETED
+21:31:23.439 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: fl_tab_more RUNNING
+21:31:23.789 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=fl_tab_more, clickable=true, bounds=[881,2127][1080,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[917,2211][1043,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=More, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[941,2253][1019,2295], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[949,2169][1012,2232], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[907,2138][1054,2264], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[881,2127][1080,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=881, y=2127, width=199, height=210))
+21:31:25.260 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+21:31:25.263 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (980, 2232) using hierarchy based logic for wait
+21:31:26.105 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+21:31:26.106 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: fl_tab_more COMPLETED
+21:31:26.106 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: fl_more_team is visible RUNNING
+21:31:26.217 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: fl_more_team is visible COMPLETED
+21:31:26.218 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: fl_more_company is visible RUNNING
+21:31:26.353 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: fl_more_company is visible COMPLETED
+21:31:26.353 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: fl_more_team RUNNING
+21:31:26.432 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=fl_more_team, clickable=true, bounds=[0,432][1080,579], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=Team, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[147,474][257,537], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=0, y=432, width=1080, height=147))
+21:31:27.612 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+21:31:27.613 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 505) using hierarchy based logic for wait
+21:31:28.580 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+21:31:28.581 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: fl_more_team COMPLETED
+21:31:28.581 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Casey Crew" is visible RUNNING
+21:31:28.696 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Casey Crew" is visible COMPLETED
+21:31:28.697 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot x-seeded-team RUNNING
+21:31:28.699 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+21:31:28.700 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:31:28.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot x-seeded-team COMPLETED

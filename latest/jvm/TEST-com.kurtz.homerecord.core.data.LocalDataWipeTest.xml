@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.data.LocalDataWipeTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:36.064Z" hostname="runnervm5g69j" time="0.149">
+  <properties/>
+  <testcase name="runsInsideTheExclusiveBlock" classname="com.kurtz.homerecord.core.data.LocalDataWipeTest" time="0.035"/>
+  <testcase name="missingDirectoryIsFine" classname="com.kurtz.homerecord.core.data.LocalDataWipeTest" time="0.039"/>
+  <testcase name="clearsTablesMediaAndPrefs" classname="com.kurtz.homerecord.core.data.LocalDataWipeTest" time="0.069"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

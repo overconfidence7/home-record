@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.clock.ClockSoloOwnerScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:16.042Z" hostname="runnervm5g69j" time="0.521">
+  <properties/>
+  <testcase name="withNoOneTickedTheButtonAsksToPick" classname="com.kurtz.homerecord.fieldlog.clock.ClockSoloOwnerScreenTest" time="0.102"/>
+  <testcase name="withACrewTheCardAndButtonStay" classname="com.kurtz.homerecord.fieldlog.clock.ClockSoloOwnerScreenTest" time="0.092"/>
+  <testcase name="aWeekWithHoursKeepsItsRows" classname="com.kurtz.homerecord.fieldlog.clock.ClockSoloOwnerScreenTest" time="0.142"/>
+  <testcase name="soloOwnerGetsOneInviteRowThatOpensTeam" classname="com.kurtz.homerecord.fieldlog.clock.ClockSoloOwnerScreenTest" time="0.108"/>
+  <testcase name="aWeekWithNoHoursIsOneLine" classname="com.kurtz.homerecord.fieldlog.clock.ClockSoloOwnerScreenTest" time="0.071"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

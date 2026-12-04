@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.log.LogScreenTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:26.160Z" hostname="runnervm5g69j" time="1.21">
+  <properties/>
+  <testcase name="aDayWithNoWeatherDataSaysNoWeatherNotOffline" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.109"/>
+  <testcase name="crewGetNoDropPutBackOrWeatherControls" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.059"/>
+  <testcase name="delaySheetOffersTheFiveReasonsAndSavesOnlyWithOne" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.048"/>
+  <testcase name="leadCanLeaveRecordLinesOutPutThemBackAndCorrectTheWeather" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.243"/>
+  <testcase name="sectionEditButtonsAreFullTouchTargets" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.1"/>
+  <testcase name="savedSectionIsBroughtBackIntoView" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.174"/>
+  <testcase name="leadGetsAnEditControlOnEverySectionAndOfflineWeatherIsSaid" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.206"/>
+  <testcase name="weatherFormListsTheConditionsAndSaysWhatIsWrong" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.093"/>
+  <testcase name="crewSeeTheLogWithNoEditControls" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.039"/>
+  <testcase name="sendAtTheTopShowsTheSentLine" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.057"/>
+  <testcase name="sendAtTheTopShowsTheSentLineWithTheLinkRow" classname="com.kurtz.homerecord.fieldlog.log.LogScreenTest" time="0.076"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

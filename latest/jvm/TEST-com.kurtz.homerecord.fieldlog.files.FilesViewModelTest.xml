@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:20.833Z" hostname="runnervm5g69j" time="0.607">
+  <properties/>
+  <testcase name="searchFindsByNameAcrossFolders" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.032"/>
+  <testcase name="unreadableFileShowsNotice" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.021"/>
+  <testcase name="addMenuOpensAndClosesOnEitherChoice" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.027"/>
+  <testcase name="failedScanShowsNotice" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.025"/>
+  <testcase name="scannedPdfIsNamedByDateAndNumberedInTheOpenFolder" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.043"/>
+  <testcase name="addedFileLandsInOpenFolderAndIsQueuedForUpload" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.038"/>
+  <testcase name="renameAndDeleteAskFirst" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.041"/>
+  <testcase name="duplicateFolderShowsNotice" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.064"/>
+  <testcase name="newFolderThenOpenItAndAddThere" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.029"/>
+  <testcase name="crewCannotAddRenameOrDelete" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.233"/>
+  <testcase name="scanNameSkipsTakenNamesIgnoringCase" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.019"/>
+  <testcase name="uploadStatusAndOfflineToggleReachTheRow" classname="com.kurtz.homerecord.fieldlog.files.FilesViewModelTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

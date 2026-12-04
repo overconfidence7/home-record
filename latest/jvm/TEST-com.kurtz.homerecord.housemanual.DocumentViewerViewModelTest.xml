@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.DocumentViewerViewModelTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:04.469Z" hostname="runnervm5g69j" time="0.35">
+  <properties/>
+  <testcase name="goneFileWithNoCloudCopyIsMissingNotOffline" classname="com.kurtz.homerecord.housemanual.DocumentViewerViewModelTest" time="0.062"/>
+  <testcase name="missingFileOrRecordShowsMissingState" classname="com.kurtz.homerecord.housemanual.DocumentViewerViewModelTest" time="0.081"/>
+  <testcase name="documentOnlyInTheCloudIsFetchedThenOpened" classname="com.kurtz.homerecord.housemanual.DocumentViewerViewModelTest" time="0.077"/>
+  <testcase name="offlineShowsNoConnectionAndRetryFetchesAgain" classname="com.kurtz.homerecord.housemanual.DocumentViewerViewModelTest" time="0.067"/>
+  <testcase name="opensStoredDocumentAsPages" classname="com.kurtz.homerecord.housemanual.DocumentViewerViewModelTest" time="0.053"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

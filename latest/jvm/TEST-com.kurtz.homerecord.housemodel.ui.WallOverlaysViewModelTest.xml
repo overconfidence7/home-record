@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:52:04.082Z" hostname="runnervm5g69j" time="0.398">
+  <properties/>
+  <testcase name="anOverlayDrawnAtRoughInStaysPutWhenTheWallSwitchesToFinished" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.039"/>
+  <testcase name="saveWithoutAKindShowsTheErrorAndSavesNothing" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.026"/>
+  <testcase name="aJustSavedOverlayStaysSelectedAfterProcessDeath" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.032"/>
+  <testcase name="drawingTapsThenSavingStoresARunInWallSpaceWithItsFields" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.028"/>
+  <testcase name="aGalleryPhotoReplacesAFreshOneAndClosingDeletesWhatWasNotSaved" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.031"/>
+  <testcase name="savingBeforeTheFirstOverlayListArrivesStillSelectsTheNewOverlay" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.022"/>
+  <testcase name="draggingAPointMovesItAndDeleteRemovesTheOverlay" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.026"/>
+  <testcase name="aCancelledCameraLeavesNoPhotoAndEditKeepsOrClearsTheSavedOne" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.034"/>
+  <testcase name="opensWithTheOverlayPickedFromTheRoomPageAndPlainWallWithoutAPhoto" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.025"/>
+  <testcase name="oneTapMakesASpotAndUndoAndCancelDropPoints" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.022"/>
+  <testcase name="thePhotoTheLinkedItemAndThePendingCameraSurviveProcessDeath" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.027"/>
+  <testcase name="aPhotoFromTheCameraAndALinkedItemAreSavedWithTheOverlay" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.027"/>
+  <testcase name="theDrawingTheFormAndTheStageSurviveProcessDeath" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.028"/>
+  <testcase name="editChangesTheFieldsAndKeepsThePoints" classname="com.kurtz.homerecord.housemodel.ui.WallOverlaysViewModelTest" time="0.025"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

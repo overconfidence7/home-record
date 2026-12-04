@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.more.SignOutDialogTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:30.783Z" hostname="runnervm5g69j" time="0.202">
+  <properties/>
+  <testcase name="unsentChangesAreNamed" classname="com.kurtz.homerecord.fieldlog.more.SignOutDialogTest" time="0.059"/>
+  <testcase name="cancelKeepsTheSession" classname="com.kurtz.homerecord.fieldlog.more.SignOutDialogTest" time="0.076"/>
+  <testcase name="confirmSignsOut" classname="com.kurtz.homerecord.fieldlog.more.SignOutDialogTest" time="0.065"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

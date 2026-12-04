@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.sync.CloudHomeRestoreTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:43.670Z" hostname="runnervm5g69j" time="0.364">
+  <properties/>
+  <testcase name="theHomeAnInviteJoinedIsPickedOverTheOwnedOne" classname="com.kurtz.homerecord.core.sync.CloudHomeRestoreTest" time="0.015"/>
+  <testcase name="aPhoneThatHasAHomeIsLeftAlone" classname="com.kurtz.homerecord.core.sync.CloudHomeRestoreTest" time="0.061"/>
+  <testcase name="offlineFailsAndPullsNothing" classname="com.kurtz.homerecord.core.sync.CloudHomeRestoreTest" time="0.11"/>
+  <testcase name="anAccountWithNoHomeSaysSo" classname="com.kurtz.homerecord.core.sync.CloudHomeRestoreTest" time="0.023"/>
+  <testcase name="anEditOnTheSecondPhoneReachesTheFirst" classname="com.kurtz.homerecord.core.sync.CloudHomeRestoreTest" time="0.065"/>
+  <testcase name="theOwnedHomeIsPickedBeforeAShareOne" classname="com.kurtz.homerecord.core.sync.CloudHomeRestoreTest" time="0.022"/>
+  <testcase name="signingInOnAnEmptyPhoneBringsTheHomeAndItsPhotoKeys" classname="com.kurtz.homerecord.core.sync.CloudHomeRestoreTest" time="0.064"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

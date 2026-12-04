@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.items.ItemDetailTouchTargetTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:30.585Z" hostname="runnervm5g69j" time="5.38">
+  <properties/>
+  <testcase name="itemPageReviewBadge" classname="com.kurtz.homerecord.housemanual.items.ItemDetailTouchTargetTest" time="4.194"/>
+  <testcase name="itemPageUpkeep" classname="com.kurtz.homerecord.housemanual.items.ItemDetailTouchTargetTest" time="0.35"/>
+  <testcase name="itemPageRecalls" classname="com.kurtz.homerecord.housemanual.items.ItemDetailTouchTargetTest" time="0.24"/>
+  <testcase name="itemPageNoWarranty" classname="com.kurtz.homerecord.housemanual.items.ItemDetailTouchTargetTest" time="0.161"/>
+  <testcase name="itemPage" classname="com.kurtz.homerecord.housemanual.items.ItemDetailTouchTargetTest" time="0.224"/>
+  <testcase name="itemPageLookupFailed" classname="com.kurtz.homerecord.housemanual.items.ItemDetailTouchTargetTest" time="0.132"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

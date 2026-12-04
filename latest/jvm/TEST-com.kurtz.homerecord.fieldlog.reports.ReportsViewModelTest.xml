@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.reports.ReportsViewModelTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:40.637Z" hostname="runnervm5g69j" time="0.116">
+  <properties/>
+  <testcase name="photoReportsWholeJobCoversEveryPhotoAndIsRemembered" classname="com.kurtz.homerecord.fieldlog.reports.ReportsViewModelTest" time="0.039"/>
+  <testcase name="photoReportsCountTheRangeAndShareForThoseDates" classname="com.kurtz.homerecord.fieldlog.reports.ReportsViewModelTest" time="0.008"/>
+  <testcase name="emptyRangeRefusesToExport" classname="com.kurtz.homerecord.fieldlog.reports.ReportsViewModelTest" time="0.006"/>
+  <testcase name="lastFourWeeksAddsEarlierHoursAndIsRemembered" classname="com.kurtz.homerecord.fieldlog.reports.ReportsViewModelTest" time="0.007"/>
+  <testcase name="jobSummariesListJobsAndShareThePdf" classname="com.kurtz.homerecord.fieldlog.reports.ReportsViewModelTest" time="0.009"/>
+  <testcase name="thisWeekTotalsByPersonAndJob" classname="com.kurtz.homerecord.fieldlog.reports.ReportsViewModelTest" time="0.007"/>
+  <testcase name="delaysShowAsAJobTimelineForTheRange" classname="com.kurtz.homerecord.fieldlog.reports.ReportsViewModelTest" time="0.011"/>
+  <testcase name="theReportTabIsRemembered" classname="com.kurtz.homerecord.fieldlog.reports.ReportsViewModelTest" time="0.014"/>
+  <testcase name="exportsShareAFileAndFailureShowsANotice" classname="com.kurtz.homerecord.fieldlog.reports.ReportsViewModelTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

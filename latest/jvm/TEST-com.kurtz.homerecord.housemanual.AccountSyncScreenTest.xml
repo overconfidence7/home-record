@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.AccountSyncScreenTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:50:57.161Z" hostname="runnervm5g69j" time="1.373">
+  <properties/>
+  <testcase name="signedInAccountExplainsSyncAndSignsOut" classname="com.kurtz.homerecord.housemanual.AccountSyncScreenTest" time="0.354"/>
+  <testcase name="moreScrollsSoTheLastRowIsReachableAt200Percent" classname="com.kurtz.homerecord.housemanual.AccountSyncScreenTest" time="0.598"/>
+  <testcase name="moreAccountRowOpensAccount" classname="com.kurtz.homerecord.housemanual.AccountSyncScreenTest" time="0.409"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

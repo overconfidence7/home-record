@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.RoomWallsSectionTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:26.635Z" hostname="runnervm5g69j" time="0.44">
+  <properties/>
+  <testcase name="wallsShowSideLengthAndPhotographedStages" classname="com.kurtz.homerecord.housemanual.RoomWallsSectionTest" time="0.137"/>
+  <testcase name="removedWallsPhotosListWithStageAndDate" classname="com.kurtz.homerecord.housemanual.RoomWallsSectionTest" time="0.075"/>
+  <testcase name="photographSaysRetakeWhereTheStageHasAPhoto" classname="com.kurtz.homerecord.housemanual.RoomWallsSectionTest" time="0.087"/>
+  <testcase name="aRoomWithNoWallsSaysHowToGetThem" classname="com.kurtz.homerecord.housemanual.RoomWallsSectionTest" time="0.053"/>
+  <testcase name="noRemovedWallsMeansNoRemovedSection" classname="com.kurtz.homerecord.housemanual.RoomWallsSectionTest" time="0.085"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

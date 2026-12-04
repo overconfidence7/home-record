@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.photo.PhotoAnnotatorTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:42.396Z" hostname="runnervm5g69j" time="0.103">
+  <properties/>
+  <testcase name="noUploadWithoutCompany" classname="com.kurtz.homerecord.core.photo.PhotoAnnotatorTest" time="0.035"/>
+  <testcase name="nothingSavedWithoutMarksOrOriginalOrRender" classname="com.kurtz.homerecord.core.photo.PhotoAnnotatorTest" time="0.027"/>
+  <testcase name="copyKeepsOriginalAndTagsAndCarriesMarks" classname="com.kurtz.homerecord.core.photo.PhotoAnnotatorTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

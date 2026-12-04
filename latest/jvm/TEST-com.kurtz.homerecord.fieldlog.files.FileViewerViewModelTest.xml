@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.files.FileViewerViewModelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:20.126Z" hostname="runnervm5g69j" time="0.253">
+  <properties/>
+  <testcase name="damagedPdfIsUnreadable" classname="com.kurtz.homerecord.fieldlog.files.FileViewerViewModelTest" time="0.037"/>
+  <testcase name="fileNotOnPhoneShowsPromptAndOpensNothing" classname="com.kurtz.homerecord.fieldlog.files.FileViewerViewModelTest" time="0.05"/>
+  <testcase name="pdfOpensAsPages" classname="com.kurtz.homerecord.fieldlog.files.FileViewerViewModelTest" time="0.025"/>
+  <testcase name="otherKindsCanOnlyBeShared" classname="com.kurtz.homerecord.fieldlog.files.FileViewerViewModelTest" time="0.027"/>
+  <testcase name="photoOpensAsOnePage" classname="com.kurtz.homerecord.fieldlog.files.FileViewerViewModelTest" time="0.023"/>
+  <testcase name="deletedOrUnknownFileIsMissing" classname="com.kurtz.homerecord.fieldlog.files.FileViewerViewModelTest" time="0.025"/>
+  <testcase name="downloadThatFailsShowsPromptAndRetryTriesAgain" classname="com.kurtz.homerecord.fieldlog.files.FileViewerViewModelTest" time="0.023"/>
+  <testcase name="fileNotOnPhoneDownloadsOnOpenThenShowsPages" classname="com.kurtz.homerecord.fieldlog.files.FileViewerViewModelTest" time="0.041"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

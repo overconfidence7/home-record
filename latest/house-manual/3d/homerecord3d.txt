@@ -1,0 +1,19 @@
+--------- beginning of main
+12-04 21:33:54.881 26671 26671 I HomeRecord3D: on screen: true; 56% of the view stands out (copy 0)
+12-04 21:33:57.885 26671 26671 I HomeRecord3D: on screen: true; 56% of the view stands out (copy 0)
+12-04 21:34:00.889 26671 26671 I HomeRecord3D: on screen: true; 56% of the view stands out (copy 0)
+12-04 21:34:02.168 26671 26671 I HomeRecord3D: skybox set to the surface colour
+12-04 21:34:04.167 26671 26671 I HomeRecord3D: first frame 22216 ms; 1.2 fps; 3 frames; 53 draws; 20 textures at 512 px
+12-04 21:34:05.060 26671 26671 I HomeRecord3D: on screen: true; 70% of the view stands out (copy 0)
+12-04 21:34:06.216 26671 26671 I HomeRecord3D: first frame 22216 ms; 10.5 fps; 17 frames; 53 draws; 20 textures at 512 px
+12-04 21:34:06.422 26671 26671 I HomeRecord3D: on screen: true; 63% of the view stands out (copy 0)
+12-04 21:34:08.231 26671 26671 I HomeRecord3D: first frame 22216 ms; 11.6 fps; 40 frames; 53 draws; 20 textures at 512 px
+12-04 21:34:09.842 26671 26671 I HomeRecord3D: on screen: true; 65% of the view stands out (copy 0)
+12-04 21:34:10.331 26671 26671 I HomeRecord3D: first frame 22216 ms; 11.3 fps; 62 frames; 53 draws; 20 textures at 512 px
+12-04 21:34:12.335 26671 26671 I HomeRecord3D: first frame 22216 ms; 13.3 fps; 88 frames; 53 draws; 20 textures at 512 px
+12-04 21:34:12.849 26671 26671 I HomeRecord3D: on screen: true; 58% of the view stands out (copy 0)
+12-04 21:34:14.337 26671 26671 I HomeRecord3D: first frame 22216 ms; 12.7 fps; 89 frames; 53 draws; 20 textures at 512 px
+12-04 21:34:15.793 26671 26671 I HomeRecord3D: on screen: true; 58% of the view stands out (copy 0)
+12-04 21:34:16.431 26671 26671 I HomeRecord3D: first frame 22216 ms; 12.3 fps; 99 frames; 53 draws; 20 textures at 512 px
+12-04 21:34:16.822 26671 26671 I HomeRecord3D: on screen: true; 63% of the view stands out (copy 0)
+12-04 21:34:18.432 26671 26671 I HomeRecord3D: first frame 22216 ms; 14.1 fps; 116 frames; 53 draws; 20 textures at 512 px

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.files.FileViewerPinScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:19.248Z" hostname="runnervm5g69j" time="0.481">
+  <properties/>
+  <testcase name="chooserOffersNewTaskHereAndTheOpenTasks" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinScreenTest" time="0.118"/>
+  <testcase name="outsidePinModeATapOnThePageDoesNothingAndCrewHaveNoPinAction" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinScreenTest" time="0.114"/>
+  <testcase name="pinIsAFullTouchTargetThatOpensItsTask" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinScreenTest" time="0.061"/>
+  <testcase name="taskFormShowsTheFilePinAndRemovesIt" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinScreenTest" time="0.085"/>
+  <testcase name="pinATaskEntersPinModeAndATapOnThePageReportsTheSpot" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinScreenTest" time="0.1"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

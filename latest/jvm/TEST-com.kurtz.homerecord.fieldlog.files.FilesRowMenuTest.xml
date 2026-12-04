@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.files.FilesRowMenuTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:20.563Z" hostname="runnervm5g69j" time="0.252">
+  <properties/>
+  <testcase name="longPressOpensTheSameMenu" classname="com.kurtz.homerecord.fieldlog.files.FilesRowMenuTest" time="0.116"/>
+  <testcase name="actionsLiveInTheRowMenu" classname="com.kurtz.homerecord.fieldlog.files.FilesRowMenuTest" time="0.134"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

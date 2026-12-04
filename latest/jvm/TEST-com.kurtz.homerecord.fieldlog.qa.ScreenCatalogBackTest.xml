@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.qa.ScreenCatalogBackTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:33.101Z" hostname="runnervm5g69j" time="3.062">
+  <properties/>
+  <testcase name="everyNonRootCatalogScreenHasABackOrClose" classname="com.kurtz.homerecord.fieldlog.qa.ScreenCatalogBackTest" time="3.06"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

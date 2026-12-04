@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.files.FileViewerPinsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:19.738Z" hostname="runnervm5g69j" time="0.384">
+  <properties/>
+  <testcase name="chooseAsksForTheRoleAgainBeforeWriting" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinsTest" time="0.126"/>
+  <testcase name="losingTheRoleWhileChoosingPinsNothing" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinsTest" time="0.033"/>
+  <testcase name="choosingADeletedTaskSaysSo" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinsTest" time="0.046"/>
+  <testcase name="pinsOnAPageTheFileNoLongerHasAreLeftOffAndDoneTasksDropOut" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinsTest" time="0.038"/>
+  <testcase name="tapInPinModeThenChooseATaskPinsItWhereTapped" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinsTest" time="0.034"/>
+  <testcase name="crewSeeOnlyTheirPinsAndCannotPin" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinsTest" time="0.044"/>
+  <testcase name="newTaskHereHandsTheSpotToTheFormAndLeavesPinMode" classname="com.kurtz.homerecord.fieldlog.files.FileViewerPinsTest" time="0.053"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

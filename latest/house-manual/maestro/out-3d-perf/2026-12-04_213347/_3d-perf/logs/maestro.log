@@ -1,0 +1,41 @@
+21:33:53.604 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+21:33:53.607 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+21:33:53.608 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+21:33:53.608 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+21:33:53.609 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run _3d-perf-open.yaml when id: hm_3d_reset is not visible RUNNING
+21:34:00.343 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+21:34:00.344 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run _3d-perf-open.yaml when id: hm_3d_reset is not visible SKIPPED
+21:34:00.344 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_scene is visible RUNNING
+21:34:00.396 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_scene is visible COMPLETED
+21:34:00.397 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Finished photos on 12 of 24 walls" is visible RUNNING
+21:34:00.518 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Finished photos on 12 of 24 walls" is visible COMPLETED
+21:34:00.519 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: hm_3d_floor_all RUNNING
+21:34:00.612 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=hm_3d_floor_all, clickable=true, bounds=[702,325][981,451], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[684,326][810,452], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=All floors, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[791,362][939,415], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[702,325][981,451], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.CheckBox, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=702, y=325, width=279, height=126))
+21:34:02.175 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+21:34:02.179 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (841, 388) using hierarchy based logic for wait
+21:34:03.816 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+21:34:03.816 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: hm_3d_floor_all COMPLETED
+21:34:03.816 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "All floors in 3D" is visible RUNNING
+21:34:03.999 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "All floors in 3D" is visible COMPLETED
+21:34:04.000 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Finished photos on 20 of .* walls" is visible RUNNING
+21:34:04.159 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Finished photos on 20 of .* walls" is visible COMPLETED
+21:34:04.162 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (20%, 45%) to (80%, 45%) in 1500 ms RUNNING
+21:34:09.173 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (20%, 45%) to (80%, 45%) in 1500 ms COMPLETED
+21:34:09.174 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (80%, 50%) to (20%, 50%) in 1500 ms RUNNING
+21:34:13.362 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (80%, 50%) to (20%, 50%) in 1500 ms COMPLETED
+21:34:13.363 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 35%) to (50%, 55%) in 1000 ms RUNNING
+21:34:14.626 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 35%) to (50%, 55%) in 1000 ms COMPLETED
+21:34:14.627 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: hm_3d_reset RUNNING
+21:34:14.707 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=hm_3d_reset, clickable=true, bounds=[650,1959][1038,2085], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=Reset view, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[797,1996][975,2049], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[650,1959][1038,2085], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=650, y=1959, width=388, height=126))
+21:34:16.003 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+21:34:16.004 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (844, 2022) using hierarchy based logic for wait
+21:34:18.758 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+21:34:18.759 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: hm_3d_reset COMPLETED
+21:34:18.759 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_scene is visible RUNNING
+21:34:18.891 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_scene is visible COMPLETED
+21:34:18.891 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_scene_drawn is visible RUNNING
+21:34:18.968 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_scene_drawn is visible COMPLETED
+21:34:18.968 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 3d-perf-all-floors RUNNING
+21:34:18.970 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+21:34:18.971 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:34:19.254 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 3d-perf-all-floors COMPLETED

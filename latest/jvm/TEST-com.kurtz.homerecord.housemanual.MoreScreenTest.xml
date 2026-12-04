@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.MoreScreenTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:16.553Z" hostname="runnervm5g69j" time="0.592">
+  <properties/>
+  <testcase name="aViewerSeesTheZoneButCannotChangeIt" classname="com.kurtz.homerecord.housemanual.MoreScreenTest" time="0.102"/>
+  <testcase name="viewModelStoresUnitsAndSetsTheZoneOnlyWhenEditable" classname="com.kurtz.homerecord.housemanual.MoreScreenTest" time="0.048"/>
+  <testcase name="unitsRowOpensThePickerAndPicksMetric" classname="com.kurtz.homerecord.housemanual.MoreScreenTest" time="0.129"/>
+  <testcase name="zonePickerSendsThePickedZone" classname="com.kurtz.homerecord.housemanual.MoreScreenTest" time="0.111"/>
+  <testcase name="aboutShowsTheVersion" classname="com.kurtz.homerecord.housemanual.MoreScreenTest" time="0.058"/>
+  <testcase name="everySpecRowIsThereInOrder" classname="com.kurtz.homerecord.housemanual.MoreScreenTest" time="0.14"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

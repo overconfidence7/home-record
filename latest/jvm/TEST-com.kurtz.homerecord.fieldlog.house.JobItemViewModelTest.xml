@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.house.JobItemViewModelTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:23.885Z" hostname="runnervm5g69j" time="0.196">
+  <properties/>
+  <testcase name="lookUpShowsTermsAndSavingStoresTheWarrantyForTheHandoff" classname="com.kurtz.homerecord.fieldlog.house.JobItemViewModelTest" time="0.044"/>
+  <testcase name="anInstalledItemCarriesMakeModelSerialShowsInItsRoomAndQueuesForSync" classname="com.kurtz.homerecord.fieldlog.house.JobItemViewModelTest" time="0.023"/>
+  <testcase name="crewCannotOpenTheDeleteConfirm" classname="com.kurtz.homerecord.fieldlog.house.JobItemViewModelTest" time="0.028"/>
+  <testcase name="deleteAsksFirstThenClosesAndTheConfirmSurvivesProcessDeath" classname="com.kurtz.homerecord.fieldlog.house.JobItemViewModelTest" time="0.036"/>
+  <testcase name="noModelExplainsWhyAndOfflineQueuesTheLookup" classname="com.kurtz.homerecord.fieldlog.house.JobItemViewModelTest" time="0.032"/>
+  <testcase name="crewCannotDeleteLookUpOrRegisterEvenIfAnEventArrives" classname="com.kurtz.homerecord.fieldlog.house.JobItemViewModelTest" time="0.03"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

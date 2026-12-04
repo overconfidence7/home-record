@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.sync.SyncLogScreenTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:41.701Z" hostname="runnervm5g69j" time="0.393">
+  <properties/>
+  <testcase name="upToDateSaysSo" classname="com.kurtz.homerecord.fieldlog.sync.SyncLogScreenTest" time="0.042"/>
+  <testcase name="syncingDisablesSyncNow" classname="com.kurtz.homerecord.fieldlog.sync.SyncLogScreenTest" time="0.061"/>
+  <testcase name="offlineSaysChangesAreSavedOnThisPhone" classname="com.kurtz.homerecord.fieldlog.sync.SyncLogScreenTest" time="0.068"/>
+  <testcase name="conflictsReadInPlainWords" classname="com.kurtz.homerecord.fieldlog.sync.SyncLogScreenTest" time="0.071"/>
+  <testcase name="moreShowsTheSyncRowForEveryRole" classname="com.kurtz.homerecord.fieldlog.sync.SyncLogScreenTest" time="0.062"/>
+  <testcase name="clearAsksFirst" classname="com.kurtz.homerecord.fieldlog.sync.SyncLogScreenTest" time="0.084"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

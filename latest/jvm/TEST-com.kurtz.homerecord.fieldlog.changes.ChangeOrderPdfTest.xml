@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.changes.ChangeOrderPdfTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:10.158Z" hostname="runnervm5g69j" time="3.763">
+  <properties/>
+  <testcase name="aSignedOrderCarriesCompanyJobDescriptionLinesTotalPhotosSignatureAndTime" classname="com.kurtz.homerecord.fieldlog.changes.ChangeOrderPdfTest" time="3.043"/>
+  <testcase name="aDraftPrintsNotSignedYetWithoutASignature" classname="com.kurtz.homerecord.fieldlog.changes.ChangeOrderPdfTest" time="0.031"/>
+  <testcase name="fileNamesDropCharactersAFileCannotHold" classname="com.kurtz.homerecord.fieldlog.changes.ChangeOrderPdfTest" time="0.02"/>
+  <testcase name="theSignatureImageIsDrawnWholeOnThePage" classname="com.kurtz.homerecord.fieldlog.changes.ChangeOrderPdfTest" time="0.357"/>
+  <testcase name="theMakerHasNothingToWriteForAnOrderOrJobThatIsGone" classname="com.kurtz.homerecord.fieldlog.changes.ChangeOrderPdfTest" time="0.189"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.DocumentsViewModelTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:05.210Z" hostname="runnervm5g69j" time="0.272">
+  <properties/>
+  <testcase name="addMenuOpensAndClosesWhenUploadOrScanIsChosen" classname="com.kurtz.homerecord.housemanual.DocumentsViewModelTest" time="0.06"/>
+  <testcase name="renameAndMoveToFolderThenDelete" classname="com.kurtz.homerecord.housemanual.DocumentsViewModelTest" time="0.067"/>
+  <testcase name="openFormSurvivesProcessDeath" classname="com.kurtz.homerecord.housemanual.DocumentsViewModelTest" time="0.054"/>
+  <testcase name="pickedPdfIsListedAndOtherTypesShowNotice" classname="com.kurtz.homerecord.housemanual.DocumentsViewModelTest" time="0.042"/>
+  <testcase name="failedScanShowsNoticeAndScannedPdfIsListed" classname="com.kurtz.homerecord.housemanual.DocumentsViewModelTest" time="0.033"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

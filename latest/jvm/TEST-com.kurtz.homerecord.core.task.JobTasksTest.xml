@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.task.JobTasksTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:47.187Z" hostname="runnervm5g69j" time="0.466">
+  <properties/>
+  <testcase name="editKeepsDoneStateAndOrder" classname="com.kurtz.homerecord.core.task.JobTasksTest" time="0.021"/>
+  <testcase name="deleteHidesTheTaskAndSyncs" classname="com.kurtz.homerecord.core.task.JobTasksTest" time="0.019"/>
+  <testcase name="newTasksGoToTheBottomOfTheList" classname="com.kurtz.homerecord.core.task.JobTasksTest" time="0.103"/>
+  <testcase name="myTasksComeFromThisCompanysJobsOnly" classname="com.kurtz.homerecord.core.task.JobTasksTest" time="0.093"/>
+  <testcase name="planPinIsSavedWithTheFormAndClearedWhenRemoved" classname="com.kurtz.homerecord.core.task.JobTasksTest" time="0.058"/>
+  <testcase name="dragReorderPersistsAndSyncsOnlyMovedRows" classname="com.kurtz.homerecord.core.task.JobTasksTest" time="0.045"/>
+  <testcase name="swipeDoneThenUndoRestoresTheTask" classname="com.kurtz.homerecord.core.task.JobTasksTest" time="0.049"/>
+  <testcase name="blankTitleOrMissingJobSavesNothing" classname="com.kurtz.homerecord.core.task.JobTasksTest" time="0.03"/>
+  <testcase name="filePinIsSavedMovedFromTheViewerAndRemovedFromTheForm" classname="com.kurtz.homerecord.core.task.JobTasksTest" time="0.022"/>
+  <testcase name="addKeepsEveryFieldAndQueuesOneChange" classname="com.kurtz.homerecord.core.task.JobTasksTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,1 @@
+{"app":"field-log","build":"benchmark","rows":200,"frames":190,"janky":128,"jankPercent":67,"softwareRenderer":true,"uiThread":{"uiFrames": 120, "uiJanky": 7, "uiJankPercent": 5, "uiP50Ms": 2.7, "uiP90Ms": 8.9, "budgetMs": 16.7}}

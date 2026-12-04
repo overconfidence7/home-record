@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.EmergencyScreenTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:07.002Z" hostname="runnervm5g69j" time="0.359">
+  <properties/>
+  <testcase name="emptyHomeOffersToAddTheFirstShutoff" classname="com.kurtz.homerecord.housemanual.EmergencyScreenTest" time="0.098"/>
+  <testcase name="tappingAShutoffOpensItsItem" classname="com.kurtz.homerecord.housemanual.EmergencyScreenTest" time="0.096"/>
+  <testcase name="groupsWithTheMainFirstAndLargeInstructions" classname="com.kurtz.homerecord.housemanual.EmergencyScreenTest" time="0.161"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

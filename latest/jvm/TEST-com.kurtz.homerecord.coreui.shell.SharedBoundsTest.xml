@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.coreui.shell.SharedBoundsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:35.912Z" hostname="runnervm5g69j" time="0.399">
+  <properties/>
+  <testcase name="roomViewGrowsOutOfTheButtonThenFillsItsScreen" classname="com.kurtz.homerecord.coreui.shell.SharedBoundsTest" time="0.133"/>
+  <testcase name="outsideTheShellTheModifierChangesNothing" classname="com.kurtz.homerecord.coreui.shell.SharedBoundsTest" time="0.052"/>
+  <testcase name="backShrinksTheRoomViewIntoTheButton" classname="com.kurtz.homerecord.coreui.shell.SharedBoundsTest" time="0.208"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

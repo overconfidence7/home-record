@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.ShareTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:27.092Z" hostname="runnervm5g69j" time="0.501">
+  <properties/>
+  <testcase name="joiningOnAPhoneWithAnotherHomeKeepsItAndSaysSo" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.061"/>
+  <testcase name="ownerSeesInviteRowsRemoveAndLinks" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.116"/>
+  <testcase name="aHomeNotUploadedYetAndOfflineAreTold" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.034"/>
+  <testcase name="signedOutAsksToSignInThenLoadsPeople" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.027"/>
+  <testcase name="onlyTheOwnerInvites" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.026"/>
+  <testcase name="aFreePhoneIsOfferedProInsteadOfWaitingForAnUploadThatNeverComes" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.032"/>
+  <testcase name="aUsedLinkCannotBeRetriedButOfflineAndAFailedPullCan" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.028"/>
+  <testcase name="removeAsksFirstAndRevokeGoesStraightThrough" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.033"/>
+  <testcase name="joiningOnAPhoneWithNoHomePullsTheSharedHome" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.029"/>
+  <testcase name="aSyncingPhoneStillSaysTheHomeIsUploading" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.028"/>
+  <testcase name="familySeesTheListWithoutOwnerControls" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.044"/>
+  <testcase name="inviteHandsTheLinkToTheShareSheetAndReloads" classname="com.kurtz.homerecord.housemanual.ShareTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

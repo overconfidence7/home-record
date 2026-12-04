@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.bundle.HomeBundleExporterTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:30.062Z" hostname="runnervm5g69j" time="0.507">
+  <properties/>
+  <testcase name="unknownOrDeletedHomeExportsNothing" classname="com.kurtz.homerecord.core.bundle.HomeBundleExporterTest" time="0.136"/>
+  <testcase name="localPathsBecomeMediaNamesAndMissingFilesAreLeftOut" classname="com.kurtz.homerecord.core.bundle.HomeBundleExporterTest" time="0.073"/>
+  <testcase name="exportWritesAndReadsBackThroughTheCodec" classname="com.kurtz.homerecord.core.bundle.HomeBundleExporterTest" time="0.099"/>
+  <testcase name="portableLocalSideMatchesTheExportedShape" classname="com.kurtz.homerecord.core.bundle.HomeBundleExporterTest" time="0.032"/>
+  <testcase name="ledgerFromAnAppliedPlanMakesTheSameImportANoOp" classname="com.kurtz.homerecord.core.bundle.HomeBundleExporterTest" time="0.083"/>
+  <testcase name="exportsTheWholeHouseModelOfOneHomeOnly" classname="com.kurtz.homerecord.core.bundle.HomeBundleExporterTest" time="0.073"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

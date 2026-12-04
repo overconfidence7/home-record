@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.photos.PhotosGridTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:32.478Z" hostname="runnervm5g69j" time="0.093">
+  <properties/>
+  <testcase name="fabTakesAPhotoFromTheGridAndFromEmpty" classname="com.kurtz.homerecord.fieldlog.photos.PhotosGridTest" time="0.033"/>
+  <testcase name="noFabWhileLoading" classname="com.kurtz.homerecord.fieldlog.photos.PhotosGridTest" time="0.023"/>
+  <testcase name="threeColumnsWithTwoDpGapsAndAPairSpansTwo" classname="com.kurtz.homerecord.fieldlog.photos.PhotosGridTest" time="0.035"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

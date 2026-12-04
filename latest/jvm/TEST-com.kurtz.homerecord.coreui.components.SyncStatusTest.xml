@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.coreui.components.SyncStatusTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:32.237Z" hostname="runnervm5g69j" time="0.541">
+  <properties/>
+  <testcase name="everySyncedTableHasALabelAndUnknownOnesFallBack" classname="com.kurtz.homerecord.coreui.components.SyncStatusTest" time="0.063"/>
+  <testcase name="closeKeepsTheListAndOfflineStillWins" classname="com.kurtz.homerecord.coreui.components.SyncStatusTest" time="0.284"/>
+  <testcase name="refusedChangesShowOnTheChipAndTapListsThemInsteadOfSyncing" classname="com.kurtz.homerecord.coreui.components.SyncStatusTest" time="0.183"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

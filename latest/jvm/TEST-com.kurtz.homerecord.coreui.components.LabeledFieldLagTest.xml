@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.coreui.components.LabeledFieldLagTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:27.334Z" hostname="runnervm5g69j" time="3.205">
+  <properties/>
+  <testcase name="keysTypedWhileTheValueLagsAllLand" classname="com.kurtz.homerecord.coreui.components.LabeledFieldLagTest" time="1.251"/>
+  <testcase name="hardwareKeysAfterTheErrorClearsAllLand" classname="com.kurtz.homerecord.coreui.components.LabeledFieldLagTest" time="0.624"/>
+  <testcase name="aFilteredKeyIsDroppedFromTheField" classname="com.kurtz.homerecord.coreui.components.LabeledFieldLagTest" time="0.453"/>
+  <testcase name="clearingTheErrorOnTheFirstKeyKeepsFocus" classname="com.kurtz.homerecord.coreui.components.LabeledFieldLagTest" time="0.324"/>
+  <testcase name="aValueSetFromOutsideReplacesTheText" classname="com.kurtz.homerecord.coreui.components.LabeledFieldLagTest" time="0.298"/>
+  <testcase name="moneyFieldKeepsFocusBesideAButtonWhenItsErrorClears" classname="com.kurtz.homerecord.coreui.components.LabeledFieldLagTest" time="0.246"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

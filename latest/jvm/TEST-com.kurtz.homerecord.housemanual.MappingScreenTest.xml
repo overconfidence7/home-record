@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.MappingScreenTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:15.664Z" hostname="runnervm5g69j" time="0.553">
+  <properties/>
+  <testcase name="theAlarmHasOneLargeSilenceButton" classname="com.kurtz.homerecord.housemanual.MappingScreenTest" time="0.09"/>
+  <testcase name="thePanelOffersMapBreakersOnceItHasBreakers" classname="com.kurtz.homerecord.housemanual.MappingScreenTest" time="0.112"/>
+  <testcase name="pickingNeedsABreakerAndARoomOrItemBeforeSave" classname="com.kurtz.homerecord.housemanual.MappingScreenTest" time="0.075"/>
+  <testcase name="startIsOfferedWhenThePanelHasBreakers" classname="com.kurtz.homerecord.housemanual.MappingScreenTest" time="0.063"/>
+  <testcase name="saveIsOnOnceTheLinkIsComplete" classname="com.kurtz.homerecord.housemanual.MappingScreenTest" time="0.085"/>
+  <testcase name="thePanelSharesItsLegendAndSaysWhenItFails" classname="com.kurtz.homerecord.housemanual.MappingScreenTest" time="0.125"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

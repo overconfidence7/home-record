@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:13.593Z" hostname="runnervm5g69j" time="0.948">
+  <properties/>
+  <testcase name="onAWallShowsTheRoomsWallsAndATapHangsTheItem" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.15"/>
+  <testcase name="theMarkerDragsAndOtherItemsAreNotTappable" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.08"/>
+  <testcase name="theWhereRowSaysIfTheItemIsOnThePlanAndOpensPlaceOnPlan" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.052"/>
+  <testcase name="inLandscapeThePlanTakesTheFullHeightWithTheControlsBeside" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.052"/>
+  <testcase name="onAWallIsOfferedOnceTheRoomHasWalls" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.063"/>
+  <testcase name="aHungItemShowsItsMarkerOnItsWall" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.07"/>
+  <testcase name="theWhereRowNamesTheWallAHungItemIsOn" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.063"/>
+  <testcase name="aPlacedItemSaysWhereItIsAndCanBeRemoved" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.076"/>
+  <testcase name="aFloorWithNoRoomsOffersTheEditor" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.101"/>
+  <testcase name="aTapOnThePlanPlacesTheItem" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.132"/>
+  <testcase name="anExteriorItemStaysOffThePlan" classname="com.kurtz.homerecord.housemanual.ItemPlaceScreenTest" time="0.104"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

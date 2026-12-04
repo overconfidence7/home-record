@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.RegressionSeedTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:22.078Z" hostname="runnervm5g69j" time="3.354">
+  <properties/>
+  <testcase name="regressionSeedFillsItemsWarrantiesRemindersContactsAndDocuments" classname="com.kurtz.homerecord.housemanual.RegressionSeedTest" time="0.171"/>
+  <testcase name="longListSeedGivesItemsTwoHundredRowsWithDistinctNames" classname="com.kurtz.homerecord.housemanual.RegressionSeedTest" time="0.381"/>
+  <testcase name="seededItemsGiveTheH06FlowItsGroupsFilterAndSearch" classname="com.kurtz.homerecord.housemanual.RegressionSeedTest" time="0.076"/>
+  <testcase name="regressionSeedHasWaterAndGasMainsWithInstructions" classname="com.kurtz.homerecord.housemanual.RegressionSeedTest" time="0.051"/>
+  <testcase name="seededHomeQueuedForUploadCarriesItemsContactsAndReminders" classname="com.kurtz.homerecord.housemanual.RegressionSeedTest" time="0.348"/>
+  <testcase name="regressionSeedBuildsThreeFloorsWithTwelveRooms" classname="com.kurtz.homerecord.housemanual.RegressionSeedTest" time="0.111"/>
+  <testcase name="reference3DSeedReachesTheSpecSizeWithTwentyPhotographedWalls" classname="com.kurtz.homerecord.housemanual.RegressionSeedTest" time="1.968"/>
+  <testcase name="seedingTwiceReplacesTheHomeAndResetEmptiesIt" classname="com.kurtz.homerecord.housemanual.RegressionSeedTest" time="0.237"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

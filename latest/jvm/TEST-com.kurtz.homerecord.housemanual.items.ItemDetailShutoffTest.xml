@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.items.ItemDetailShutoffTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:30.053Z" hostname="runnervm5g69j" time="0.454">
+  <properties/>
+  <testcase name="withNoneLinkedTheRowOffersThePicker" classname="com.kurtz.homerecord.housemanual.items.ItemDetailShutoffTest" time="0.08"/>
+  <testcase name="anItemThatIsNotAShutoffKeepsItsNotesAtTheEnd" classname="com.kurtz.homerecord.housemanual.items.ItemDetailShutoffTest" time="0.048"/>
+  <testcase name="aLinkedShutoffShowsAsAChipThatOpensIt" classname="com.kurtz.homerecord.housemanual.items.ItemDetailShutoffTest" time="0.184"/>
+  <testcase name="thePickerListsShutoffsAndNoShutoffClears" classname="com.kurtz.homerecord.housemanual.items.ItemDetailShutoffTest" time="0.059"/>
+  <testcase name="aHomeWithNoShutoffsHidesTheSection" classname="com.kurtz.homerecord.housemanual.items.ItemDetailShutoffTest" time="0.036"/>
+  <testcase name="aShutoffsInstructionsLeadItsPage" classname="com.kurtz.homerecord.housemanual.items.ItemDetailShutoffTest" time="0.039"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.qa.CatalogRootTabTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:36.371Z" hostname="runnervm5g69j" time="0.145">
+  <properties/>
+  <testcase name="rootEntriesNameTheirTabAndOthersNone" classname="com.kurtz.homerecord.housemanual.qa.CatalogRootTabTest" time="0.031"/>
+  <testcase name="shellFrameDrawsTheBarWithTheTabSelected" classname="com.kurtz.homerecord.housemanual.qa.CatalogRootTabTest" time="0.107"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

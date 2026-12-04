@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:24.186Z" hostname="runnervm5g69j" time="0.466">
+  <properties/>
+  <testcase name="badClientEmailOrPhoneBlocksSave" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.021"/>
+  <testcase name="confirmingTheRemovalTakesTheRoomOffOnSave" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.047"/>
+  <testcase name="removingARoomInUseAsksFirstAndCancelKeepsIt" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.025"/>
+  <testcase name="unsavedTextSurvivesProcessDeath" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.018"/>
+  <testcase name="clientPhoneAndEmailSaveOnTheClientAndReload" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.027"/>
+  <testcase name="phasesAndOfficeEmailsSaveAndReload" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.027"/>
+  <testcase name="phasesAndEmailsSurviveProcessDeath" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.02"/>
+  <testcase name="crewIsPickedSavedAndQueued" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.027"/>
+  <testcase name="clientDetailsSurviveProcessDeath" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.018"/>
+  <testcase name="mapLinkShowsOnlyWhileTheAddressMatchesTheResolvedOne" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.024"/>
+  <testcase name="roomsBecomeUnplacedRoomsOnTheJobsHome" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.038"/>
+  <testcase name="statusFollowsTheDates" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.011"/>
+  <testcase name="anExistingClientIsReusedIgnoringCase" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.022"/>
+  <testcase name="editingTheJobsClientUpdatesOrClearsItsDetails" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.027"/>
+  <testcase name="editingKeepsCoordinatesUntilTheAddressChanges" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.033"/>
+  <testcase name="aKnownClientKeepsItsDetailsWhenLeftBlank" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.022"/>
+  <testcase name="nameIsRequiredAndDatesMustBeInOrder" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.009"/>
+  <testcase name="savingANewJobCreatesTheClientAndQueuesBoth" classname="com.kurtz.homerecord.fieldlog.jobs.JobEditTest" time="0.04"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

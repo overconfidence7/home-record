@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.items.AddItemGateTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:29.228Z" hostname="runnervm5g69j" time="0.016">
+  <properties/>
+  <testcase name="theFirstPanelAddsAndProAddsMore" classname="com.kurtz.homerecord.housemanual.items.AddItemGateTest" time="0.011"/>
+  <testcase name="fifteenItemsOnFreeOpensThePaywall" classname="com.kurtz.homerecord.housemanual.items.AddItemGateTest" time="0.001"/>
+  <testcase name="underTheLimitOpensTheFormWithItsPresets" classname="com.kurtz.homerecord.housemanual.items.AddItemGateTest" time="0.001"/>
+  <testcase name="aSecondPanelOnFreeOpensThePaywallButOtherItemsStillAdd" classname="com.kurtz.homerecord.housemanual.items.AddItemGateTest" time="0.001"/>
+  <testcase name="saveRefusesTurningAnotherItemIntoASecondPanelButTheOnePanelStillSaves" classname="com.kurtz.homerecord.housemanual.items.AddItemGateTest" time="0.001"/>
+  <testcase name="proHasNoLimitAndCountsTheRightHome" classname="com.kurtz.homerecord.housemanual.items.AddItemGateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

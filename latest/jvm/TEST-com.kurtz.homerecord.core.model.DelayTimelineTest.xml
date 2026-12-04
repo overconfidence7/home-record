@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.model.DelayTimelineTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:40.776Z" hostname="runnervm5g69j" time="0.008">
+  <properties/>
+  <testcase name="groupsByJobOldestFirstInTypedOrder" classname="com.kurtz.homerecord.core.model.DelayTimelineTest" time="0.005"/>
+  <testcase name="noDelaysIsEmpty" classname="com.kurtz.homerecord.core.model.DelayTimelineTest" time="0.0"/>
+  <testcase name="skipsDaysWithoutDelaysAndUnknownJobsAndTrimsNotes" classname="com.kurtz.homerecord.core.model.DelayTimelineTest" time="0.0"/>
+  <testcase name="mostDelayedJobFirstThenByName" classname="com.kurtz.homerecord.core.model.DelayTimelineTest" time="0.0"/>
+  <testcase name="keepsOnlyTheRangeInclusive" classname="com.kurtz.homerecord.core.model.DelayTimelineTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:19.952Z" hostname="runnervm5g69j" time="0.924">
+  <properties/>
+  <testcase name="whileDrawingTheRoomsAreNamedButDoNotPick" classname="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" time="0.116"/>
+  <testcase name="aPickedOverlayDragsItsPointAndOffersEditAndDelete" classname="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" time="0.121"/>
+  <testcase name="whileDrawingATapOnThePlanAddsAPointInPlanInches" classname="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" time="0.079"/>
+  <testcase name="anOpenFormShowsInPlaceOfThePlan" classname="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" time="0.105"/>
+  <testcase name="overlaysModeShowsAKeyForEachKindOnTheFloor" classname="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" time="0.076"/>
+  <testcase name="inOverlaysModeAddOverlayStartsDrawing" classname="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" time="0.085"/>
+  <testcase name="deleteAsksFirst" classname="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" time="0.101"/>
+  <testcase name="noKeyInRoomsModeOrOnAFloorWithoutOverlays" classname="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" time="0.093"/>
+  <testcase name="theModeSwitchTurnsOverlaysOn" classname="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" time="0.098"/>
+  <testcase name="anOverlayIsANamedNodeThatPicksIt" classname="com.kurtz.homerecord.housemanual.PlanEditorOverlaysScreenTest" time="0.046"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

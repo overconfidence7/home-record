@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:40.923Z" hostname="runnervm5g69j" time="0.997">
+  <properties/>
+  <testcase name="panelsOfferNoAdd" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.036"/>
+  <testcase name="contactsAndDocumentsOfferNoAddOrEdit" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.048"/>
+  <testcase name="documentsOfferNoAdd" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.044"/>
+  <testcase name="theWallPageListHasNoAddOverlay" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.099"/>
+  <testcase name="theRoomPageTakesNoWallPhotoAndKeepsThePlanEditorShut" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.073"/>
+  <testcase name="theHouseTabHasNoEditPlanOrFloors" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.1"/>
+  <testcase name="anOwnerStillSeesTheAddActions" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.066"/>
+  <testcase name="remindersTabHasNoAddZoneOrRowActions" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.046"/>
+  <testcase name="itemsHaveNoAddButton" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.033"/>
+  <testcase name="anEmpty3DFloorOffersNoEditPlan" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.042"/>
+  <testcase name="itemPageHidesEditOverflowPlaceAndAdds" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.066"/>
+  <testcase name="theWallPageDrawsNothingAndOffersNoEditOrDelete" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.041"/>
+  <testcase name="aPlanOverlayOpensReadOnly" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.045"/>
+  <testcase name="emergencyAndPanelsOfferNoAdd" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.032"/>
+  <testcase name="homeSearchWithNoMatchOffersNoAdd" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.036"/>
+  <testcase name="backupKeepsMakeButHidesRestore" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.112"/>
+  <testcase name="homeHidesTheAddActionsAndSaysViewOnly" classname="com.kurtz.homerecord.housemanual.share.ViewOnlyTest" time="0.071"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

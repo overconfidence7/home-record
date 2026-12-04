@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.clients.ClientsScreenTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:15.612Z" hostname="runnervm5g69j" time="0.195">
+  <properties/>
+  <testcase name="callEmailAndJobRowsSendTheirEvents" classname="com.kurtz.homerecord.fieldlog.clients.ClientsScreenTest" time="0.091"/>
+  <testcase name="clientWithoutDetailsHasNoCallOrEmail" classname="com.kurtz.homerecord.fieldlog.clients.ClientsScreenTest" time="0.057"/>
+  <testcase name="noClientsShowsTheEmptyState" classname="com.kurtz.homerecord.fieldlog.clients.ClientsScreenTest" time="0.045"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

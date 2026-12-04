@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.ReminderNotifierTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:25.443Z" hostname="runnervm5g69j" time="0.211">
+  <properties/>
+  <testcase name="withoutThePermissionNothingIsPosted" classname="com.kurtz.homerecord.housemanual.ReminderNotifierTest" time="0.061"/>
+  <testcase name="theSummaryNamesUpToThreeAndCountsTheRest" classname="com.kurtz.homerecord.housemanual.ReminderNotifierTest" time="0.032"/>
+  <testcase name="theNotificationOpensReminders" classname="com.kurtz.homerecord.housemanual.ReminderNotifierTest" time="0.087"/>
+  <testcase name="aMaestroStringArgumentAlsoOpensReminders" classname="com.kurtz.homerecord.housemanual.ReminderNotifierTest" time="0.023"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

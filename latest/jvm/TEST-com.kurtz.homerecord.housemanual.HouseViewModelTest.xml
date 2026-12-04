@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.HouseViewModelTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:10.766Z" hostname="runnervm5g69j" time="0.686">
+  <properties/>
+  <testcase name="theSpinnerLogsEachTurnOnAndOffWithItsCause" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.079"/>
+  <testcase name="deleteRemovesOnlyThatRoom" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.079"/>
+  <testcase name="aFloorAlreadyDrawnShowsAtOnceWhenPickedAgain" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.048"/>
+  <testcase name="renameFromTheLongPressMenuSavesTheRoom" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.075"/>
+  <testcase name="aLateSecondEmissionNeverBringsBackTheSpinner" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.047"/>
+  <testcase name="theBlueprintGetsTheFloorsPlanOverlaysOnly" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.046"/>
+  <testcase name="aRebuiltHouseTabOpensOnThePlanAlreadyDrawn" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.045"/>
+  <testcase name="showsTheFloorsRooms" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.033"/>
+  <testcase name="exportPdfPassesEveryFloorToTheExporterAndSurfacesTheUri" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.05"/>
+  <testcase name="theBlueprintLaysWallOverlaysAlongTheirWallAndPlacesItems" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.051"/>
+  <testcase name="layerTogglesPersistPerHome" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.035"/>
+  <testcase name="aLoadedPlanNeverReturnsToTheSpinnerWhenTheFloorsChange" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.052"/>
+  <testcase name="aDrawnFloorIsPendingUntilItsPlanIsReadNotEmpty" classname="com.kurtz.homerecord.housemanual.HouseViewModelTest" time="0.034"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.log.LogSendTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:27.789Z" hostname="runnervm5g69j" time="0.466">
+  <properties/>
+  <testcase name="aSentLogOffersAShareLinkWithItsDayAndTurnOff" classname="com.kurtz.homerecord.fieldlog.log.LogSendTest" time="0.108"/>
+  <testcase name="aDayWithNothingLoggedAsksBeforeSendingAndCancelSendsNothing" classname="com.kurtz.homerecord.fieldlog.log.LogSendTest" time="0.028"/>
+  <testcase name="withNoEmailsOnTheJobEmailFallsBackToTheShareSheet" classname="com.kurtz.homerecord.fieldlog.log.LogSendTest" time="0.032"/>
+  <testcase name="crewReadTheLogButCannotSendIt" classname="com.kurtz.homerecord.fieldlog.log.LogSendTest" time="0.043"/>
+  <testcase name="crewSeeNoShareLinkOnASentLog" classname="com.kurtz.homerecord.fieldlog.log.LogSendTest" time="0.051"/>
+  <testcase name="theShareSheetMarksItSentWithNoRecipientsAndASecondSendReplacesTheFirst" classname="com.kurtz.homerecord.fieldlog.log.LogSendTest" time="0.056"/>
+  <testcase name="sendAnywayDoesNothingUnlessTheWarningIsOpen" classname="com.kurtz.homerecord.fieldlog.log.LogSendTest" time="0.038"/>
+  <testcase name="aFailedPdfOrNoAppKeepsTheSheetOpenWithTheErrorAndTheLogUnsent" classname="com.kurtz.homerecord.fieldlog.log.LogSendTest" time="0.034"/>
+  <testcase name="previewMakesThePdfForTheSavedLogAndRetryTriesAgain" classname="com.kurtz.homerecord.fieldlog.log.LogSendTest" time="0.03"/>
+  <testcase name="emailingTheLogMarksItSentWithTheTimeAndRecipients" classname="com.kurtz.homerecord.fieldlog.log.LogSendTest" time="0.033"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

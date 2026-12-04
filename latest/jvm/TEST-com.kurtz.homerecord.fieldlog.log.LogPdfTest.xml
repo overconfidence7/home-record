@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.log.LogPdfTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:25.793Z" hostname="runnervm5g69j" time="0.358">
+  <properties/>
+  <testcase name="theLocalCompanyRowWinsAndOnlyTheJobsCompanyFillsItsBlanks" classname="com.kurtz.homerecord.fieldlog.log.LogPdfTest" time="0.169"/>
+  <testcase name="aCompanyMadeOnTheWelcomeScreenHeadsThePdfFromItsMembership" classname="com.kurtz.homerecord.fieldlog.log.LogPdfTest" time="0.018"/>
+  <testcase name="fileNameKeepsTheJobAndDayAndDropsCharactersAFileCannotHold" classname="com.kurtz.homerecord.fieldlog.log.LogPdfTest" time="0.016"/>
+  <testcase name="emptySectionsAreLeftOutAndAMissingCompanyFallsBackToTheAppName" classname="com.kurtz.homerecord.fieldlog.log.LogPdfTest" time="0.02"/>
+  <testcase name="aPortraitPhotoStoredSidewaysWithAnExifTurnPrintsUpright" classname="com.kurtz.homerecord.fieldlog.log.LogPdfTest" time="0.04"/>
+  <testcase name="headerCarriesCompanyLogoJobClientAndDate" classname="com.kurtz.homerecord.fieldlog.log.LogPdfTest" time="0.022"/>
+  <testcase name="writerDrawsEveryPageWithPhotosAndAMissingLogoWithoutThrowing" classname="com.kurtz.homerecord.fieldlog.log.LogPdfTest" time="0.051"/>
+  <testcase name="sectionsComeInTheLogTabsOrderWithTheirLines" classname="com.kurtz.homerecord.fieldlog.log.LogPdfTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

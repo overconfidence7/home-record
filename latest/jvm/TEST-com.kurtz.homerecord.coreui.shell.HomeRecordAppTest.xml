@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.coreui.shell.HomeRecordAppTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:34.090Z" hostname="runnervm5g69j" time="1.804">
+  <properties/>
+  <testcase name="fullScreenKeyHidesTheTabBar" classname="com.kurtz.homerecord.coreui.shell.HomeRecordAppTest" time="0.642"/>
+  <testcase name="tabsShowIconAndLabelAndSwitch" classname="com.kurtz.homerecord.coreui.shell.HomeRecordAppTest" time="0.122"/>
+  <testcase name="tabRequestOpensTabOnceAndRotationKeepsTheChosenTab" classname="com.kurtz.homerecord.coreui.shell.HomeRecordAppTest" time="0.298"/>
+  <testcase name="requestWithKeysOpensTheScreenOnThatTabOverItsRoot" classname="com.kurtz.homerecord.coreui.shell.HomeRecordAppTest" time="0.179"/>
+  <testcase name="tabsAndBackArrowCarryTestTags" classname="com.kurtz.homerecord.coreui.shell.HomeRecordAppTest" time="0.1"/>
+  <testcase name="tabKeepsItsOwnStackAndReselectPopsToRoot" classname="com.kurtz.homerecord.coreui.shell.HomeRecordAppTest" time="0.283"/>
+  <testcase name="detailHasBackArrowAndBackReturns" classname="com.kurtz.homerecord.coreui.shell.HomeRecordAppTest" time="0.152"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

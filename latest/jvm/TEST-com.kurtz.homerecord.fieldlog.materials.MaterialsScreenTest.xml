@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.materials.MaterialsScreenTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:30.265Z" hostname="runnervm5g69j" time="0.252">
+  <properties/>
+  <testcase name="emptyListOffersAddReceipt" classname="com.kurtz.homerecord.fieldlog.materials.MaterialsScreenTest" time="0.073"/>
+  <testcase name="showsEachJobsTotalAndTheTotalForAllJobs" classname="com.kurtz.homerecord.fieldlog.materials.MaterialsScreenTest" time="0.075"/>
+  <testcase name="scannedReceiptOffersItsTotal" classname="com.kurtz.homerecord.fieldlog.materials.MaterialsScreenTest" time="0.066"/>
+  <testcase name="exportSharesTheCsvOfTheList" classname="com.kurtz.homerecord.fieldlog.materials.MaterialsScreenTest" time="0.033"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

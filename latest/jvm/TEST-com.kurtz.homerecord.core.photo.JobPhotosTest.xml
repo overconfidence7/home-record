@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.photo.JobPhotosTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:49:41.721Z" hostname="runnervm5g69j" time="0.399">
+  <properties/>
+  <testcase name="missingJobSavesNothing" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.042"/>
+  <testcase name="signedOutKeepsPhotoButQueuesNoUpload" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.022"/>
+  <testcase name="lensLimiter" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.019"/>
+  <testcase name="noPermissionStillSavesWithoutGps" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.021"/>
+  <testcase name="shutterSavesTagsFixAndQueuesUpload" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.087"/>
+  <testcase name="afterPhotoLinksToBefore" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.038"/>
+  <testcase name="lateFixFillsOnlyMissingLocationAndKeepsOtherEdits" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.081"/>
+  <testcase name="groupsByDayNewestFirst" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.059"/>
+  <testcase name="stampsTheSignedInMemberAsAuthor" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.023"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

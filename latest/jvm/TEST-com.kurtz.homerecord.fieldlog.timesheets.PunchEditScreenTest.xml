@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.timesheets.PunchEditScreenTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:45.121Z" hostname="runnervm5g69j" time="0.583">
+  <properties/>
+  <testcase name="editIsAFullScreenFormWithCloseAndSave" classname="com.kurtz.homerecord.fieldlog.timesheets.PunchEditScreenTest" time="0.137"/>
+  <testcase name="timeComesFromTheTimePicker" classname="com.kurtz.homerecord.fieldlog.timesheets.PunchEditScreenTest" time="0.167"/>
+  <testcase name="closeAfterAChangeAsksFirst" classname="com.kurtz.homerecord.fieldlog.timesheets.PunchEditScreenTest" time="0.183"/>
+  <testcase name="missingReasonShowsItsError" classname="com.kurtz.homerecord.fieldlog.timesheets.PunchEditScreenTest" time="0.085"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

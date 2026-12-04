@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:52:01.122Z" hostname="runnervm5g69j" time="0.381">
+  <properties/>
+  <testcase name="roomsAndItemsFedAreLinksThatFollowTheEditor" classname="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" time="0.056"/>
+  <testcase name="panelFactsSaveAndCannotShrinkBelowABreakerOrSwitchLayoutUnderOne" classname="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" time="0.036"/>
+  <testcase name="tandemPutsTwoBreakersInOneSlot" classname="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" time="0.032"/>
+  <testcase name="panelIsCreatedOnceWithFortySlotsAndTwoColumns" classname="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" time="0.041"/>
+  <testcase name="homeSearchSeesEveryLiveBreakerWithItsPanelItem" classname="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" time="0.031"/>
+  <testcase name="twoPoleBreakerFillsTwoSlotsAndTakenSlotsAreRefused" classname="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" time="0.028"/>
+  <testcase name="panelOpenedFromTwoPlacesAtOnceIsStillMadeOnce" classname="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" time="0.043"/>
+  <testcase name="itemsAndRoomsListTheBreakersFeedingThemWithThePanelNameAndConfidence" classname="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" time="0.046"/>
+  <testcase name="aBreakerFeedsRoomsAndItemsButNotThePanels" classname="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" time="0.025"/>
+  <testcase name="mappingPickConfirmsTheLink" classname="com.kurtz.homerecord.housemodel.panel.PanelRepositoryTest" time="0.036"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

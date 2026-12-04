@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.AccountNeedsProTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:50:45.207Z" hostname="runnervm5g69j" time="11.937">
+  <properties/>
+  <testcase name="aSignedInFreePhoneSyncsOnlyAProHome" classname="com.kurtz.homerecord.housemanual.AccountNeedsProTest" time="7.666"/>
+  <testcase name="proShowsTheSignInForm" classname="com.kurtz.homerecord.housemanual.AccountNeedsProTest" time="2.235"/>
+  <testcase name="onlyASignedOutFreePhoneNeedsPro" classname="com.kurtz.homerecord.housemanual.AccountNeedsProTest" time="0.164"/>
+  <testcase name="signInOnTheFreeTierOpensThePaywall" classname="com.kurtz.homerecord.housemanual.AccountNeedsProTest" time="0.585"/>
+  <testcase name="syncOffNoteOpensPro" classname="com.kurtz.homerecord.housemanual.AccountNeedsProTest" time="0.233"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

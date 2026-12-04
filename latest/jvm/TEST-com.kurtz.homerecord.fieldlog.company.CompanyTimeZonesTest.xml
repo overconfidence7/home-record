@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.company.CompanyTimeZonesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:18.699Z" hostname="runnervm5g69j" time="0.009">
+  <properties/>
+  <testcase name="offersTheUsZonesEasternFirstAndEveryOneIsReal" classname="com.kurtz.homerecord.fieldlog.company.CompanyTimeZonesTest" time="0.006"/>
+  <testcase name="aZoneSetElsewhereIsKeptAndListedLast" classname="com.kurtz.homerecord.fieldlog.company.CompanyTimeZonesTest" time="0.001"/>
+  <testcase name="tagsDropTheSlash" classname="com.kurtz.homerecord.fieldlog.company.CompanyTimeZonesTest" time="0.001"/>
+  <testcase name="unsetMeansTheBackendDefaultEastern" classname="com.kurtz.homerecord.fieldlog.company.CompanyTimeZonesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

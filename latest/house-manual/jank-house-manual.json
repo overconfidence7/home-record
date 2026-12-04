@@ -1,0 +1,1 @@
+{"app":"house-manual","build":"benchmark","rows":200,"frames":176,"janky":149,"jankPercent":84,"softwareRenderer":true,"uiThread":{"uiFrames": 120, "uiJanky": 4, "uiJankPercent": 3, "uiP50Ms": 1.8, "uiP90Ms": 8.1, "budgetMs": 16.7}}

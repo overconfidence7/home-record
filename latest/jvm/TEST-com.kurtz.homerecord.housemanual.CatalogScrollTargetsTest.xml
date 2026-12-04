@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.CatalogScrollTargetsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:51:01.512Z" hostname="runnervm5g69j" time="0.941">
+  <properties/>
+  <testcase name="everyScrollTargetIsOnItsScreen" classname="com.kurtz.homerecord.housemanual.CatalogScrollTargetsTest" time="0.937"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
