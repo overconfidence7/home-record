@@ -2,6 +2,7 @@ package com.kurtz.homerecord.core.data
 
 import com.kurtz.homerecord.core.model.Consumable
 import com.kurtz.homerecord.core.model.ConsumableKind
+import com.kurtz.homerecord.core.model.ServiceRecord
 
 /** An unknown kind (a newer app's value, or a hand-edited row) reads as Other. */
 fun ConsumableEntity.toConsumable(): Consumable = Consumable(
@@ -10,3 +11,8 @@ fun ConsumableEntity.toConsumable(): Consumable = Consumable(
 )
 
 fun List<ConsumableEntity>.toConsumables(): List<Consumable> = map { it.toConsumable() }
+
+fun ServiceRecordEntity.toServiceRecord(): ServiceRecord =
+    ServiceRecord(id = id, itemId = itemId, date = date, contactId = contactId, description = description, costCents = costCents)
+
+fun List<ServiceRecordEntity>.toServiceRecords(): List<ServiceRecord> = map { it.toServiceRecord() }

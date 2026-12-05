@@ -11,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.ConsumableEntity
 import com.kurtz.homerecord.core.data.toConsumable
+import com.kurtz.homerecord.core.data.toServiceRecord
 import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.core.data.ServiceRecordEntity
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
@@ -52,7 +53,7 @@ class ItemSectionRowsTest {
     @AcceptanceCriterion("AC-U3", "AC-C36")
     @Test fun serviceRowOpensTheRecord() {
         val events = mutableListOf<ItemDetailEvent>()
-        val tuneUp = ServiceRecordEntity("s1", "i1", "2026-03-14", null, "Annual tune-up and igniter check", 14_900, 1, 1)
+        val tuneUp = ServiceRecordEntity("s1", "i1", "2026-03-14", null, "Annual tune-up and igniter check", 14_900, 1, 1).toServiceRecord()
         rule.setContent { HomeRecordTheme(Brand.HouseManual, dynamicColor = false) { ServiceSection(listOf(tuneUp), emptyList()) { events += it } } }
         rule.onAllNodesWithTag("hm_item_detail_service_edit")[0].performClick()
         assertThat(events).containsExactly(ItemDetailEvent.OpenService("s1"))

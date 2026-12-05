@@ -4,8 +4,8 @@ import com.kurtz.homerecord.core.lookup.RecallInfo
 import com.kurtz.homerecord.core.warranty.WarrantyTerms
 import com.kurtz.homerecord.core.data.ContactEntity
 import com.kurtz.homerecord.core.data.DocumentEntity
-import com.kurtz.homerecord.core.data.ServiceRecordEntity
 import com.kurtz.homerecord.core.model.Consumable
+import com.kurtz.homerecord.core.model.ServiceRecord
 import com.kurtz.homerecord.housemodel.items.ItemDetail
 import com.kurtz.homerecord.housemodel.overlays.OverlayLink
 import com.kurtz.homerecord.housemodel.panel.FeedingBreaker
@@ -24,7 +24,7 @@ data class ItemDetailUiState(
     val review: WarrantyTerms? = null,
     val consumables: List<Consumable> = emptyList(),
     /** Newest first (AC-C36). */
-    val service: List<ServiceRecordEntity> = emptyList(),
+    val service: List<ServiceRecord> = emptyList(),
     /** The home's contacts, for the service form picker (AC-C39). */
     val contacts: List<ContactEntity> = emptyList(),
     /** Documents attached to this item, newest first (AC-C37). */

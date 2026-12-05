@@ -786,8 +786,8 @@ private val furnaceConsumables = listOf(
 )
 
 private val furnaceService = listOf(
-    com.kurtz.homerecord.core.data.ServiceRecordEntity("s1", "i1", "2026-03-14", "c1", "Annual tune-up and igniter check", 14_900, 1, 1),
-    com.kurtz.homerecord.core.data.ServiceRecordEntity("s2", "i1", "2024-11-02", null, "Replaced inducer motor", 62_500, 1, 1),
+    com.kurtz.homerecord.core.model.ServiceRecord("s1", "i1", "2026-03-14", "c1", "Annual tune-up and igniter check", 14_900),
+    com.kurtz.homerecord.core.model.ServiceRecord("s2", "i1", "2024-11-02", null, "Replaced inducer motor", 62_500),
 )
 
 @ThemePreviews

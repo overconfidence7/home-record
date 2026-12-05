@@ -16,4 +16,13 @@ class UpkeepMappersTest {
         assertThat(odd.kind).isEqualTo(ConsumableKind.OTHER)
         assertThat(odd.reorderUrl).isNull()
     }
+
+    // AC-C36: a service visit keeps its day, contact, description and cost.
+    @Test fun serviceRecordCarriesFields() {
+        val visit = listOf(ServiceRecordEntity("s1", "i1", "2026-03-14", "k1", "Annual tune-up, replaced igniter", 18_900, 1, 1)).toServiceRecords().single()
+        assertThat(visit.date).isEqualTo("2026-03-14")
+        assertThat(visit.contactId).isEqualTo("k1")
+        assertThat(visit.description).isEqualTo("Annual tune-up, replaced igniter")
+        assertThat(visit.costCents).isEqualTo(18_900)
+    }
 }
