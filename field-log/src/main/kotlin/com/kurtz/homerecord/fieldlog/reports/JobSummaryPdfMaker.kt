@@ -3,7 +3,8 @@ package com.kurtz.homerecord.fieldlog.reports
 import android.content.Context
 import android.content.res.Resources
 import com.kurtz.homerecord.core.company.CompanyMembership
-import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.model.Client
+import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.data.CompanyEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.JobEntity
@@ -56,7 +57,7 @@ class JobSummaryPdfMaker(
         val at = now()
         val summary = JobSummaryReport.build(jobId, job.budgetHours, punches, orders, tasks, delays(jobId).first(), zone(), at)
         val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId), membership())
-        val client = job.clientId?.let { db.clientDao().get(it) }
+        val client = job.clientId?.let { db.clientDao().get(it) }?.toClient()
         val res = context.resources
         val content = JobSummaryPdfContent.build(res, company, job, client, summary, Instant.ofEpochMilli(at).atZone(zone()).toLocalDate())
         val writer = AndroidLogPdfWriter({ n, m -> res.getString(R.string.log_pdf_page, n, m) })
@@ -91,7 +92,7 @@ object JobSummaryPdfContent {
         res: Resources,
         company: CompanyEntity?,
         job: JobEntity,
-        client: ClientEntity?,
+        client: Client?,
         s: JobSummaryTotals,
         today: LocalDate,
         fileExists: (String) -> Boolean = { File(it).exists() },

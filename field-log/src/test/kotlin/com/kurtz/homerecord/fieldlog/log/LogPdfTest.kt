@@ -10,6 +10,7 @@ import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.company.CompanyMembership
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.data.CompanyEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.log.DailyLog
@@ -45,7 +46,7 @@ class LogPdfTest {
         createdAt = 1, updatedAt = 1,
     )
     private val job = JobEntity(id = "j1", companyId = "c1", name = "Hale kitchen", address = "14 Maple Ave, Wayne, PA", createdAt = 1, updatedAt = 1)
-    private val client = ClientEntity(id = "cl1", companyId = "c1", name = "Dana Hale", email = "dana@halehome.com", createdAt = 1, updatedAt = 1)
+    private val client = ClientEntity(id = "cl1", companyId = "c1", name = "Dana Hale", email = "dana@halehome.com", createdAt = 1, updatedAt = 1).toClient()
     private val sections = DailyLogSections(
         crew = LogSection(listOf(CrewLine("m1", "Maria Soto", 510), CrewLine("m2", "Luis Ortiz", 360))),
         workDone = LogSection(listOf("Set the base cabinets", "Ran the 20 A circuit for the dishwasher")),

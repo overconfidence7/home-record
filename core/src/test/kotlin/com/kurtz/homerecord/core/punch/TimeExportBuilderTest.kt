@@ -2,6 +2,7 @@ package com.kurtz.homerecord.core.punch
 
 import com.kurtz.homerecord.core.company.OvertimeRule
 import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.PunchEntity
@@ -25,7 +26,7 @@ private fun punch(id: String, kind: String, at: Long, lat: Double? = null, lng: 
 
 class TimeExportBuilderTest {
     private val members = listOf(MemberEntity(id = "m1", companyId = "c", name = "Ana Ruiz", createdAt = 0, updatedAt = 0))
-    private val clients = listOf(ClientEntity(id = "k1", companyId = "c", name = "Rivera", createdAt = 0, updatedAt = 0))
+    private val clients = listOf(ClientEntity(id = "k1", companyId = "c", name = "Rivera", createdAt = 0, updatedAt = 0).toClient())
     private val jobs = listOf(JobEntity(id = "j1", companyId = "c", clientId = "k1", name = "Kitchen", createdAt = 0, updatedAt = 0))
     private val punches = listOf(
         punch("p1", PunchKind.IN, at(20, 8), 40.12345678, -75.5),

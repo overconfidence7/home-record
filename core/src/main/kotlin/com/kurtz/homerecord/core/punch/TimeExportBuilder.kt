@@ -1,6 +1,6 @@
 package com.kurtz.homerecord.core.punch
 
-import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.PunchEntity
@@ -27,7 +27,7 @@ object TimeExportBuilder {
         members: List<MemberEntity>,
         punches: List<PunchEntity>,
         jobs: List<JobEntity>,
-        clients: List<ClientEntity>,
+        clients: List<Client>,
         weekStarts: List<LocalDate>,
         rules: TimesheetRules,
         breakRule: Boolean,

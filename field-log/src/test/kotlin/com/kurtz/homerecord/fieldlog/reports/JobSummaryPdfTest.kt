@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.data.CompanyEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.log.LogPdfLayout
@@ -28,7 +29,7 @@ class JobSummaryPdfTest {
     private val h = 3_600_000L
     private val company = CompanyEntity(id = "c1", name = "Ortiz Electric", phone = "(610) 555-0142", createdAt = 1, updatedAt = 1)
     private val job = JobEntity(id = "j1", companyId = "c1", name = "Hale kitchen", address = "14 Maple Ave, Wayne, PA", budgetHours = 40, createdAt = 1, updatedAt = 1)
-    private val client = ClientEntity(id = "k1", companyId = "c1", name = "Dana Hale", createdAt = 1, updatedAt = 1)
+    private val client = ClientEntity(id = "k1", companyId = "c1", name = "Dana Hale", createdAt = 1, updatedAt = 1).toClient()
     private val today = LocalDate.of(2026, 11, 4)
     private val busy = JobSummaryTotals(
         workedMillis = 43 * h + h / 2, budgetMillis = 40 * h,

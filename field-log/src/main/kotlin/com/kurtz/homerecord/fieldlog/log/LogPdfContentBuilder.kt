@@ -1,7 +1,7 @@
 package com.kurtz.homerecord.fieldlog.log
 
 import android.content.res.Resources
-import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.CompanyEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.log.DailyLog
@@ -24,7 +24,7 @@ object LogPdfContentBuilder {
         res: Resources,
         company: CompanyEntity?,
         job: JobEntity,
-        client: ClientEntity?,
+        client: Client?,
         log: DailyLog,
         photoPaths: Map<String, String>,
         logoExists: (String) -> Boolean = { java.io.File(it).exists() },

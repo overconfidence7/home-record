@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import com.kurtz.homerecord.core.data.toClients
 import kotlinx.coroutines.launch
 import androidx.glance.appwidget.updateAll
 import com.kurtz.homerecord.core.net.LazyCallFactory
@@ -500,7 +501,7 @@ class AppContainer(private val app: Application) {
             members = db.memberDao().observeFor(membership.companyId),
             punches = db.punchDao().observeFor(membership.companyId),
             jobs = db.jobDao().observeFor(membership.companyId),
-            clients = db.clientDao().observeFor(membership.companyId),
+            clients = db.clientDao().observeFor(membership.companyId).map { it.toClients() },
             settings = company.settings,
             share = { sharer.share(sharer.write(it)) },
             shareJobSummary = { jobId -> summaries.make(jobId)?.let(summaries::share) ?: false },

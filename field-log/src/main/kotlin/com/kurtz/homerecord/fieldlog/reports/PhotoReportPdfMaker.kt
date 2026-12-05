@@ -3,7 +3,8 @@ package com.kurtz.homerecord.fieldlog.reports
 import android.content.Context
 import android.content.res.Resources
 import com.kurtz.homerecord.core.company.CompanyMembership
-import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.model.Client
+import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.data.CompanyEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.JobEntity
@@ -67,7 +68,7 @@ class PhotoReportPdfMaker(
         val picked = PhotoReportPicker.pick(photos.map { it.toReportPhoto() }, jobId, from, to, zone(), rooms) { File(it).exists() }
         if (picked.photos.isEmpty()) return@withContext Made.NoneHere
         val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId), membership())
-        val client = job.clientId?.let { db.clientDao().get(it) }
+        val client = job.clientId?.let { db.clientDao().get(it) }?.toClient()
         val res = context.resources
         val content = PhotoReportPdfContent.build(res, company, job, client, picked, from, to, zone())
         val writer = AndroidLogPdfWriter({ n, m -> res.getString(R.string.log_pdf_page, n, m) })
@@ -97,7 +98,7 @@ object PhotoReportPdfContent {
         res: Resources,
         company: CompanyEntity?,
         job: JobEntity,
-        client: ClientEntity?,
+        client: Client?,
         picked: PhotoReportPicker.Result,
         from: LocalDate,
         to: LocalDate,

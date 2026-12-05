@@ -4,7 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.company.CompanySettings
-import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.PunchEntity
@@ -38,7 +38,7 @@ class ReportsDeps(
     val members: Flow<List<MemberEntity>>,
     val punches: Flow<List<PunchEntity>>,
     val jobs: Flow<List<JobEntity>>,
-    val clients: Flow<List<ClientEntity>>,
+    val clients: Flow<List<Client>>,
     val settings: Flow<CompanySettings>,
     val share: suspend (TimeExportFile) -> Unit,
     /** The daily logs' delays from one day to another, inclusive (AC-F32). */
@@ -67,7 +67,7 @@ class ReportsViewModel(private val d: ReportsDeps, private val saved: SavedState
     private var latest: Snapshot? = null
 
     private class Snapshot(
-        val members: List<MemberEntity>, val punches: List<PunchEntity>, val jobs: List<JobEntity>, val clients: List<ClientEntity>,
+        val members: List<MemberEntity>, val punches: List<PunchEntity>, val jobs: List<JobEntity>, val clients: List<Client>,
     )
 
     init {
