@@ -5,12 +5,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.company.RoleGates
-import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.JobStatus
 import com.kurtz.homerecord.core.model.ScheduleEntry
 import com.kurtz.homerecord.core.model.ScheduleWeek
-import com.kurtz.homerecord.core.model.effectiveStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,7 +26,7 @@ import java.time.ZoneId
 class ScheduleDeps(
     val memberId: String,
     val members: Flow<List<Member>>,
-    val jobs: Flow<List<JobEntity>>,
+    val jobs: Flow<List<Job>>,
     val entries: Flow<List<ScheduleEntry>>,
     val gates: Flow<RoleGates>,
     val assign: suspend (jobId: String, memberId: String, date: LocalDate) -> String?,
@@ -92,7 +91,7 @@ class ScheduleViewModel(private val d: ScheduleDeps, private val saved: SavedSta
         viewModelScope.launch {
             load.wrap<Shown?>(null) { combine(d.members, d.jobs, d.entries, d.gates, combine(week, todayFlow, ::Pair)) { members, jobs, entries, gates, (weekStart, todayNow) ->
                 val day = todayNow.toString()
-                val shown = jobs.filter { it.deletedAt == null && it.effectiveStatus(day) != JobStatus.ARCHIVED }
+                val shown = jobs.filter { !it.deleted && it.effectiveStatus(day) != JobStatus.ARCHIVED }
                 val names = shown.associate { it.id to it.name }
                 val ownOnly = gates.role == CompanyRole.Crew || gates.role == CompanyRole.Sub
                 val people = members.filter { !it.deleted && (!ownOnly || it.id == d.memberId) }.map { it.id to it.name }

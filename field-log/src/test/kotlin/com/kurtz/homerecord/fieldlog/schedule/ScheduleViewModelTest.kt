@@ -7,6 +7,7 @@ import com.kurtz.homerecord.core.data.toMember
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.company.RoleGates
 import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.model.ScheduleEntry
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
@@ -36,8 +37,8 @@ class ScheduleViewModelTest {
     )
     private val jobs = MutableStateFlow(
         listOf(
-            JobEntity(id = "j1", companyId = "c1", name = "Smith deck", createdAt = 1, updatedAt = 1),
-            JobEntity(id = "j2", companyId = "c1", name = "Hale kitchen", createdAt = 1, updatedAt = 1),
+            JobEntity(id = "j1", companyId = "c1", name = "Smith deck", createdAt = 1, updatedAt = 1).toJob(),
+            JobEntity(id = "j2", companyId = "c1", name = "Hale kitchen", createdAt = 1, updatedAt = 1).toJob(),
         ),
     )
     private val entries = MutableStateFlow(listOf(ScheduleEntry("a1", "j1", "m2", wed)))

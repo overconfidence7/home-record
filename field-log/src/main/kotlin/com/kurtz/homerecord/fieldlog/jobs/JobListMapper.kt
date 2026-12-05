@@ -3,10 +3,9 @@ package com.kurtz.homerecord.fieldlog.jobs
 import androidx.compose.runtime.Immutable
 import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.model.Client
-import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.JobGroups
 import com.kurtz.homerecord.core.model.JobOrdering
-import com.kurtz.homerecord.core.model.effectiveStatus
 import com.kurtz.homerecord.core.model.JobSummary
 
 /**
@@ -51,7 +50,7 @@ data class JobRowGroups(val active: List<JobRow>, val upcoming: List<JobRow>, va
 
 /** Joins jobs with their client and schedule, filters by search text, then groups through [JobOrdering] (AC-F6). */
 object JobListMapper {
-    fun rows(jobs: List<JobEntity>, clients: List<Client>, assignments: List<AssignmentEntity>, today: String): List<JobRow> {
+    fun rows(jobs: List<Job>, clients: List<Client>, assignments: List<AssignmentEntity>, today: String): List<JobRow> {
         val clientById = clients.associateBy { it.id }
         val daysByJob = assignments.groupBy({ it.jobId }, { it.date })
         return jobs.map { job ->

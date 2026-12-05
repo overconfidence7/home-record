@@ -256,7 +256,7 @@ class AppContainer(private val app: Application) {
         com.kurtz.homerecord.fieldlog.schedule.ScheduleDeps(
             memberId = memberId,
             members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
-            jobs = db.jobDao().observeFor(membership.companyId),
+            jobs = db.jobDao().observeFor(membership.companyId).map { it.toJobs() },
             entries = jobSchedule.observeForCompany(membership.companyId),
             gates = roleGates,
             assign = jobSchedule::assign,

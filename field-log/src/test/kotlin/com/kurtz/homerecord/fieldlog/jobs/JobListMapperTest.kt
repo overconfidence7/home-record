@@ -4,13 +4,14 @@ import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.ClientEntity
 import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.data.toClient
 import org.junit.Test
 
 class JobListMapperTest {
     private val today = "2026-10-22"
     private fun job(id: String, name: String, status: String = "ACTIVE", clientId: String? = null, address: String? = null, start: String? = null) =
-        JobEntity(id, "c1", clientId = clientId, name = name, address = address, status = status, startDate = start, createdAt = 1, updatedAt = 1)
+        JobEntity(id, "c1", clientId = clientId, name = name, address = address, status = status, startDate = start, createdAt = 1, updatedAt = 1).toJob()
     private val clients = listOf(ClientEntity("k1", "c1", "Rivera family", createdAt = 1, updatedAt = 1).toClient())
     private fun day(job: String, date: String) = AssignmentEntity("a-$job-$date", job, "m1", date, 1, 1)
 
@@ -44,8 +45,8 @@ class JobListMapperTest {
     @Test fun storedStatusIsReadForToday() {
         val stale = listOf(
             job("u", "Basement finish", status = "UPCOMING", start = "2026-10-20"),
-            JobEntity("e", "c1", name = "Deck", status = "ACTIVE", endDate = "2026-10-21", createdAt = 1, updatedAt = 1),
-            JobEntity("a", "c1", name = "Shed", status = "ARCHIVED", startDate = "2026-10-01", createdAt = 1, updatedAt = 1),
+            JobEntity("e", "c1", name = "Deck", status = "ACTIVE", endDate = "2026-10-21", createdAt = 1, updatedAt = 1).toJob(),
+            JobEntity("a", "c1", name = "Shed", status = "ARCHIVED", startDate = "2026-10-01", createdAt = 1, updatedAt = 1).toJob(),
         )
         val g = JobListMapper.group(JobListMapper.rows(stale, clients, emptyList(), today), "", today, showArchived = true)
         assertThat(g.active.map { it.summary.id }).containsExactly("u")
