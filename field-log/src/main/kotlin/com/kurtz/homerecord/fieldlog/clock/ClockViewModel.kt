@@ -15,7 +15,6 @@ import com.kurtz.homerecord.core.data.JobDao
 import com.kurtz.homerecord.core.location.LocationProvider
 import com.kurtz.homerecord.core.model.JobStatus
 import com.kurtz.homerecord.core.model.TimesheetRules
-import com.kurtz.homerecord.core.model.effectiveStatus
 import com.kurtz.homerecord.core.punch.ClockContext
 import com.kurtz.homerecord.core.punch.ClockController
 import com.kurtz.homerecord.core.punch.ClockJob
@@ -28,6 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import com.kurtz.homerecord.core.data.Reloadable
+import com.kurtz.homerecord.core.data.toJobs
 import com.kurtz.homerecord.core.data.toPunches
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flow
@@ -63,7 +63,7 @@ class ClockDeps(
 )
 
 private data class ClockRows(
-    val jobs: List<com.kurtz.homerecord.core.data.JobEntity>,
+    val jobs: List<com.kurtz.homerecord.core.model.Job>,
     val shifts: List<com.kurtz.homerecord.core.model.Shift>,
     val punches: List<com.kurtz.homerecord.core.model.Punch>,
     val approved: List<TimesheetApprovalEntity>,
@@ -98,7 +98,7 @@ class ClockViewModel(private val d: ClockDeps, private val saved: SavedStateHand
             // The rules are live: a change from the office reflows the week sheet and applies to the next punch.
             load.wrap<ClockRows?>(null) {
                 combine(
-                    d.jobs.observeFor(d.companyId), d.punches.observeShifts(d.companyId, d.memberId), d.punches.observePunches(d.companyId, d.memberId).map { it.toPunches() },
+                    d.jobs.observeFor(d.companyId).map { it.toJobs() }, d.punches.observeShifts(d.companyId, d.memberId), d.punches.observePunches(d.companyId, d.memberId).map { it.toPunches() },
                     d.approvals, d.settings,
                 ) { jobs, shifts, punches, approved, rules -> ClockRows(jobs, shifts, punches, approved, rules) }
             }
