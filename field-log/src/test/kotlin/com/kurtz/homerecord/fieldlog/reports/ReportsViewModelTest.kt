@@ -8,6 +8,7 @@ import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.data.toPunch
 import com.kurtz.homerecord.core.model.DelayDay
 import com.kurtz.homerecord.core.model.DelayReason
 import com.kurtz.homerecord.core.model.LogDelay
@@ -59,7 +60,7 @@ class ReportsViewModelTest {
     @After fun tearDown() = Dispatchers.resetMain()
 
     private fun punch(id: String, who: String, kind: String, at: Long) =
-        PunchEntity(id = id, companyId = "c1", memberId = who, jobId = "j1", kind = kind, at = at, createdAt = at, updatedAt = at)
+        PunchEntity(id = id, companyId = "c1", memberId = who, jobId = "j1", kind = kind, at = at, createdAt = at, updatedAt = at).toPunch()
 
     private fun vm(saved: SavedStateHandle = SavedStateHandle(), empty: Boolean = false): ReportsViewModel {
         val punches = if (empty) emptyList() else listOf(

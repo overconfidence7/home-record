@@ -7,6 +7,7 @@ import com.kurtz.homerecord.core.data.toMember
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.data.toPunch
 import com.kurtz.homerecord.core.model.PunchKind
 import com.kurtz.homerecord.core.model.TimesheetRules
 import java.time.LocalDate
@@ -23,7 +24,7 @@ private fun at(day: Int, hour: Int) = LocalDate.of(2026, 10, day).atStartOfDay(U
 
 private fun punch(id: String, kind: String, at: Long, lat: Double? = null, lng: Double? = null) = PunchEntity(
     id = id, companyId = "c", memberId = "m1", jobId = "j1", kind = kind, at = at, lat = lat, lng = lng, createdAt = at, updatedAt = at,
-)
+).toPunch()
 
 class TimeExportBuilderTest {
     private val members = listOf(MemberEntity(id = "m1", companyId = "c", name = "Ana Ruiz", createdAt = 0, updatedAt = 0).toMember())

@@ -501,7 +501,7 @@ class AppContainer(private val app: Application) {
         val photoReports = com.kurtz.homerecord.fieldlog.reports.PhotoReportPdfMaker(app, db, membership = { company.current })
         return com.kurtz.homerecord.fieldlog.reports.ReportsDeps(
             members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
-            punches = db.punchDao().observeFor(membership.companyId),
+            punches = db.punchDao().observeFor(membership.companyId).map { it.toPunches() },
             jobs = db.jobDao().observeFor(membership.companyId),
             clients = db.clientDao().observeFor(membership.companyId).map { it.toClients() },
             settings = company.settings,

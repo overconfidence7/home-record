@@ -3,12 +3,11 @@ package com.kurtz.homerecord.core.punch
 import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.model.Member
-import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.model.Punch
 import com.kurtz.homerecord.core.model.PunchKind
 import com.kurtz.homerecord.core.model.ShiftBuilder
 import com.kurtz.homerecord.core.model.ShiftExportRow
 import com.kurtz.homerecord.core.model.ShiftFlags
-import com.kurtz.homerecord.core.model.ShiftPunch
 import com.kurtz.homerecord.core.model.TimeExports
 import com.kurtz.homerecord.core.model.TimesheetRules
 import java.time.LocalDate
@@ -25,7 +24,7 @@ object TimeExportBuilder {
     fun build(
         kind: TimeExportKind,
         members: List<Member>,
-        punches: List<PunchEntity>,
+        punches: List<Punch>,
         jobs: List<JobEntity>,
         clients: List<Client>,
         weekStarts: List<LocalDate>,
@@ -37,9 +36,9 @@ object TimeExportBuilder {
         val weeks = weekStarts.sorted()
         val from = weeks.first().atStartOfDay(zone).toInstant().toEpochMilli()
         val to = weeks.last().plusDays(7).atStartOfDay(zone).toInstant().toEpochMilli()
-        val live = punches.filter { it.deletedAt == null }
+        val live = punches.filter { !it.deleted }
         val shifts = ShiftBuilder.build(
-            live.map { ShiftPunch(it.memberId, it.jobId, it.kind, it.at, it.farFromJob, it.editsJson != "[]") }, now,
+            live.map { it.toShiftPunch() }, now,
         ).filter { it.startAt in from until to }
         val names = members.associate { it.id to it.name }
         val csv = when (kind) {
@@ -64,7 +63,7 @@ object TimeExportBuilder {
         return TimeExportFile("${kind.fileStem}-${weeks.first()}-to-${weeks.last().plusDays(6)}.csv", csv)
     }
 
-    private fun gps(p: PunchEntity?): String {
+    private fun gps(p: Punch?): String {
         val lat = p?.lat ?: return ""
         val lng = p.lng ?: return ""
         return String.format(Locale.US, "%.5f,%.5f", lat, lng)

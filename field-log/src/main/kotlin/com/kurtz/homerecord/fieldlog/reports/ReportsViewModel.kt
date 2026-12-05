@@ -7,12 +7,11 @@ import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.model.Member
-import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.model.Punch
 import com.kurtz.homerecord.core.model.DelayDay
 import com.kurtz.homerecord.core.model.DelayTimeline
 import com.kurtz.homerecord.core.model.HoursReport
 import com.kurtz.homerecord.core.model.ShiftBuilder
-import com.kurtz.homerecord.core.model.ShiftPunch
 import com.kurtz.homerecord.core.model.TimesheetRules
 import com.kurtz.homerecord.core.punch.TimeExportBuilder
 import com.kurtz.homerecord.core.punch.TimeExportFile
@@ -36,7 +35,7 @@ import java.time.temporal.TemporalAdjusters
 /** Everything Reports needs from outside; [share] writes the file and opens the share sheet. Owner and Office only (AC-F3). */
 class ReportsDeps(
     val members: Flow<List<Member>>,
-    val punches: Flow<List<PunchEntity>>,
+    val punches: Flow<List<Punch>>,
     val jobs: Flow<List<JobEntity>>,
     val clients: Flow<List<Client>>,
     val settings: Flow<CompanySettings>,
@@ -67,7 +66,7 @@ class ReportsViewModel(private val d: ReportsDeps, private val saved: SavedState
     private var latest: Snapshot? = null
 
     private class Snapshot(
-        val members: List<Member>, val punches: List<PunchEntity>, val jobs: List<JobEntity>, val clients: List<Client>,
+        val members: List<Member>, val punches: List<Punch>, val jobs: List<JobEntity>, val clients: List<Client>,
     )
 
     init {
@@ -77,8 +76,8 @@ class ReportsViewModel(private val d: ReportsDeps, private val saved: SavedState
                 latest = Snapshot(members, punches, jobs, clients)
                 val weeks = weeksOf(r)
                 val now = d.now()
-                val live = punches.filter { it.deletedAt == null }
-                val shifts = ShiftBuilder.build(live.map { ShiftPunch(it.memberId, it.jobId, it.kind, it.at, it.farFromJob, it.editsJson != "[]") }, now)
+                val live = punches.filter { !it.deleted }
+                val shifts = ShiftBuilder.build(live.map { it.toShiftPunch() }, now)
                 val result = HoursReport.build(
                     shifts, weeks, members.associate { it.id to it.name }, jobs.associate { it.id to it.name },
                     TimesheetRules.from(settings.overtimeRule), d.zone, now,
