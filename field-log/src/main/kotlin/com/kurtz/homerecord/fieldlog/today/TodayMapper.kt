@@ -4,7 +4,7 @@ import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
-import com.kurtz.homerecord.core.data.PhotoEntity
+import com.kurtz.homerecord.core.model.JobPhoto
 import com.kurtz.homerecord.core.data.PunchEntity
 import com.kurtz.homerecord.core.model.JobStatus
 import com.kurtz.homerecord.core.model.JobTask
@@ -29,7 +29,7 @@ object TodayMapper {
         today: String,
         now: Long,
         tasks: List<JobTask> = emptyList(),
-        photos: List<PhotoEntity> = emptyList(),
+        photos: List<JobPhoto> = emptyList(),
     ): TodayUiState {
         val liveJobs = jobs.filter { it.effectiveStatus(today) == JobStatus.ACTIVE }
         val jobNames = jobs.associate { it.id to it.name }
@@ -64,10 +64,10 @@ object TodayMapper {
     }
 
     /** The newest [RECENT_PHOTOS] photos on the company's jobs, newest first; an archived or deleted job's are left out. */
-    fun recentPhotos(photos: List<PhotoEntity>, jobs: List<JobEntity>, today: String): List<TodayPhoto> {
+    fun recentPhotos(photos: List<JobPhoto>, jobs: List<JobEntity>, today: String): List<TodayPhoto> {
         val names = jobs.filter { it.deletedAt == null && it.effectiveStatus(today) != JobStatus.ARCHIVED }.associate { it.id to it.name }
         return photos.asSequence()
-            .filter { it.deletedAt == null && it.jobId in names }
+            .filter { !it.deleted && it.jobId in names }
             .sortedByDescending { it.takenAt }
             .take(RECENT_PHOTOS)
             .mapNotNull { p -> p.jobId?.let { job -> TodayPhoto(p.id, job, if (p.path.isEmpty()) "" else p.thumbPath ?: p.path, names[job]) } }

@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.fieldlog.today
 
+import com.kurtz.homerecord.core.data.toJobPhoto
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.company.CompanyRole
 import androidx.lifecycle.viewModelScope
@@ -108,7 +109,7 @@ class TodayViewModelTest {
 
     private fun job(id: String, name: String) = com.kurtz.homerecord.core.data.JobEntity(id = id, companyId = "c", name = name, createdAt = 0, updatedAt = 0)
 
-    private fun captureDeps(jobs: List<com.kurtz.homerecord.core.data.JobEntity>, photos: List<com.kurtz.homerecord.core.data.PhotoEntity> = emptyList()) = TodayDeps(
+    private fun captureDeps(jobs: List<com.kurtz.homerecord.core.data.JobEntity>, photos: List<com.kurtz.homerecord.core.model.JobPhoto> = emptyList()) = TodayDeps(
         memberId = "me", base = TodayUiState("Kurtz Electric", CompanyRole.Crew),
         punches = flowOf(emptyList()), members = flowOf(emptyList()), jobs = flowOf(jobs),
         assignments = flowOf(emptyList()), ticks = flowOf(Unit), photos = flowOf(photos),
@@ -133,7 +134,7 @@ class TodayViewModelTest {
     @Test fun recentPhotosComeFromThePhotosFlow() {
         val photo = com.kurtz.homerecord.core.data.PhotoEntity(
             id = "ph1", homeId = "h1", jobId = "j1", path = "/m/ph1.jpg", thumbPath = "/m/ph1_t.jpg", takenAt = 5, createdAt = 5, updatedAt = 5,
-        )
+        ).toJobPhoto()
         val vm = TodayViewModel(captureDeps(listOf(job("j1", "Kitchen Remodel")), listOf(photo))).also { created += it }
         assertThat(vm.state.value.photos).containsExactly(TodayPhoto("ph1", "j1", "/m/ph1_t.jpg", "Kitchen Remodel"))
     }

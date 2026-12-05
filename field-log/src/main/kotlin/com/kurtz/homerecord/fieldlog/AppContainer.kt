@@ -15,6 +15,7 @@ import androidx.room.Room
 import com.kurtz.homerecord.core.auth.AuthState
 import com.kurtz.homerecord.core.company.CompanyState
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
+import com.kurtz.homerecord.core.data.toJobPhoto
 import com.kurtz.homerecord.core.geo.AndroidGeocoder
 import com.kurtz.homerecord.core.punch.PunchRepository
 import com.kurtz.homerecord.fieldlog.jobs.JobGeocoder
@@ -542,7 +543,8 @@ class AppContainer(private val app: Application) {
             tasks = jobTasks.observeAssigned(membership.companyId, memberId),
             setTaskDone = jobTasks::setDone,
             // A few more than the row shows, so photos on archived jobs can drop out and still fill it.
-            photos = db.photoDao().observeRecentForCompany(membership.companyId, com.kurtz.homerecord.fieldlog.today.TodayMapper.RECENT_PHOTOS * 2),
+            photos = db.photoDao().observeRecentForCompany(membership.companyId, com.kurtz.homerecord.fieldlog.today.TodayMapper.RECENT_PHOTOS * 2)
+                .map { rows -> rows.map { it.toJobPhoto() } },
         )
 
     /** Caches the team list locally so crew can be picked offline; the list is not synced from here (the server owns members). */

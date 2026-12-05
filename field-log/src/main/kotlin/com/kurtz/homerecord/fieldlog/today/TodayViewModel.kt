@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
-import com.kurtz.homerecord.core.data.PhotoEntity
+import com.kurtz.homerecord.core.model.JobPhoto
 import com.kurtz.homerecord.core.data.PunchEntity
 import com.kurtz.homerecord.core.model.JobTask
 import com.kurtz.homerecord.fieldlog.tasks.TaskUndo
@@ -38,7 +38,7 @@ class TodayDeps(
     /** Ticks a task done or open again; false when nothing changed (JobTasks.setDone). */
     val setTaskDone: suspend (id: String, done: Boolean) -> Boolean = { _, _ -> false },
     /** The company's newest job photos (PhotoDao.observeRecentForCompany); the mapper keeps live jobs' ones. */
-    val photos: Flow<List<PhotoEntity>> = flowOf(emptyList()),
+    val photos: Flow<List<JobPhoto>> = flowOf(emptyList()),
     val zone: ZoneId = ZoneId.systemDefault(),
     val now: () -> Long = System::currentTimeMillis,
     val ticks: Flow<Unit> = flow { while (true) { emit(Unit); kotlinx.coroutines.delay(30_000) } },
@@ -55,7 +55,7 @@ class TodayViewModel(private val d: TodayDeps) : ViewModel() {
             combine(d.punches, d.members, d.jobs, d.assignments, tasksAndTicks) { p, m, j, a, t -> arrayOf(p, m, j, a, t) }
                 .collect { rows ->
                     @Suppress("UNCHECKED_CAST")
-                    val extra = rows[4] as Pair<List<JobTask>, List<PhotoEntity>>
+                    val extra = rows[4] as Pair<List<JobTask>, List<JobPhoto>>
                     val now = d.now()
                     _state.update { prev ->
                         TodayMapper.map(

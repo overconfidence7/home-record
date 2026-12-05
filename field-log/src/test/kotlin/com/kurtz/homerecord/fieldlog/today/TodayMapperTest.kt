@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.fieldlog.today
 
+import com.kurtz.homerecord.core.data.toJobPhoto
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.data.AssignmentEntity
@@ -98,7 +99,7 @@ class TodayMapperTest {
     private fun photo(id: String, job: String?, takenAt: Long, path: String = "/m/$id.jpg", thumb: String? = "/m/${id}_t.jpg", deleted: Long? = null) =
         com.kurtz.homerecord.core.data.PhotoEntity(
             id = id, homeId = "h", jobId = job, path = path, thumbPath = thumb, takenAt = takenAt, createdAt = takenAt, updatedAt = takenAt, deletedAt = deleted,
-        )
+        ).toJobPhoto()
 
     // AC-F24: Recent photos are the newest on live jobs, thumbnails first, waiting ones without a path, capped at twelve.
     @Test fun recentPhotosAreNewestOnLiveJobsOnly() {
