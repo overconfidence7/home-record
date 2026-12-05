@@ -42,9 +42,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.kurtz.homerecord.core.data.ConsumableEntity
 import com.kurtz.homerecord.core.data.ContactEntity
 import com.kurtz.homerecord.core.data.ServiceRecordEntity
+import com.kurtz.homerecord.core.model.Consumable
 import com.kurtz.homerecord.core.model.ConsumableKind
 import com.kurtz.homerecord.coreui.components.DateField
 import com.kurtz.homerecord.coreui.components.LabeledField
@@ -62,7 +62,7 @@ import java.util.Locale
 
 /** Consumables on the item page (AC-C35): what to buy, how many, and where to reorder. The row opens the edit form. */
 @Composable
-fun ConsumablesSection(rows: List<ConsumableEntity>, viewOnly: Boolean = false, onEvent: (ItemDetailEvent) -> Unit) {
+fun ConsumablesSection(rows: List<Consumable>, viewOnly: Boolean = false, onEvent: (ItemDetailEvent) -> Unit) {
     UpkeepSection(
         title = stringResource(R.string.item_detail_consumables),
         addLabel = stringResource(R.string.item_detail_consumable_add),
@@ -204,7 +204,7 @@ fun ConsumableFormContent(draft: ConsumableDraft, showErrors: Boolean, onEvent: 
             ConsumableKind.entries.forEach { kind ->
                 FilterChip(
                     selected = kind == draft.kind, onClick = { onEvent(ItemDetailEvent.ChangeConsumable(draft.copy(kind = kind))) },
-                    label = { Text(kindLabel(kind.name)) }, modifier = Modifier.testTag("hm_item_detail_consumable_kind_${kind.name.lowercase()}"),
+                    label = { Text(kindLabel(kind)) }, modifier = Modifier.testTag("hm_item_detail_consumable_kind_${kind.name.lowercase()}"),
                 )
             }
         }
@@ -285,8 +285,8 @@ private fun FormButtons(id: String?, onDelete: () -> Unit, tag: String) {
 }
 
 @Composable
-private fun kindLabel(kind: String): String = stringResource(
-    when (runCatching { ConsumableKind.valueOf(kind) }.getOrDefault(ConsumableKind.OTHER)) {
+private fun kindLabel(kind: ConsumableKind): String = stringResource(
+    when (kind) {
         ConsumableKind.FILTER -> R.string.consumable_kind_filter
         ConsumableKind.BULB -> R.string.consumable_kind_bulb
         ConsumableKind.BATTERY -> R.string.consumable_kind_battery

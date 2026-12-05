@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.ConsumableEntity
+import com.kurtz.homerecord.core.data.toConsumable
 import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.core.data.ServiceRecordEntity
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
@@ -27,8 +28,8 @@ import org.robolectric.annotation.Config
 class ItemSectionRowsTest {
     @get:Rule val rule = createComposeRule()
 
-    private val filter = ConsumableEntity("c1", "i1", "FILTER", "16x25x1 MERV 8", 2, "https://example.com/filters", 1, 1)
-    private val battery = ConsumableEntity("c2", "i1", "BATTERY", "9V thermostat battery", 1, null, 1, 1)
+    private val filter = ConsumableEntity("c1", "i1", "FILTER", "16x25x1 MERV 8", 2, "https://example.com/filters", 1, 1).toConsumable()
+    private val battery = ConsumableEntity("c2", "i1", "BATTERY", "9V thermostat battery", 1, null, 1, 1).toConsumable()
 
     @AcceptanceCriterion("AC-U3", "AC-C35")
     @Test fun consumableRowEditsOnTapAndReordersFromItsButton() {

@@ -781,8 +781,8 @@ fun ItemDetailReviewSheetPreview() = SheetFrame {
 }
 
 private val furnaceConsumables = listOf(
-    com.kurtz.homerecord.core.data.ConsumableEntity("c1", "i1", "FILTER", "16x25x1 MERV 8", 2, "https://example.com/filters", 1, 1),
-    com.kurtz.homerecord.core.data.ConsumableEntity("c2", "i1", "BATTERY", "9V thermostat battery", 1, null, 1, 1),
+    com.kurtz.homerecord.core.model.Consumable("c1", "i1", com.kurtz.homerecord.core.model.ConsumableKind.FILTER, "16x25x1 MERV 8", 2, "https://example.com/filters"),
+    com.kurtz.homerecord.core.model.Consumable("c2", "i1", com.kurtz.homerecord.core.model.ConsumableKind.BATTERY, "9V thermostat battery", 1, null),
 )
 
 private val furnaceService = listOf(

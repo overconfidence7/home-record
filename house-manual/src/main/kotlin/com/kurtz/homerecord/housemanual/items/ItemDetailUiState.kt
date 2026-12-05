@@ -2,10 +2,10 @@ package com.kurtz.homerecord.housemanual.items
 
 import com.kurtz.homerecord.core.lookup.RecallInfo
 import com.kurtz.homerecord.core.warranty.WarrantyTerms
-import com.kurtz.homerecord.core.data.ConsumableEntity
 import com.kurtz.homerecord.core.data.ContactEntity
 import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.core.data.ServiceRecordEntity
+import com.kurtz.homerecord.core.model.Consumable
 import com.kurtz.homerecord.housemodel.items.ItemDetail
 import com.kurtz.homerecord.housemodel.overlays.OverlayLink
 import com.kurtz.homerecord.housemodel.panel.FeedingBreaker
@@ -22,7 +22,7 @@ data class ItemDetailUiState(
     val lookupNote: LookupNote? = null,
     /** Terms waiting for the user to confirm, edit or discard (AC-C34). */
     val review: WarrantyTerms? = null,
-    val consumables: List<ConsumableEntity> = emptyList(),
+    val consumables: List<Consumable> = emptyList(),
     /** Newest first (AC-C36). */
     val service: List<ServiceRecordEntity> = emptyList(),
     /** The home's contacts, for the service form picker (AC-C39). */

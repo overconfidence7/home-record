@@ -109,7 +109,7 @@ class ViewOnlyTest {
         val detail = com.kurtz.homerecord.housemodel.items.ItemDetail(
             item, com.kurtz.homerecord.core.model.ItemCategory.HEATING_COOLING, "Furnace", "Basement", null, com.kurtz.homerecord.core.model.WarrantyStatus.Unknown, emptyList(),
         )
-        val consumable = com.kurtz.homerecord.core.data.ConsumableEntity(id = "c1", itemId = "i1", kind = "FILTER", spec = "16x25x1 MERV 11", createdAt = 1, updatedAt = 1)
+        val consumable = com.kurtz.homerecord.core.model.Consumable(id = "c1", itemId = "i1", kind = com.kurtz.homerecord.core.model.ConsumableKind.FILTER, spec = "16x25x1 MERV 11")
         rule.setContent {
             com.kurtz.homerecord.housemanual.items.ItemDetailScreen(
                 com.kurtz.homerecord.housemanual.items.ItemDetailUiState(
