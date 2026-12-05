@@ -2,7 +2,7 @@ package com.kurtz.homerecord.fieldlog.clients
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.stateIn
 
 /** What FL-Clients reads: the company's clients and jobs, live from Room. */
 class ClientsDeps(
-    val clients: Flow<List<ClientEntity>>,
+    val clients: Flow<List<Client>>,
     val jobs: Flow<List<JobEntity>>,
     val today: () -> String = { java.time.LocalDate.now().toString() },
 )

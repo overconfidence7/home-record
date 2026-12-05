@@ -6,6 +6,7 @@ import com.kurtz.homerecord.core.data.JobCrewEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.TaskEntity
+import com.kurtz.homerecord.core.data.toClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -16,7 +17,7 @@ class JobOverviewMapperTest {
     private fun member(id: String, name: String) = MemberEntity(id = id, companyId = "c", name = name, createdAt = 1, updatedAt = 1)
 
     private fun build(assignments: List<AssignmentEntity> = emptyList(), worked: Long = 0) = JobOverviewMapper.build(
-        job, ClientEntity(id = "cl", companyId = "c", name = "Rivera", createdAt = 1, updatedAt = 1),
+        job, ClientEntity(id = "cl", companyId = "c", name = "Rivera", createdAt = 1, updatedAt = 1).toClient(),
         listOf(JobCrewEntity("x1", "j1", "m2", 1, 1), JobCrewEntity("x2", "j1", "m1", 1, 1), JobCrewEntity("x3", "j1", "gone", 1, 1)),
         listOf(member("m1", "Dana"), member("m2", "Bell")),
         assignments, listOf(task("a", false), task("b", true), task("c", false)), worked, 7, "2026-10-22",

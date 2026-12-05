@@ -7,6 +7,8 @@ import com.kurtz.homerecord.core.company.RoleGates
 import com.kurtz.homerecord.core.data.AssignmentDao
 import com.kurtz.homerecord.core.data.ClientDao
 import com.kurtz.homerecord.core.data.JobDao
+import com.kurtz.homerecord.core.data.toClients
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -38,7 +40,7 @@ class JobsViewModel(
 
     val state: StateFlow<JobsUiState> = load.wrap(JobsUiState(loading = false, loadFailed = true, canAddJob = false)) { combine(
         combine(jobs.observeFor(companyId), gates) { j, g -> j to g },
-        clients.observeFor(companyId),
+        clients.observeFor(companyId).map { it.toClients() },
         assignments.observeForCompany(companyId),
         query,
         showArchived,

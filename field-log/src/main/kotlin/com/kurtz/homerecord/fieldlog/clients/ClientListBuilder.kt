@@ -1,6 +1,6 @@
 package com.kurtz.homerecord.fieldlog.clients
 
-import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.model.JobStatus
 import com.kurtz.homerecord.core.model.effectiveStatus
@@ -26,9 +26,9 @@ data class ClientRow(
 object ClientListBuilder {
     private val statusOrder = listOf(JobStatus.ACTIVE, JobStatus.UPCOMING, JobStatus.DONE, JobStatus.ARCHIVED)
 
-    fun build(clients: List<ClientEntity>, jobs: List<JobEntity>, today: String): List<ClientRow> {
+    fun build(clients: List<Client>, jobs: List<JobEntity>, today: String): List<ClientRow> {
         val jobsByClient = jobs.filter { it.deletedAt == null && it.clientId != null }.groupBy { it.clientId }
-        return clients.filter { it.deletedAt == null }.mapNotNull { client ->
+        return clients.filter { !it.deleted }.mapNotNull { client ->
             val own = jobsByClient[client.id].orEmpty()
             if (own.isEmpty()) return@mapNotNull null
             ClientRow(

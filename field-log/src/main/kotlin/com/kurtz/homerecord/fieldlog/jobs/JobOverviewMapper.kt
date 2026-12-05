@@ -1,7 +1,7 @@
 package com.kurtz.homerecord.fieldlog.jobs
 
 import com.kurtz.homerecord.core.data.AssignmentEntity
-import com.kurtz.homerecord.core.data.ClientEntity
+import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobCrewEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
@@ -19,7 +19,7 @@ object JobOverviewMapper {
 
     fun build(
         job: JobEntity,
-        client: ClientEntity?,
+        client: Client?,
         crew: List<JobCrewEntity>,
         members: List<MemberEntity>,
         assignments: List<AssignmentEntity>,
