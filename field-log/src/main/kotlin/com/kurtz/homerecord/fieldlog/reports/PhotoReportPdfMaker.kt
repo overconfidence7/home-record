@@ -7,7 +7,8 @@ import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.data.CompanyEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
-import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.data.toJob
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.data.PhotoEntity
 import com.kurtz.homerecord.core.log.PhotoReportCell
 import com.kurtz.homerecord.core.log.PhotoReportContent
@@ -70,7 +71,7 @@ class PhotoReportPdfMaker(
         val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId), membership())
         val client = job.clientId?.let { db.clientDao().get(it) }?.toClient()
         val res = context.resources
-        val content = PhotoReportPdfContent.build(res, company, job, client, picked, from, to, zone())
+        val content = PhotoReportPdfContent.build(res, company, job.toJob(), client, picked, from, to, zone())
         val writer = AndroidLogPdfWriter({ n, m -> res.getString(R.string.log_pdf_page, n, m) })
         val pages = PhotoReportLayout(writer.measurer, { n, m -> res.getString(R.string.log_pdf_page, n, m) }).layout(content)
         val dir = File(context.cacheDir, "reports").apply { mkdirs() }
@@ -97,7 +98,7 @@ object PhotoReportPdfContent {
     fun build(
         res: Resources,
         company: CompanyEntity?,
-        job: JobEntity,
+        job: Job,
         client: Client?,
         picked: PhotoReportPicker.Result,
         from: LocalDate,

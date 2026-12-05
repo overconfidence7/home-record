@@ -4,6 +4,7 @@ import android.content.Context
 import com.kurtz.homerecord.core.company.CompanyMembership
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.toClient
+import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.log.DailyLog
 import com.kurtz.homerecord.core.log.LogRecipients
 import com.kurtz.homerecord.fieldlog.R
@@ -38,7 +39,7 @@ class LogPdfMaker(
             p.id to (p.path.takeIf { it.isNotBlank() && File(it).exists() } ?: p.thumbPath?.takeIf { File(it).exists() }.orEmpty())
         }
         val res = context.resources
-        val content = LogPdfContentBuilder.build(res, company, job, client, log, photos)
+        val content = LogPdfContentBuilder.build(res, company, job.toJob(), client, log, photos)
         val writer = AndroidLogPdfWriter({ n, m -> res.getString(R.string.log_pdf_page, n, m) })
         val dir = File(context.cacheDir, "logs").apply { mkdirs() }
         val file = File(dir, fileName(job.name, log.day.toString()))

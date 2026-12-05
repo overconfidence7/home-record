@@ -7,7 +7,8 @@ import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.data.CompanyEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
-import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.data.toJob
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.log.LogPdfContent
 import com.kurtz.homerecord.core.log.LogPdfSection
 import com.kurtz.homerecord.core.model.ChangeOrderStatus
@@ -59,7 +60,7 @@ class JobSummaryPdfMaker(
         val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId), membership())
         val client = job.clientId?.let { db.clientDao().get(it) }?.toClient()
         val res = context.resources
-        val content = JobSummaryPdfContent.build(res, company, job, client, summary, Instant.ofEpochMilli(at).atZone(zone()).toLocalDate())
+        val content = JobSummaryPdfContent.build(res, company, job.toJob(), client, summary, Instant.ofEpochMilli(at).atZone(zone()).toLocalDate())
         val writer = AndroidLogPdfWriter({ n, m -> res.getString(R.string.log_pdf_page, n, m) })
         val dir = File(context.cacheDir, "reports").apply { mkdirs() }
         val file = File(dir, fileName(job.name))
@@ -91,7 +92,7 @@ object JobSummaryPdfContent {
     fun build(
         res: Resources,
         company: CompanyEntity?,
-        job: JobEntity,
+        job: Job,
         client: Client?,
         s: JobSummaryTotals,
         today: LocalDate,

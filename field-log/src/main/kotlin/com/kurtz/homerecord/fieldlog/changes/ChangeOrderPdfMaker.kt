@@ -9,7 +9,8 @@ import com.kurtz.homerecord.core.changeorder.toModel
 import com.kurtz.homerecord.core.company.CompanyMembership
 import com.kurtz.homerecord.core.data.CompanyEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
-import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.data.toJob
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.ChangeOrderStatus
 import com.kurtz.homerecord.core.model.JobChangeOrder
 import com.kurtz.homerecord.core.model.MoneyMath
@@ -67,7 +68,7 @@ class ChangeOrderPdfMaker(
             db.photoDao().get(id)?.let { p -> p.path.takeIf { it.isNotBlank() && File(it).exists() } ?: p.thumbPath?.takeIf { File(it).exists() } }
         }
         val res = context.resources
-        val content = ChangeOrderPdfContentBuilder.build(res, company, job, order, photos, zone())
+        val content = ChangeOrderPdfContentBuilder.build(res, company, job.toJob(), order, photos, zone())
         val writer = AndroidLogPdfWriter({ n, m -> res.getString(R.string.log_pdf_page, n, m) })
         val pages = ChangeOrderPdfLayout(writer.measurer, { n, m -> res.getString(R.string.log_pdf_page, n, m) }).layout(content)
         val dir = File(context.cacheDir, "change-orders").apply { mkdirs() }
@@ -95,7 +96,7 @@ object ChangeOrderPdfContentBuilder {
     fun build(
         res: Resources,
         company: CompanyEntity?,
-        job: JobEntity,
+        job: Job,
         order: JobChangeOrder,
         photoPaths: List<String>,
         zone: ZoneId,

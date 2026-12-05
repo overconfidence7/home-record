@@ -3,7 +3,7 @@ package com.kurtz.homerecord.fieldlog.log
 import android.content.res.Resources
 import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.CompanyEntity
-import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.log.DailyLog
 import com.kurtz.homerecord.core.log.LogPdfContent
 import com.kurtz.homerecord.core.log.LogPdfSection
@@ -23,7 +23,7 @@ object LogPdfContentBuilder {
     fun build(
         res: Resources,
         company: CompanyEntity?,
-        job: JobEntity,
+        job: Job,
         client: Client?,
         log: DailyLog,
         photoPaths: Map<String, String>,

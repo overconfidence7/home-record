@@ -13,6 +13,7 @@ import com.kurtz.homerecord.core.data.ClientEntity
 import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.data.CompanyEntity
 import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.log.DailyLog
 import com.kurtz.homerecord.core.log.LogPdfOp
 import com.kurtz.homerecord.core.model.ChangeOrderLine
@@ -45,7 +46,7 @@ class LogPdfTest {
         id = "c1", name = "Ortiz Electric", phone = "(610) 555-0142", email = "office@ortizelectric.com", logoPath = "/files/media/logo.png",
         createdAt = 1, updatedAt = 1,
     )
-    private val job = JobEntity(id = "j1", companyId = "c1", name = "Hale kitchen", address = "14 Maple Ave, Wayne, PA", createdAt = 1, updatedAt = 1)
+    private val job = JobEntity(id = "j1", companyId = "c1", name = "Hale kitchen", address = "14 Maple Ave, Wayne, PA", createdAt = 1, updatedAt = 1).toJob()
     private val client = ClientEntity(id = "cl1", companyId = "c1", name = "Dana Hale", email = "dana@halehome.com", createdAt = 1, updatedAt = 1).toClient()
     private val sections = DailyLogSections(
         crew = LogSection(listOf(CrewLine("m1", "Maria Soto", 510), CrewLine("m2", "Luis Ortiz", 360))),
@@ -80,12 +81,12 @@ class LogPdfTest {
     @AcceptanceCriterion("AC-F33")
     @Test fun aCompanyMadeOnTheWelcomeScreenHeadsThePdfFromItsMembership() {
         val membership = CompanyMembership("c1", "QA Electric", CompanyRole.Owner, null, null, phone = "(412) 555-0148", email = "office@qaelectric.com")
-        val c = build(LogPdfCompany.of(job.companyId, local = null, membership = membership))
+        val c = build(LogPdfCompany.of("c1", local = null, membership = membership))
         assertThat(c.company).isEqualTo("QA Electric")
         assertThat(c.companyLine).isEqualTo("(412) 555-0148 · office@qaelectric.com")
         assertThat(c.logoPath).isNull()
         // a Lead's membership has no email (AC-B3): the phone alone
-        val lead = build(LogPdfCompany.of(job.companyId, null, membership.copy(role = CompanyRole.Lead, email = null)))
+        val lead = build(LogPdfCompany.of("c1", null, membership.copy(role = CompanyRole.Lead, email = null)))
         assertThat(lead.company).isEqualTo("QA Electric")
         assertThat(lead.companyLine).isEqualTo("(412) 555-0148")
     }

@@ -13,6 +13,7 @@ import com.kurtz.homerecord.core.changeorder.JobChangeOrders
 import com.kurtz.homerecord.core.data.CompanyEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.log.LogPdfOp
 import com.kurtz.homerecord.core.model.ChangeOrderLineItem
 import com.kurtz.homerecord.core.model.ChangeOrderStatus
@@ -40,7 +41,8 @@ class ChangeOrderPdfTest {
         id = "c1", name = "Ortiz Electric", phone = "(610) 555-0142", email = "office@ortizelectric.com", logoPath = "/files/media/logo.png",
         createdAt = 1, updatedAt = 1,
     )
-    private val job = JobEntity(id = "j1", companyId = "c1", name = "Hale kitchen", address = "14 Maple Ave, Wayne, PA", createdAt = 1, updatedAt = 1)
+    private val jobRow = JobEntity(id = "j1", companyId = "c1", name = "Hale kitchen", address = "14 Maple Ave, Wayne, PA", createdAt = 1, updatedAt = 1)
+    private val job = jobRow.toJob()
 
     // 2026-11-03 19:15 UTC = 2:15 PM Eastern
     private val signedAt = 1_793_733_300_000L
@@ -109,12 +111,12 @@ class ChangeOrderPdfTest {
         val db = Room.inMemoryDatabaseBuilder(context, HomeRecordDatabase::class.java).allowMainThreadQueries().build()
         try {
             val id = runBlocking {
-                db.jobDao().upsert(job)
+                db.jobDao().upsert(jobRow)
                 checkNotNull(JobChangeOrders(db).add("j1", ChangeOrderDraft("Island outlet", lines = listOf(ChangeOrderLineItem("l1", "Outlet", 1_000, 18_500)))))
             }
             val maker = ChangeOrderPdfMaker(context, db)
             // the job is deleted: nothing to head the PDF with
-            runBlocking { db.jobDao().upsert(job.copy(deletedAt = 5)) }
+            runBlocking { db.jobDao().upsert(jobRow.copy(deletedAt = 5)) }
             assertThat(runBlocking { maker.make(id) }).isNull()
             assertThat(runBlocking { maker.make("gone") }).isNull()
         } finally {
