@@ -25,4 +25,17 @@ class UpkeepMappersTest {
         assertThat(visit.description).isEqualTo("Annual tune-up, replaced igniter")
         assertThat(visit.costCents).isEqualTo(18_900)
     }
+
+    // AC-C39: a contact keeps its name, company, trade, phone, email and notes for the service picker and the Contacts screen.
+    @Test fun contactCarriesFields() {
+        val dale = listOf(ContactEntity("k1", "h1", "Dale Harmon", "Harmon Heating", "HVAC", "5555550142", "dale@example.com", "Ask for Dale", 1, 1)).toContacts().single()
+        assertThat(dale.id).isEqualTo("k1")
+        assertThat(dale.homeId).isEqualTo("h1")
+        assertThat(dale.name).isEqualTo("Dale Harmon")
+        assertThat(dale.company).isEqualTo("Harmon Heating")
+        assertThat(dale.trade).isEqualTo("HVAC")
+        assertThat(dale.phone).isEqualTo("5555550142")
+        assertThat(dale.email).isEqualTo("dale@example.com")
+        assertThat(dale.notes).isEqualTo("Ask for Dale")
+    }
 }

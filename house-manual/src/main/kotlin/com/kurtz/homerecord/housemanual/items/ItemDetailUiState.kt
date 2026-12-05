@@ -2,9 +2,9 @@ package com.kurtz.homerecord.housemanual.items
 
 import com.kurtz.homerecord.core.lookup.RecallInfo
 import com.kurtz.homerecord.core.warranty.WarrantyTerms
-import com.kurtz.homerecord.core.data.ContactEntity
 import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.core.model.Consumable
+import com.kurtz.homerecord.core.model.Contact
 import com.kurtz.homerecord.core.model.ServiceRecord
 import com.kurtz.homerecord.housemodel.items.ItemDetail
 import com.kurtz.homerecord.housemodel.overlays.OverlayLink
@@ -26,7 +26,7 @@ data class ItemDetailUiState(
     /** Newest first (AC-C36). */
     val service: List<ServiceRecord> = emptyList(),
     /** The home's contacts, for the service form picker (AC-C39). */
-    val contacts: List<ContactEntity> = emptyList(),
+    val contacts: List<Contact> = emptyList(),
     /** Documents attached to this item, newest first (AC-C37). */
     val documents: List<DocumentEntity> = emptyList(),
     /** The home's other documents that can be attached to this item (AC-C37). */

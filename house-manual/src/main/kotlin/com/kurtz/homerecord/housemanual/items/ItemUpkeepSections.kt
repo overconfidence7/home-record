@@ -42,8 +42,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.kurtz.homerecord.core.data.ContactEntity
 import com.kurtz.homerecord.core.model.Consumable
+import com.kurtz.homerecord.core.model.Contact
 import com.kurtz.homerecord.core.model.ServiceRecord
 import com.kurtz.homerecord.core.model.ConsumableKind
 import com.kurtz.homerecord.coreui.components.DateField
@@ -93,7 +93,7 @@ fun ConsumablesSection(rows: List<Consumable>, viewOnly: Boolean = false, onEven
 
 /** Service history on the item page, newest first (AC-C36). The row opens the edit form. */
 @Composable
-fun ServiceSection(rows: List<ServiceRecord>, contacts: List<ContactEntity>, viewOnly: Boolean = false, onEvent: (ItemDetailEvent) -> Unit) {
+fun ServiceSection(rows: List<ServiceRecord>, contacts: List<Contact>, viewOnly: Boolean = false, onEvent: (ItemDetailEvent) -> Unit) {
     UpkeepSection(
         title = stringResource(R.string.item_detail_service),
         addLabel = stringResource(R.string.item_detail_service_add),
@@ -235,7 +235,7 @@ fun ConsumableFormContent(draft: ConsumableDraft, showErrors: Boolean, onEvent: 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ServiceFormContent(draft: ServiceDraft, contacts: List<ContactEntity>, showErrors: Boolean, onEvent: (ItemDetailEvent) -> Unit, modifier: Modifier = Modifier) {
+fun ServiceFormContent(draft: ServiceDraft, contacts: List<Contact>, showErrors: Boolean, onEvent: (ItemDetailEvent) -> Unit, modifier: Modifier = Modifier) {
     val errors = if (showErrors) draft.errors() else emptySet()
     Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         DateField(

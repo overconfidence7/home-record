@@ -1,6 +1,7 @@
 package com.kurtz.homerecord.core.data
 
 import com.kurtz.homerecord.core.model.Consumable
+import com.kurtz.homerecord.core.model.Contact
 import com.kurtz.homerecord.core.model.ConsumableKind
 import com.kurtz.homerecord.core.model.ServiceRecord
 
@@ -16,3 +17,8 @@ fun ServiceRecordEntity.toServiceRecord(): ServiceRecord =
     ServiceRecord(id = id, itemId = itemId, date = date, contactId = contactId, description = description, costCents = costCents)
 
 fun List<ServiceRecordEntity>.toServiceRecords(): List<ServiceRecord> = map { it.toServiceRecord() }
+
+fun ContactEntity.toContact(): Contact =
+    Contact(id = id, homeId = homeId, name = name, company = company, trade = trade, phone = phone, email = email, notes = notes)
+
+fun List<ContactEntity>.toContacts(): List<Contact> = map { it.toContact() }

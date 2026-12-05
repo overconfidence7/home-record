@@ -7,6 +7,7 @@ import com.kurtz.homerecord.core.company.ApiFailure
 import com.kurtz.homerecord.core.company.ApiResult
 import com.kurtz.homerecord.core.lookup.RecallApi
 import com.kurtz.homerecord.core.data.toConsumables
+import com.kurtz.homerecord.core.data.toContact
 import com.kurtz.homerecord.core.data.toServiceRecords
 import com.kurtz.homerecord.core.model.ConsumableKind
 import com.kurtz.homerecord.core.warranty.WarrantyTerms
@@ -109,7 +110,7 @@ class ItemDetailViewModel(
 
     private val upkeepRows = combine(upkeep.observeConsumables(itemId), upkeep.observeService(itemId)) { c, s -> c.toConsumables() to s.toServiceRecords() }
 
-    private val contactRows = upkeep.observeContacts(homeId).map { rows -> rows.map { it.contact } }
+    private val contactRows = upkeep.observeContacts(homeId).map { rows -> rows.map { it.contact.toContact() } }
 
     private val upkeepAndContacts = combine(upkeepRows, contactRows) { u, c -> u to c }
 
