@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.company.RoleGates
 import com.kurtz.homerecord.core.company.CompanySettings
-import com.kurtz.homerecord.core.data.MemberEntity
+import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.data.TimesheetApprovalEntity
 import com.kurtz.homerecord.core.punch.WeekKey
 import com.kurtz.homerecord.core.punch.CrewClock
@@ -53,7 +53,7 @@ class ClockDeps(
     /** Lead crew clock-in (AC-F11); only leads, Owner and Office get it. */
     val role: CompanyRole = CompanyRole.Crew,
     val crewClock: CrewClock? = null,
-    val members: Flow<List<MemberEntity>> = emptyFlow(),
+    val members: Flow<List<Member>> = emptyFlow(),
     /** This person's approved weeks, so the sheet can say Approved (AC-F14). */
     val approvals: Flow<List<TimesheetApprovalEntity>> = flowOf(emptyList()),
     /** Which jobs this person runs; a Lead clocks in the crew only on those (AC-F3). */
@@ -132,9 +132,9 @@ class ClockViewModel(private val d: ClockDeps, private val saved: SavedStateHand
         viewModelScope.launch { d.ticks.collect { _state.update { it.copy(now = d.now()) } } }
     }
 
-    private var lastMembers: List<MemberEntity> = emptyList()
+    private var lastMembers: List<Member> = emptyList()
 
-    private suspend fun refreshCrew(members: List<MemberEntity> = lastMembers) {
+    private suspend fun refreshCrew(members: List<Member> = lastMembers) {
         lastMembers = members
         val picks = members.filter { it.id != d.memberId }
             .map { CrewPick(it.id, it.name, onClock = d.controller.status(d.companyId, it.id) != ClockStatus.Out) }

@@ -8,6 +8,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.viewModelScope
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.map
+import com.kurtz.homerecord.core.data.toMember
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
 import com.kurtz.homerecord.coreui.theme.Brand
 import com.kurtz.homerecord.coreui.theme.HomeRecordTheme
@@ -113,7 +115,7 @@ class ListLoadFailedTest {
         val vm = com.kurtz.homerecord.fieldlog.schedule.ScheduleViewModel(
             com.kurtz.homerecord.fieldlog.schedule.ScheduleDeps(
                 "m1",
-                failsOnce(listOf(com.kurtz.homerecord.core.data.MemberEntity("m1", "c1", name = "Dana Ortiz", role = "OWNER", createdAt = 1, updatedAt = 1))),
+                failsOnce(listOf(com.kurtz.homerecord.core.data.MemberEntity("m1", "c1", name = "Dana Ortiz", role = "OWNER", createdAt = 1, updatedAt = 1).toMember())),
                 flowOf(emptyList()), flowOf(emptyList()),
                 flowOf(com.kurtz.homerecord.core.company.RoleGates(com.kurtz.homerecord.core.company.CompanyRole.Owner, selfId = "m1")),
                 assign = { _, _, _ -> null }, move = { _, _ -> false }, remove = { false },

@@ -1,5 +1,7 @@
 package com.kurtz.homerecord.fieldlog.today
 
+import kotlinx.coroutines.flow.map
+import com.kurtz.homerecord.core.data.toMember
 import com.kurtz.homerecord.core.data.toJobPhoto
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.company.CompanyRole
@@ -17,7 +19,7 @@ class TodayMapperTest {
     private val members = listOf(member("me", "Maria Soto"), member("dev", "Dev Patel"))
     private val jobs = listOf(job("j1", "Kitchen Remodel"), job("j2", "Deck Rebuild"), job("j3", "Old Garage", status = "ARCHIVED"))
 
-    private fun member(id: String, name: String) = MemberEntity(id = id, companyId = "c", name = name, createdAt = 0, updatedAt = 0)
+    private fun member(id: String, name: String) = MemberEntity(id = id, companyId = "c", name = name, createdAt = 0, updatedAt = 0).toMember()
     private fun job(id: String, name: String, status: String = "ACTIVE") = JobEntity(id = id, companyId = "c", name = name, status = status, createdAt = 0, updatedAt = 0)
     private fun assign(job: String, member: String, date: String) = AssignmentEntity("$job-$member-$date", job, member, date, 0, 0)
     private fun punch(member: String, kind: String, at: Long, job: String? = "j1", lat: Double? = null, lng: Double? = null) =

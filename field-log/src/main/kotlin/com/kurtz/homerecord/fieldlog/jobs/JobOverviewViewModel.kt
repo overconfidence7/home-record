@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.data.AssignmentDao
 import com.kurtz.homerecord.core.data.ClientDao
 import com.kurtz.homerecord.core.data.toClient
+import com.kurtz.homerecord.core.data.toMembers
 import com.kurtz.homerecord.core.data.JobCrewDao
 import com.kurtz.homerecord.core.data.JobDao
 import com.kurtz.homerecord.core.data.MemberDao
@@ -59,7 +60,7 @@ class JobOverviewViewModel(
         } else {
             val client = clients.observeFor(companyId).map { l -> l.firstOrNull { it.id == j.clientId }?.toClient() }
             combine(
-                combine(client, crew.observeFor(jobId), members.observeFor(companyId)) { c, cr, m -> Triple(c, cr, m) },
+                combine(client, crew.observeFor(jobId), members.observeFor(companyId).map { it.toMembers() }) { c, cr, m -> Triple(c, cr, m) },
                 combine(assignments.observeFor(jobId), tasks.observeFor(jobId)) { a, t -> a to t },
                 combine(punches.observeFor(companyId), photos.observeCountForJob(jobId)) { p, n -> p to n },
                 gates,

@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.company.RoleGates
 import com.kurtz.homerecord.core.data.JobEntity
-import com.kurtz.homerecord.core.data.MemberEntity
+import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.JobStatus
 import com.kurtz.homerecord.core.model.ScheduleEntry
 import com.kurtz.homerecord.core.model.ScheduleWeek
@@ -26,7 +26,7 @@ import java.time.ZoneId
 /** Everything FL-Schedule reads and writes, so tests feed rows directly (AC-F41). */
 class ScheduleDeps(
     val memberId: String,
-    val members: Flow<List<MemberEntity>>,
+    val members: Flow<List<Member>>,
     val jobs: Flow<List<JobEntity>>,
     val entries: Flow<List<ScheduleEntry>>,
     val gates: Flow<RoleGates>,
@@ -95,7 +95,7 @@ class ScheduleViewModel(private val d: ScheduleDeps, private val saved: SavedSta
                 val shown = jobs.filter { it.deletedAt == null && it.effectiveStatus(day) != JobStatus.ARCHIVED }
                 val names = shown.associate { it.id to it.name }
                 val ownOnly = gates.role == CompanyRole.Crew || gates.role == CompanyRole.Sub
-                val people = members.filter { it.deletedAt == null && (!ownOnly || it.id == d.memberId) }.map { it.id to it.name }
+                val people = members.filter { !it.deleted && (!ownOnly || it.id == d.memberId) }.map { it.id to it.name }
                 val options = if (ownOnly) emptyList() else shown
                     .filter { it.effectiveStatus(day) in setOf(JobStatus.ACTIVE, JobStatus.UPCOMING) && gates.leads(it.id) }
                     .sortedBy { it.name.lowercase() }

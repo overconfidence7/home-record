@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.JobEntity
-import com.kurtz.homerecord.core.data.MemberEntity
+import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.JobPhoto
 import com.kurtz.homerecord.core.data.PunchEntity
 import com.kurtz.homerecord.core.model.JobTask
@@ -26,7 +26,7 @@ class TodayDeps(
     val memberId: String,
     val base: TodayUiState,
     val punches: Flow<List<PunchEntity>>,
-    val members: Flow<List<MemberEntity>>,
+    val members: Flow<List<Member>>,
     val jobs: Flow<List<JobEntity>>,
     val assignments: Flow<List<AssignmentEntity>>,
     /** Refreshes the cached team list so names are current; failures are ignored (offline keeps the cache). */
@@ -59,7 +59,7 @@ class TodayViewModel(private val d: TodayDeps) : ViewModel() {
                     val now = d.now()
                     _state.update { prev ->
                         TodayMapper.map(
-                            prev, d.memberId, rows[0] as List<PunchEntity>, rows[1] as List<MemberEntity>,
+                            prev, d.memberId, rows[0] as List<PunchEntity>, rows[1] as List<Member>,
                             rows[2] as List<JobEntity>, rows[3] as List<AssignmentEntity>,
                             Instant.ofEpochMilli(now).atZone(d.zone).toLocalDate().toString(), now,
                             extra.first, extra.second,

@@ -2,6 +2,8 @@ package com.kurtz.homerecord.fieldlog.schedule
 
 import androidx.lifecycle.SavedStateHandle
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.map
+import com.kurtz.homerecord.core.data.toMember
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.company.RoleGates
 import com.kurtz.homerecord.core.data.JobEntity
@@ -28,8 +30,8 @@ class ScheduleViewModelTest {
     private val noon = wed.atTime(12, 0).toInstant(ZoneOffset.UTC).toEpochMilli()
     private val members = MutableStateFlow(
         listOf(
-            MemberEntity("m1", "c1", name = "Dana Ortiz", role = "OWNER", createdAt = 1, updatedAt = 1),
-            MemberEntity("m2", "c1", name = "Luis Romero", createdAt = 2, updatedAt = 2),
+            MemberEntity("m1", "c1", name = "Dana Ortiz", role = "OWNER", createdAt = 1, updatedAt = 1).toMember(),
+            MemberEntity("m2", "c1", name = "Luis Romero", createdAt = 2, updatedAt = 2).toMember(),
         ),
     )
     private val jobs = MutableStateFlow(

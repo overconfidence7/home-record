@@ -1,6 +1,8 @@
 package com.kurtz.homerecord.fieldlog.timesheets
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.map
+import com.kurtz.homerecord.core.data.toMember
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.PunchEntity
 import com.kurtz.homerecord.core.model.PunchKind
@@ -15,7 +17,7 @@ class TimesheetsBuilderTest {
     private val zone = ZoneId.of("UTC")
     private val monday = LocalDate.of(2026, 10, 19)
     private fun at(day: Int, h: Int, m: Int = 0) = monday.plusDays(day.toLong()).atTime(h, m).atZone(zone).toInstant().toEpochMilli()
-    private fun member(id: String, name: String) = MemberEntity(id = id, companyId = "c1", name = name, createdAt = 1, updatedAt = 1)
+    private fun member(id: String, name: String) = MemberEntity(id = id, companyId = "c1", name = name, createdAt = 1, updatedAt = 1).toMember()
     private fun punch(id: String, who: String, kind: String, at: Long, far: Boolean = false, edits: String = "[]") =
         PunchEntity(id = id, companyId = "c1", memberId = who, jobId = "j1", kind = kind, at = at, farFromJob = far, editsJson = edits, createdAt = at, updatedAt = at)
 

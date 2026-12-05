@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.fieldlog.jobs
 
+import com.kurtz.homerecord.core.data.toMember
 import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.ClientEntity
 import com.kurtz.homerecord.core.data.JobCrewEntity
@@ -14,7 +15,7 @@ import org.junit.Test
 class JobOverviewMapperTest {
     private val job = JobEntity(id = "j1", companyId = "c", clientId = "cl", name = "Panel", address = "1 Main", lat = 1.0, lng = 2.0, phasesJson = "[\"Demo\",\"Finish\"]", createdAt = 1, updatedAt = 1)
     private fun task(id: String, done: Boolean) = TaskEntity(id = id, jobId = "j1", title = id, done = done, createdAt = 1, updatedAt = 1)
-    private fun member(id: String, name: String) = MemberEntity(id = id, companyId = "c", name = name, createdAt = 1, updatedAt = 1)
+    private fun member(id: String, name: String) = MemberEntity(id = id, companyId = "c", name = name, createdAt = 1, updatedAt = 1).toMember()
 
     private fun build(assignments: List<AssignmentEntity> = emptyList(), worked: Long = 0) = JobOverviewMapper.build(
         job, ClientEntity(id = "cl", companyId = "c", name = "Rivera", createdAt = 1, updatedAt = 1).toClient(),

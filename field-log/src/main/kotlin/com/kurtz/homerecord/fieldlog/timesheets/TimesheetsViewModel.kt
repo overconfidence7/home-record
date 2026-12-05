@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.data.JobEntity
-import com.kurtz.homerecord.core.data.MemberEntity
+import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.data.PunchEntity
 import com.kurtz.homerecord.core.data.TimesheetApprovalEntity
 import com.kurtz.homerecord.core.model.JobStatus
@@ -34,7 +34,7 @@ class TimesheetsDeps(
     val callerName: suspend () -> String,
     val punchRepo: PunchRepository,
     val approvals: TimesheetApprovals,
-    val members: Flow<List<MemberEntity>>,
+    val members: Flow<List<Member>>,
     val punches: Flow<List<PunchEntity>>,
     val jobs: Flow<List<JobEntity>>,
     val approvalRows: Flow<List<TimesheetApprovalEntity>>,

@@ -2,7 +2,7 @@ package com.kurtz.homerecord.core.punch
 
 import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobEntity
-import com.kurtz.homerecord.core.data.MemberEntity
+import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.data.PunchEntity
 import com.kurtz.homerecord.core.model.PunchKind
 import com.kurtz.homerecord.core.model.ShiftBuilder
@@ -24,7 +24,7 @@ data class TimeExportFile(val name: String, val csv: String)
 object TimeExportBuilder {
     fun build(
         kind: TimeExportKind,
-        members: List<MemberEntity>,
+        members: List<Member>,
         punches: List<PunchEntity>,
         jobs: List<JobEntity>,
         clients: List<Client>,

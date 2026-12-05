@@ -4,7 +4,7 @@ import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobCrewEntity
 import com.kurtz.homerecord.core.data.JobEntity
-import com.kurtz.homerecord.core.data.MemberEntity
+import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.data.TaskEntity
 import com.kurtz.homerecord.core.model.JobOrdering
 import com.kurtz.homerecord.core.model.effectiveStatus
@@ -21,7 +21,7 @@ object JobOverviewMapper {
         job: JobEntity,
         client: Client?,
         crew: List<JobCrewEntity>,
-        members: List<MemberEntity>,
+        members: List<Member>,
         assignments: List<AssignmentEntity>,
         tasks: List<TaskEntity>,
         workedMillis: Long,

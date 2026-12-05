@@ -39,6 +39,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import com.kurtz.homerecord.core.data.toClients
+import com.kurtz.homerecord.core.data.toMembers
 import kotlinx.coroutines.launch
 import androidx.glance.appwidget.updateAll
 import com.kurtz.homerecord.core.net.LazyCallFactory
@@ -252,7 +253,7 @@ class AppContainer(private val app: Application) {
     fun scheduleDeps(membership: com.kurtz.homerecord.core.company.CompanyMembership, memberId: String) =
         com.kurtz.homerecord.fieldlog.schedule.ScheduleDeps(
             memberId = memberId,
-            members = db.memberDao().observeFor(membership.companyId),
+            members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
             jobs = db.jobDao().observeFor(membership.companyId),
             entries = jobSchedule.observeForCompany(membership.companyId),
             gates = roleGates,
@@ -483,7 +484,7 @@ class AppContainer(private val app: Application) {
             markPermissionAsked = { prefs.edit().putBoolean("location_asked", true).apply() },
             role = membership.role,
             crewClock = com.kurtz.homerecord.core.punch.CrewClock(punches, controller, location),
-            members = db.memberDao().observeFor(membership.companyId),
+            members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
             approvals = db.timesheetApprovalDao().observeFor(memberId),
             gates = roleGates,
         )
@@ -498,7 +499,7 @@ class AppContainer(private val app: Application) {
         )
         val photoReports = com.kurtz.homerecord.fieldlog.reports.PhotoReportPdfMaker(app, db, membership = { company.current })
         return com.kurtz.homerecord.fieldlog.reports.ReportsDeps(
-            members = db.memberDao().observeFor(membership.companyId),
+            members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
             punches = db.punchDao().observeFor(membership.companyId),
             jobs = db.jobDao().observeFor(membership.companyId),
             clients = db.clientDao().observeFor(membership.companyId).map { it.toClients() },
@@ -523,7 +524,7 @@ class AppContainer(private val app: Application) {
             callerId = memberId,
             callerName = { db.memberDao().get(memberId)?.name ?: membership.companyName },
             punchRepo = punches, approvals = approvals,
-            members = db.memberDao().observeFor(membership.companyId),
+            members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
             punches = db.punchDao().observeFor(membership.companyId),
             jobs = db.jobDao().observeFor(membership.companyId),
             approvalRows = db.timesheetApprovalDao().observeAll(),
@@ -536,7 +537,7 @@ class AppContainer(private val app: Application) {
             memberId = memberId,
             base = com.kurtz.homerecord.fieldlog.today.TodayUiState(membership.companyName, membership.role),
             punches = db.punchDao().observeFor(membership.companyId),
-            members = db.memberDao().observeFor(membership.companyId),
+            members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
             jobs = db.jobDao().observeFor(membership.companyId),
             assignments = db.assignmentDao().observeForCompany(membership.companyId),
             refreshMembers = { refreshMembers(membership.companyId) },

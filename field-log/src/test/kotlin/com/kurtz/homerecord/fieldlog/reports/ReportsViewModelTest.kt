@@ -2,6 +2,8 @@ package com.kurtz.homerecord.fieldlog.reports
 
 import androidx.lifecycle.SavedStateHandle
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.map
+import com.kurtz.homerecord.core.data.toMember
 import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
@@ -65,7 +67,7 @@ class ReportsViewModelTest {
             punch("c", "m1", PunchKind.IN, at(1, 1, 9)), punch("d", "m1", PunchKind.OUT, at(1, 1, 13)),
         )
         val deps = ReportsDeps(
-            members = flowOf(listOf(MemberEntity(id = "m1", companyId = "c1", name = "Dana Whitfield", createdAt = 1, updatedAt = 1))),
+            members = flowOf(listOf(MemberEntity(id = "m1", companyId = "c1", name = "Dana Whitfield", createdAt = 1, updatedAt = 1).toMember())),
             punches = flowOf(punches),
             jobs = flowOf(jobs),
             clients = flowOf(emptyList()),

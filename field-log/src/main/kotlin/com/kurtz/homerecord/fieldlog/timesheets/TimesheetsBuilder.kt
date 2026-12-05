@@ -1,6 +1,6 @@
 package com.kurtz.homerecord.fieldlog.timesheets
 
-import com.kurtz.homerecord.core.data.MemberEntity
+import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.data.PunchEntity
 import com.kurtz.homerecord.core.model.ShiftBuilder
 import com.kurtz.homerecord.core.model.ShiftPunch
@@ -16,7 +16,7 @@ object TimesheetsBuilder {
     private val json = Json { ignoreUnknownKeys = true }
 
     fun build(
-        members: List<MemberEntity>,
+        members: List<Member>,
         punches: List<PunchEntity>,
         jobNames: Map<String, String>,
         approved: Set<Pair<String, String>>,

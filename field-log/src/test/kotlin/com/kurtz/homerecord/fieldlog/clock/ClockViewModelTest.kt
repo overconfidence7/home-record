@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.map
+import com.kurtz.homerecord.core.data.toMembers
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.data.MemberEntity
@@ -83,7 +85,7 @@ class ClockViewModelTest {
         val deps = ClockDeps(
             "c1", "m1", ClockController(punches, location), punches, db.jobDao(), location, settings,
             { asked }, { asked = true }, now = { clock }, ticks = emptyFlow(),
-            role = role, crewClock = CrewClock(punches, ClockController(punches, location), location), members = db.memberDao().observeFor("c1"), approvals = approvals,
+            role = role, crewClock = CrewClock(punches, ClockController(punches, location), location), members = db.memberDao().observeFor("c1").map { it.toMembers() }, approvals = approvals,
             gates = kotlinx.coroutines.flow.flowOf(com.kurtz.homerecord.core.company.RoleGates(role, leadJobs)),
         )
         return withContext(Dispatchers.Main) { ClockViewModel(deps, saved) }.also { created += it; await(it) { s -> !s.loading } }

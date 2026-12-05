@@ -3,7 +3,7 @@ package com.kurtz.homerecord.fieldlog.today
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.JobEntity
-import com.kurtz.homerecord.core.data.MemberEntity
+import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.JobPhoto
 import com.kurtz.homerecord.core.data.PunchEntity
 import com.kurtz.homerecord.core.model.JobStatus
@@ -23,7 +23,7 @@ object TodayMapper {
         base: TodayUiState,
         memberId: String,
         punches: List<PunchEntity>,
-        members: List<MemberEntity>,
+        members: List<Member>,
         jobs: List<JobEntity>,
         assignments: List<AssignmentEntity>,
         today: String,
