@@ -503,7 +503,7 @@ class AppContainer(private val app: Application) {
         return com.kurtz.homerecord.fieldlog.reports.ReportsDeps(
             members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
             punches = db.punchDao().observeFor(membership.companyId).map { it.toPunches() },
-            jobs = db.jobDao().observeFor(membership.companyId),
+            jobs = db.jobDao().observeFor(membership.companyId).map { it.toJobs() },
             clients = db.clientDao().observeFor(membership.companyId).map { it.toClients() },
             settings = company.settings,
             share = { sharer.share(sharer.write(it)) },
@@ -528,7 +528,7 @@ class AppContainer(private val app: Application) {
             punchRepo = punches, approvals = approvals,
             members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
             punches = db.punchDao().observeFor(membership.companyId).map { it.toPunches() },
-            jobs = db.jobDao().observeFor(membership.companyId),
+            jobs = db.jobDao().observeFor(membership.companyId).map { it.toJobs() },
             approvalRows = db.timesheetApprovalDao().observeAll(),
             settings = company.settings,
             startWeek = startWeek,

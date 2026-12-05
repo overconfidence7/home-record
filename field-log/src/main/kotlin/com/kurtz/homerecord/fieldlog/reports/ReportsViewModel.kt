@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.model.Client
-import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.Punch
 import com.kurtz.homerecord.core.model.DelayDay
@@ -36,7 +36,7 @@ import java.time.temporal.TemporalAdjusters
 class ReportsDeps(
     val members: Flow<List<Member>>,
     val punches: Flow<List<Punch>>,
-    val jobs: Flow<List<JobEntity>>,
+    val jobs: Flow<List<Job>>,
     val clients: Flow<List<Client>>,
     val settings: Flow<CompanySettings>,
     val share: suspend (TimeExportFile) -> Unit,
@@ -66,7 +66,7 @@ class ReportsViewModel(private val d: ReportsDeps, private val saved: SavedState
     private var latest: Snapshot? = null
 
     private class Snapshot(
-        val members: List<Member>, val punches: List<Punch>, val jobs: List<JobEntity>, val clients: List<Client>,
+        val members: List<Member>, val punches: List<Punch>, val jobs: List<Job>, val clients: List<Client>,
     )
 
     init {
@@ -109,8 +109,8 @@ class ReportsViewModel(private val d: ReportsDeps, private val saved: SavedState
     init {
         viewModelScope.launch {
             d.jobs.collect { jobs ->
-                val rows = jobs.filter { it.deletedAt == null }
-                    .sortedWith(compareBy<JobEntity>({ it.status != ACTIVE }, { it.name.lowercase() }))
+                val rows = jobs.filter { !it.deleted }
+                    .sortedWith(compareBy<Job>({ it.status != ACTIVE }, { it.name.lowercase() }))
                     .map { SummaryJob(it.id, it.name, it.address?.trim()?.takeIf(String::isNotEmpty)) }
                 _state.update { it.copy(summaries = rows) }
             }
@@ -125,8 +125,8 @@ class ReportsViewModel(private val d: ReportsDeps, private val saved: SavedState
                 val from = if (all) LocalDate.MIN else weeks.first()
                 val to = if (all) LocalDate.MAX else weeks.last().plusDays(6)
                 val counts = com.kurtz.homerecord.core.log.PhotoReportPicker.countByJob(photos, from, to, d.zone)
-                jobs.filter { it.deletedAt == null }
-                    .sortedWith(compareBy<JobEntity>({ it.status != ACTIVE }, { (counts[it.id] ?: 0) == 0 }, { it.name.lowercase() }))
+                jobs.filter { !it.deleted }
+                    .sortedWith(compareBy<Job>({ it.status != ACTIVE }, { (counts[it.id] ?: 0) == 0 }, { it.name.lowercase() }))
                     .map { PhotoReportJob(it.id, it.name, counts[it.id] ?: 0) }
             }.collect { rows -> _state.update { it.copy(photoJobs = rows) } }
         }

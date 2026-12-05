@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.map
 import com.kurtz.homerecord.core.data.toMember
 import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.PunchEntity
 import com.kurtz.homerecord.core.data.toPunch
@@ -47,9 +48,9 @@ class ReportsViewModelTest {
         com.kurtz.homerecord.core.log.ReportPhoto("p3", "j1", monday.minusDays(3).atTime(9, 0).atZone(zone).toInstant().toEpochMilli(), "/m/p3.jpg"),
     )
     private val jobs = listOf(
-        JobEntity(id = "j1", companyId = "c1", name = "Garage subpanel", createdAt = 1, updatedAt = 1),
-        JobEntity(id = "j2", companyId = "c1", name = "Bath fan", address = "22 Birch Ct", status = "DONE", createdAt = 1, updatedAt = 1),
-        JobEntity(id = "j3", companyId = "c1", name = "Attic run", status = "ACTIVE", createdAt = 1, updatedAt = 1),
+        JobEntity(id = "j1", companyId = "c1", name = "Garage subpanel", createdAt = 1, updatedAt = 1).toJob(),
+        JobEntity(id = "j2", companyId = "c1", name = "Bath fan", address = "22 Birch Ct", status = "DONE", createdAt = 1, updatedAt = 1).toJob(),
+        JobEntity(id = "j3", companyId = "c1", name = "Attic run", status = "ACTIVE", createdAt = 1, updatedAt = 1).toJob(),
     )
     private val delayDays = listOf(
         DelayDay("j1", monday.plusDays(1), listOf(LogDelay(DelayReason.WEATHER, "Rain held up the siding"))),

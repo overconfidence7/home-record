@@ -4,13 +4,12 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.company.CompanySettings
-import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.Punch
 import com.kurtz.homerecord.core.data.TimesheetApprovalEntity
 import com.kurtz.homerecord.core.model.JobStatus
 import com.kurtz.homerecord.core.model.TimesheetRules
-import com.kurtz.homerecord.core.model.effectiveStatus
 import com.kurtz.homerecord.core.punch.PunchRepository
 import com.kurtz.homerecord.core.punch.TimesheetApprovals
 import kotlinx.coroutines.flow.Flow
@@ -36,7 +35,7 @@ class TimesheetsDeps(
     val approvals: TimesheetApprovals,
     val members: Flow<List<Member>>,
     val punches: Flow<List<Punch>>,
-    val jobs: Flow<List<JobEntity>>,
+    val jobs: Flow<List<Job>>,
     val approvalRows: Flow<List<TimesheetApprovalEntity>>,
     val settings: Flow<CompanySettings>,
     val zone: ZoneId = ZoneId.systemDefault(),
