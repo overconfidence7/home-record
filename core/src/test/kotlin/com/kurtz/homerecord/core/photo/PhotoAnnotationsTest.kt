@@ -2,6 +2,7 @@ package com.kurtz.homerecord.core.photo
 
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.PhotoEntity
+import com.kurtz.homerecord.core.data.toJobPhoto
 import org.junit.Test
 import java.time.ZoneId
 
@@ -10,20 +11,21 @@ class PhotoAnnotationsTest {
     private val utc = ZoneId.of("UTC")
     private fun photo(id: String, at: Long, before: String? = null) =
         PhotoEntity(id = id, homeId = "h", jobId = "j", path = "/m/$id.jpg", takenAt = at, beforeOfPhotoId = before, createdAt = at, updatedAt = at)
+    private fun shot(id: String, at: Long, before: String? = null) = photo(id, at, before).toJobPhoto()
 
     @Test fun afterPairsWithItsBeforeOnTheAfterDay() {
         val day = 86_400_000L
-        val rows = listOf(photo("a", 2 * day + 5, before = "b"), photo("b", day + 5), photo("c", 2 * day + 1))
+        val rows = listOf(shot("a", 2 * day + 5, before = "b"), shot("b", day + 5), shot("c", 2 * day + 1))
         val gallery = PhotoGallery.build(rows, utc)
         assertThat(gallery).hasSize(1)
         val cells = gallery.single().cells
         assertThat(cells).hasSize(2)
-        assertThat(cells[0]).isEqualTo(GalleryCell.Pair(photo("b", day + 5), photo("a", 2 * day + 5, before = "b")))
-        assertThat(cells[1]).isEqualTo(GalleryCell.Single(photo("c", 2 * day + 1)))
+        assertThat(cells[0]).isEqualTo(GalleryCell.Pair(shot("b", day + 5), shot("a", 2 * day + 5, before = "b")))
+        assertThat(cells[1]).isEqualTo(GalleryCell.Single(shot("c", 2 * day + 1)))
     }
 
     @Test fun afterWithMissingBeforeShowsAlone() {
-        val gallery = PhotoGallery.build(listOf(photo("a", 10, before = "gone")), utc)
+        val gallery = PhotoGallery.build(listOf(shot("a", 10, before = "gone")), utc)
         assertThat(gallery.single().cells.single()).isInstanceOf(GalleryCell.Single::class.java)
     }
 

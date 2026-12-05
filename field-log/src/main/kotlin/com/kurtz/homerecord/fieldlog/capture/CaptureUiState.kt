@@ -1,6 +1,5 @@
 package com.kurtz.homerecord.fieldlog.capture
 
-import com.kurtz.homerecord.core.photo.LensChoice
 
 enum class CameraAccess { Unknown, Granted, Denied }
 

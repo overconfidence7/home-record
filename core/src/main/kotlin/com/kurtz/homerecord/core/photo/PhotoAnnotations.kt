@@ -1,6 +1,7 @@
 package com.kurtz.homerecord.core.photo
 
 import com.kurtz.homerecord.core.data.PhotoEntity
+import com.kurtz.homerecord.core.model.JobPhoto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -49,8 +50,8 @@ data class AnnotationEditor(val marks: List<Annotation> = emptyList()) {
 
 /** A gallery cell: a single photo, or a before/after pair shown side by side (AC-F25). */
 sealed interface GalleryCell {
-    data class Single(val photo: PhotoEntity) : GalleryCell
-    data class Pair(val before: PhotoEntity, val after: PhotoEntity) : GalleryCell
+    data class Single(val photo: JobPhoto) : GalleryCell
+    data class Pair(val before: JobPhoto, val after: JobPhoto) : GalleryCell
 }
 
 data class GalleryDay(val day: java.time.LocalDate, val cells: List<GalleryCell>)
@@ -60,7 +61,7 @@ object PhotoGallery {
      * Groups by day (AC-F24) and merges each "after" with the photo it points at through `beforeOfPhotoId` (AC-F25).
      * The pair sits on the day of the after shot; an after whose before is gone shows alone.
      */
-    fun build(photos: List<PhotoEntity>, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): List<GalleryDay> {
+    fun build(photos: List<JobPhoto>, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): List<GalleryDay> {
         val byId = photos.associateBy { it.id }
         val paired = photos.mapNotNull { it.beforeOfPhotoId?.takeIf { id -> id in byId && id != it.id } }.toSet()
         return PhotoGrouping.byDay(photos.filter { it.id !in paired }, zone).map { d ->

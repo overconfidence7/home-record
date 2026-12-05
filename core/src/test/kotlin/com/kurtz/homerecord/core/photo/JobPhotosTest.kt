@@ -17,7 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.ZoneId
 
-// AC-F24 (photo tagged with job, room, phase, time and GPS; grouped by day), AC-F25 (after links to its before), AC-F29 (lens limiter)
+// AC-F24 (photo tagged with job, room, phase, time and GPS; grouped by day), AC-F25 (after links to its before) (AC-F29 lens limiter: field-log LensLimiterTest)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = android.app.Application::class)
 class JobPhotosTest {
@@ -106,14 +106,5 @@ class JobPhotosTest {
         val days = PhotoGrouping.byDay(photos.observeForJob("j1").first(), utc)
         assertThat(days.map { it.photos.size }).containsExactly(1, 2).inOrder()
         assertThat(days[1].photos.map { it.path }).containsExactly("/media/2.jpg", "/media/1.jpg").inOrder()
-    }
-
-    @Test fun lensLimiter() {
-        assertThat(LensLimiter.choose(hasBack = true, hasFront = false, wantFront = true)).isEqualTo(LensChoice.Back)
-        assertThat(LensLimiter.choose(hasBack = false, hasFront = true, wantFront = false)).isEqualTo(LensChoice.Front)
-        assertThat(LensLimiter.choose(hasBack = true, hasFront = true, wantFront = true)).isEqualTo(LensChoice.Front)
-        assertThat(LensLimiter.choose(hasBack = false, hasFront = false, wantFront = false)).isEqualTo(LensChoice.None)
-        assertThat(LensLimiter.canFlip(true, false)).isFalse()
-        assertThat(LensLimiter.canFlip(true, true)).isTrue()
     }
 }

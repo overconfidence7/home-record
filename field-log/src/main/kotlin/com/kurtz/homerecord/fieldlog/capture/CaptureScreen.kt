@@ -68,7 +68,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
-import com.kurtz.homerecord.core.photo.LensChoice
 import com.kurtz.homerecord.coreui.components.LoadingState
 import com.kurtz.homerecord.coreui.shell.ScreenScaffold
 import androidx.compose.ui.draw.alpha

@@ -31,7 +31,6 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.kurtz.homerecord.core.photo.LensChoice
 import com.kurtz.homerecord.coreui.platform.Intents
 import java.io.File
 import java.util.UUID

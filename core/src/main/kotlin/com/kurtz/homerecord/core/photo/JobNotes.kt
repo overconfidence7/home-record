@@ -4,9 +4,12 @@ import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.NoteEntity
 import com.kurtz.homerecord.core.data.Sources
+import com.kurtz.homerecord.core.data.toJobNote
+import com.kurtz.homerecord.core.model.JobNote
 import com.kurtz.homerecord.core.sync.TenantKind
 import com.kurtz.homerecord.core.sync.TenantRef
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import java.time.Instant
 import java.time.ZoneId
 
@@ -69,7 +72,7 @@ class JobNotes(
         onChange("note", noteId)
     }
 
-    fun observeForJob(jobId: String): Flow<List<NoteEntity>> = db.noteDao().observeFor(jobId)
+    fun observeForJob(jobId: String): Flow<List<JobNote>> = db.noteDao().observeFor(jobId).map { rows -> rows.map { it.toJobNote() } }
 
     private suspend fun insert(jobId: String, text: String, voicePath: String?, transcript: String?): String? {
         if (db.jobDao().get(jobId) == null) return null

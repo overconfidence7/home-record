@@ -16,7 +16,6 @@ import com.kurtz.homerecord.core.model.GeoFix
 import com.kurtz.homerecord.core.photo.JobNotes
 import com.kurtz.homerecord.core.photo.JobPhotos
 import com.kurtz.homerecord.core.photo.VoiceRecorder
-import com.kurtz.homerecord.core.photo.LensChoice
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore

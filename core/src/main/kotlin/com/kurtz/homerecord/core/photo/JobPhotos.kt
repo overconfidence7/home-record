@@ -4,10 +4,13 @@ import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.PhotoEntity
 import com.kurtz.homerecord.core.data.Sources
+import com.kurtz.homerecord.core.data.toJobPhoto
 import com.kurtz.homerecord.core.model.GeoFix
+import com.kurtz.homerecord.core.model.JobPhoto
 import com.kurtz.homerecord.core.sync.TenantKind
 import com.kurtz.homerecord.core.sync.TenantRef
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -15,27 +18,11 @@ import java.time.ZoneId
 /** The chips above the shutter (AC-F24): remembered between shots. [roomId] and [phase] may be unset. */
 data class CaptureTags(val jobId: String, val roomId: String? = null, val phase: String? = null)
 
-/** What the lens limiter decided for this device (AC-F29). */
-enum class LensChoice { Back, Front, None }
-
-/** Picks a lens from what the device has, so single-camera emulators and phones still capture (AC-F29). */
-object LensLimiter {
-    fun choose(hasBack: Boolean, hasFront: Boolean, wantFront: Boolean): LensChoice = when {
-        wantFront && hasFront -> LensChoice.Front
-        hasBack -> LensChoice.Back
-        hasFront -> LensChoice.Front
-        else -> LensChoice.None
-    }
-
-    /** The flip button shows only when there is something to flip to. */
-    fun canFlip(hasBack: Boolean, hasFront: Boolean): Boolean = hasBack && hasFront
-}
-
 /** One day of a job's photos, newest day first (AC-F24). */
-data class PhotoDay(val day: LocalDate, val photos: List<PhotoEntity>)
+data class PhotoDay(val day: LocalDate, val photos: List<JobPhoto>)
 
 object PhotoGrouping {
-    fun byDay(photos: List<PhotoEntity>, zone: ZoneId = ZoneId.systemDefault()): List<PhotoDay> =
+    fun byDay(photos: List<JobPhoto>, zone: ZoneId = ZoneId.systemDefault()): List<PhotoDay> =
         photos.groupBy { Instant.ofEpochMilli(it.takenAt).atZone(zone).toLocalDate() }
             .map { (day, rows) -> PhotoDay(day, rows.sortedByDescending { it.takenAt }) }
             .sortedByDescending { it.day }
@@ -81,5 +68,5 @@ class JobPhotos(
         }
     }
 
-    fun observeForJob(jobId: String): Flow<List<PhotoEntity>> = db.photoDao().observeForJob(jobId)
+    fun observeForJob(jobId: String): Flow<List<JobPhoto>> = db.photoDao().observeForJob(jobId).map { rows -> rows.map { it.toJobPhoto() } }
 }

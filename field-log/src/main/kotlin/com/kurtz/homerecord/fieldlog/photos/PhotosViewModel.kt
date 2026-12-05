@@ -2,12 +2,12 @@ package com.kurtz.homerecord.fieldlog.photos
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.kurtz.homerecord.core.data.PhotoEntity
+import com.kurtz.homerecord.core.data.toJobPhoto
+import com.kurtz.homerecord.core.model.JobPhoto
 import com.kurtz.homerecord.core.data.PhotoDao
 import com.kurtz.homerecord.core.data.JobDao
 import com.kurtz.homerecord.core.data.RoomDao
 import com.kurtz.homerecord.core.data.Reloadable
-import com.kurtz.homerecord.core.photo.AnnotationCodec
 import com.kurtz.homerecord.core.photo.GalleryCell
 import com.kurtz.homerecord.core.photo.OnPhone
 import com.kurtz.homerecord.core.photo.PhotoGallery
@@ -53,7 +53,8 @@ class PhotosViewModel(private val d: PhotosDeps) : ViewModel() {
     /** Photos with a download running; one that fails leaves the set so the next change to the list tries it again. */
     private val fetching = mutableSetOf<String>()
 
-    private val withMissing = d.photos.observeForJob(d.jobId).map { rows ->
+    private val withMissing = d.photos.observeForJob(d.jobId).map { entities ->
+        val rows = entities.map { it.toJobPhoto() }
         val gone = d.missing(rows.map { it.path })
         rows.filter { it.path in gone }.forEach(::fetch)
         rows to rows.filter { it.path in gone }.mapTo(mutableSetOf()) { it.id }
@@ -69,7 +70,7 @@ class PhotosViewModel(private val d: PhotosDeps) : ViewModel() {
     private val load = Reloadable("Photos")
 
     /** The photos, the ids not on this phone and the room names, or null once a read has thrown. */
-    private val rows = load.wrap<Triple<List<PhotoEntity>, Set<String>, Map<String, String>>?>(null) {
+    private val rows = load.wrap<Triple<List<JobPhoto>, Set<String>, Map<String, String>>?>(null) {
         combine(withMissing, roomNames()) { (photos, notHere), names -> Triple(photos, notHere, names) }
     }
 
@@ -102,19 +103,19 @@ class PhotosViewModel(private val d: PhotosDeps) : ViewModel() {
         if (homeId == null) emit(emptyMap()) else d.rooms.observeForHome(homeId).collect { rows -> emit(rows.associate { it.id to it.name }) }
     }
 
-    private fun fetch(p: PhotoEntity) {
+    private fun fetch(p: JobPhoto) {
         if (!fetching.add(p.id)) return
         viewModelScope.launch {
             if (d.download(p.id) != OnPhone.Ready) fetching.remove(p.id)
         }
     }
 
-    private fun tile(p: PhotoEntity, names: Map<String, String>, notHere: Set<String>) = PhotoTile(
+    private fun tile(p: JobPhoto, names: Map<String, String>, notHere: Set<String>) = PhotoTile(
         id = p.id,
         imagePath = if (p.id in notHere) "" else p.thumbPath ?: p.path,
         roomName = p.roomId?.let { names[it] },
-        phase = p.stage,
+        phase = p.phase,
         caption = p.caption?.takeIf { it.isNotBlank() },
-        annotated = AnnotationCodec.decode(p.annotationsJson).isNotEmpty(),
+        annotated = p.annotated,
     )
 }

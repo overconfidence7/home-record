@@ -2,11 +2,12 @@ package com.kurtz.homerecord.core.photo
 
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.PhotoEntity
+import com.kurtz.homerecord.core.data.toJobPhoto
 import org.junit.Test
 
 class GhostPickerTest {
     private fun photo(id: String, room: String? = null, role: String? = PhotoEdits.BEFORE, at: Long = 1, after: String? = null, deleted: Long? = null, stage: String? = null) =
-        PhotoEntity(id = id, homeId = "h", roomId = room, stage = stage, pairRole = role, path = "/m/$id.jpg", takenAt = at, beforeOfPhotoId = after, createdAt = at, updatedAt = at, deletedAt = deleted)
+        PhotoEntity(id = id, homeId = "h", roomId = room, stage = stage, pairRole = role, path = "/m/$id.jpg", takenAt = at, beforeOfPhotoId = after, createdAt = at, updatedAt = at, deletedAt = deleted).toJobPhoto()
 
     // AC-F25
     @Test fun noBeforeMeansNoGhost() {

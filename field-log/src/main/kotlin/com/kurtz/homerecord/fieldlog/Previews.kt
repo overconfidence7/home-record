@@ -950,7 +950,7 @@ fun CaptureDeniedPreview() = CaptureFrame(captureReady.copy(access = com.kurtz.h
 
 @ThemePreviews
 @Composable
-fun CaptureNoCameraPreview() = CaptureFrame(captureReady.copy(lens = com.kurtz.homerecord.core.photo.LensChoice.None))
+fun CaptureNoCameraPreview() = CaptureFrame(captureReady.copy(lens = com.kurtz.homerecord.fieldlog.capture.LensChoice.None))
 
 /** CameraX is still binding (slow on the CI emulator): the shutter shows a spinner and waits. */
 @ThemePreviews

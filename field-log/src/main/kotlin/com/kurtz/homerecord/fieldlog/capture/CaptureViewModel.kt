@@ -10,8 +10,6 @@ import com.kurtz.homerecord.core.photo.CaptureTags
 import com.kurtz.homerecord.core.photo.GhostPicker
 import com.kurtz.homerecord.core.photo.JobNotes
 import com.kurtz.homerecord.core.photo.JobPhotos
-import com.kurtz.homerecord.core.photo.LensChoice
-import com.kurtz.homerecord.core.photo.LensLimiter
 import com.kurtz.homerecord.core.photo.VoiceRecorder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -69,7 +67,7 @@ class CaptureViewModel(private val d: CaptureDeps, private val saved: SavedState
     )
     val state: StateFlow<CaptureUiState> = _state.asStateFlow()
 
-    private var jobPhotos = emptyList<com.kurtz.homerecord.core.data.PhotoEntity>()
+    private var jobPhotos = emptyList<com.kurtz.homerecord.core.model.JobPhoto>()
 
     init {
         viewModelScope.launch {
