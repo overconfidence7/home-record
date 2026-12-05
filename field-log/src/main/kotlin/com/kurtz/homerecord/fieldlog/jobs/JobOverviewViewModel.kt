@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.data.AssignmentDao
 import com.kurtz.homerecord.core.data.ClientDao
 import com.kurtz.homerecord.core.data.toClient
+import com.kurtz.homerecord.core.data.toJob
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.data.toMembers
 import com.kurtz.homerecord.core.data.JobCrewDao
 import com.kurtz.homerecord.core.data.JobDao
@@ -49,7 +51,7 @@ class JobOverviewViewModel(
     /** The signed-in member, so the open-task count matches what their Tasks tab shows. */
     private val me: String? = null,
 ) : ViewModel() {
-    private val job: Flow<com.kurtz.homerecord.core.data.JobEntity?> = jobs.observeFor(companyId).map { list -> list.firstOrNull { it.id == jobId } }
+    private val job: Flow<Job?> = jobs.observeFor(companyId).map { list -> list.firstOrNull { it.id == jobId }?.toJob() }
 
     /** A failed read shows the error state with Retry instead of ending the ViewModel (AC-U4). */
     private val load = Reloadable("Job overview")

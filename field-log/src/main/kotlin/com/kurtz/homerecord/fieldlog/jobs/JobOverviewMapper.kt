@@ -3,22 +3,18 @@ package com.kurtz.homerecord.fieldlog.jobs
 import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobCrewEntity
-import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.data.TaskEntity
 import com.kurtz.homerecord.core.model.JobOrdering
-import com.kurtz.homerecord.core.model.effectiveStatus
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.JobSummary
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.builtins.serializer
 
 /** Builds the FL-Job Overview numbers from rows (AC-F7). */
 object JobOverviewMapper {
     private const val HOUR_MILLIS = 3_600_000.0
 
     fun build(
-        job: JobEntity,
+        job: Job,
         client: Client?,
         crew: List<JobCrewEntity>,
         members: List<Member>,
@@ -43,7 +39,7 @@ object JobOverviewMapper {
             status = status,
             startDate = job.startDate,
             endDate = job.endDate,
-            phases = runCatching { Json.decodeFromString(ListSerializer(String.serializer()), job.phasesJson) }.getOrDefault(emptyList()),
+            phases = job.phases,
             hoursThisWeek = Math.round(workedMillis / HOUR_MILLIS * 10) / 10.0,
             photoCount = photoCount,
             // the same tasks the Tasks tab shows this person: Crew and Sub see only their own (R09, AC-F7)

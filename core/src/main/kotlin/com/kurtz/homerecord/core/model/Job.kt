@@ -16,6 +16,8 @@ data class Job(
     val startDate: String? = null,
     val endDate: String? = null,
     val budgetHours: Int? = null,
+    /** Phase names in order, as the job edit form saved them (AC-F7). */
+    val phases: List<String> = emptyList(),
     val notes: String? = null,
     val deleted: Boolean = false,
 ) {

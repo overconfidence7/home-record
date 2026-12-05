@@ -26,4 +26,10 @@ class JobMappersTest {
         assertThat(row(endDate = "2026-10-01").toJob().effectiveStatus("2026-10-25")).isEqualTo(JobStatus.DONE)
         assertThat(row(status = "ARCHIVED").toJob().effectiveStatus("2026-10-25")).isEqualTo(JobStatus.ARCHIVED)
     }
+
+    // AC-F7: phases decode in order; a broken phases column reads as none.
+    @Test fun decodesPhases() {
+        assertThat(row().copy(phasesJson = "[\"Demo\",\"Rough-in\",\"Finish\"]").toJob().phases).containsExactly("Demo", "Rough-in", "Finish").inOrder()
+        assertThat(row().copy(phasesJson = "not json").toJob().phases).isEmpty()
+    }
 }

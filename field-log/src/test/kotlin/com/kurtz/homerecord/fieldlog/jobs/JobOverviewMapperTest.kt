@@ -8,12 +8,13 @@ import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.TaskEntity
 import com.kurtz.homerecord.core.data.toClient
+import com.kurtz.homerecord.core.data.toJob
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
 class JobOverviewMapperTest {
-    private val job = JobEntity(id = "j1", companyId = "c", clientId = "cl", name = "Panel", address = "1 Main", lat = 1.0, lng = 2.0, phasesJson = "[\"Demo\",\"Finish\"]", createdAt = 1, updatedAt = 1)
+    private val job = JobEntity(id = "j1", companyId = "c", clientId = "cl", name = "Panel", address = "1 Main", lat = 1.0, lng = 2.0, phasesJson = "[\"Demo\",\"Finish\"]", createdAt = 1, updatedAt = 1).toJob()
     private fun task(id: String, done: Boolean) = TaskEntity(id = id, jobId = "j1", title = id, done = done, createdAt = 1, updatedAt = 1)
     private fun member(id: String, name: String) = MemberEntity(id = id, companyId = "c", name = name, createdAt = 1, updatedAt = 1).toMember()
 
