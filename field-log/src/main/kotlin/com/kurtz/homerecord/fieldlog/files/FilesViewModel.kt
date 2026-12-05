@@ -4,7 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.data.JobFileDao
-import com.kurtz.homerecord.core.data.JobFileEntity
+import com.kurtz.homerecord.core.data.toJobFile
+import com.kurtz.homerecord.core.model.JobFile
 import com.kurtz.homerecord.core.photo.JobFiles
 import com.kurtz.homerecord.core.photo.OnPhone
 import com.kurtz.homerecord.core.photo.UploadStatus
@@ -27,7 +28,7 @@ class FilesDeps(
     val files: JobFiles,
     val author: String?,
     /** Queues the stored bytes for upload to R2 (AC-F19); a no-op when no company is signed in. */
-    val queueUpload: suspend (JobFileEntity) -> Unit = {},
+    val queueUpload: suspend (JobFile) -> Unit = {},
     /** Upload progress per file id, from the media queue (AC-F19). */
     val uploads: Flow<Map<String, UploadStatus>> = flowOf(emptyMap()),
     /** Turns Available offline on or off, downloading the file when needed (AC-F20). */
@@ -46,8 +47,9 @@ class FilesViewModel(private val d: FilesDeps, private val saved: SavedStateHand
 
     private val canManage = d.canManage.stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
-    val state: StateFlow<FilesUiState> = combine(combine(d.dao.observeFor(d.jobId), d.uploads, canManage) { r, u, m -> Triple(r, u, m) }, folder, query, combine(dialog, addMenu, ::Pair), notice) { (rows, up, manage), f, q, (dlg, menu), note ->
-        fun JobFileEntity.row() = FileRow(id, name, folder, mime, size, offline, up[id] ?: UploadStatus.None)
+    val state: StateFlow<FilesUiState> = combine(combine(d.dao.observeFor(d.jobId), d.uploads, canManage) { r, u, m -> Triple(r, u, m) }, folder, query, combine(dialog, addMenu, ::Pair), notice) { (entities, up, manage), f, q, (dlg, menu), note ->
+        val rows = entities.map { it.toJobFile() }
+        fun JobFile.row() = FileRow(id, name, folder, mime, size, offline, up[id] ?: UploadStatus.None)
         val live = rows.filter { it.mime != JobFiles.FOLDER_MIME }
         val here = f.prefixOf()
         val subs = rows.map { it.folder }.filter { it.startsWith(here) && it != f }.map { it.removePrefix(here).substringBefore('/') }.distinct().sorted()

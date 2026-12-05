@@ -3,6 +3,8 @@ package com.kurtz.homerecord.core.photo
 import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.JobFileEntity
+import com.kurtz.homerecord.core.data.toJobFile
+import com.kurtz.homerecord.core.model.JobFile
 import com.kurtz.homerecord.core.sync.TenantKind
 import com.kurtz.homerecord.core.sync.TenantRef
 
@@ -63,7 +65,7 @@ class PdfMarkup(
      * All versions of the file that [fileId] belongs to, newest first (AC-F21). Two people marking up the same version
      * branch the history; every branch is listed. A parent cycle (only possible from bad synced data) ends the walk.
      */
-    suspend fun history(fileId: String): List<JobFileEntity> {
+    suspend fun history(fileId: String): List<JobFile> {
         val any = db.jobFileDao().get(fileId) ?: return emptyList()
         val rows = db.jobFileDao().listFor(any.jobId)
         val byId = rows.associateBy { it.id }
@@ -82,6 +84,7 @@ class PdfMarkup(
             if (seen.add(cur.id)) queue += children[cur.id].orEmpty()
         }
         return seen.mapNotNull { byId[it] }.sortedWith(compareByDescending<JobFileEntity> { it.createdAt }.thenByDescending { it.version })
+            .map { it.toJobFile() }
     }
 
     companion object {

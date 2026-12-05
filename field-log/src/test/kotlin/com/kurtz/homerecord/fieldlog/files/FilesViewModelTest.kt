@@ -6,7 +6,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
-import com.kurtz.homerecord.core.data.JobFileEntity
+import com.kurtz.homerecord.core.model.JobFile
 import com.kurtz.homerecord.core.photo.JobFiles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
 class FilesViewModelTest {
     private val scopes = ViewModelScopes()
     private lateinit var db: HomeRecordDatabase
-    private val uploaded = java.util.concurrent.CopyOnWriteArrayList<JobFileEntity>()
+    private val uploaded = java.util.concurrent.CopyOnWriteArrayList<JobFile>()
     private lateinit var vm: FilesViewModel
 
     @Before fun setUp() {

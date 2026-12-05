@@ -2,10 +2,12 @@ package com.kurtz.homerecord.core.photo
 
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.JobFileEntity
+import com.kurtz.homerecord.core.data.toJobFile
+import com.kurtz.homerecord.core.model.JobFile
 import java.util.UUID
 
 /** What the Files tab shows for one folder: sub-folder names and the files directly inside it. */
-data class FolderListing(val folder: String, val folders: List<String>, val files: List<JobFileEntity>)
+data class FolderListing(val folder: String, val folders: List<String>, val files: List<JobFile>)
 
 /**
  * Job files with folders (AC-F23). A folder is the `folder` path on its files ("Permits/2026"); an empty folder is kept
@@ -18,14 +20,14 @@ class JobFiles(
     private val onChange: suspend (entity: String, id: String) -> Unit = { _, _ -> },
 ) {
     /** Adds a file whose bytes are already stored at [path]. The upload to R2 follows through the media queue. */
-    suspend fun add(jobId: String, folder: String, name: String, path: String, mime: String, size: Long, author: String?): JobFileEntity {
+    suspend fun add(jobId: String, folder: String, name: String, path: String, mime: String, size: Long, author: String?): JobFile {
         val t = now()
         val row = JobFileEntity(
             id = newId(), jobId = jobId, folder = clean(folder), name = name.trim(), path = path, mime = mime, size = size,
             author = author, offline = true, createdAt = t, updatedAt = t,
         )
         save(row)
-        return row
+        return row.toJobFile()
     }
 
     /** Returns false for a blank name or a folder that already exists. */
@@ -74,14 +76,15 @@ class JobFiles(
         val subs = rows.map { it.folder }.filter { it.startsWith(prefix(here)) && it != here }
             .map { it.removePrefix(prefix(here)).substringBefore('/') }.distinct().sorted()
         val files = current(rows).filter { it.folder == here && it.mime != FOLDER_MIME }.sortedBy { it.name.lowercase() }
-        return FolderListing(here, subs, files)
+        return FolderListing(here, subs, files.map { it.toJobFile() })
     }
 
     /** Search by file name across all folders (AC-F23). */
-    suspend fun search(jobId: String, query: String): List<JobFileEntity> {
+    suspend fun search(jobId: String, query: String): List<JobFile> {
         val q = query.trim().lowercase()
         if (q.isEmpty()) return emptyList()
         return current(db.jobFileDao().listFor(jobId)).filter { it.mime != FOLDER_MIME && it.name.lowercase().contains(q) }.sortedBy { it.name.lowercase() }
+            .map { it.toJobFile() }
     }
 
     /** Older versions of a marked-up file stay in its history, not in the list (AC-F21). */

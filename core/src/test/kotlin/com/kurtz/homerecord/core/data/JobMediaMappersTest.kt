@@ -7,8 +7,8 @@ import com.kurtz.homerecord.core.photo.NormPoint
 import com.kurtz.homerecord.core.photo.PhotoEdits
 import org.junit.Test
 
-// AC-F24, AC-F25, AC-F26, AC-F27: job photos and notes reach the screens as domain models ([cr:no-domain-models])
-class PhotoMappersTest {
+// AC-F24, AC-F25, AC-F26, AC-F27: job photos, notes and files reach the screens as domain models ([cr:no-domain-models])
+class JobMediaMappersTest {
     @Test fun photoKeepsWhatTheJobScreensShow() {
         val row = PhotoEntity(
             id = "p1", homeId = "h1", roomId = "r1", jobId = "j1", stage = "Rough-in", path = "/m/p1.jpg", thumbPath = "/m/p1_t.jpg",
@@ -40,5 +40,19 @@ class PhotoMappersTest {
         assertThat(memo.transcript).isEqualTo("Order the vanity")
         assertThat(typed.isVoice).isFalse()
         assertThat(typed.text).isEqualTo("Set the base cabinets")
+    }
+
+    // AC-F21, AC-F23
+    @Test fun fileKeepsVersionFolderAndOfflineState() {
+        val file = JobFileEntity(
+            id = "f2", jobId = "j1", folder = "Plans", name = "Kitchen elevations.pdf", path = "/m/f2.pdf", r2Key = "c1/job_file/f2/f2.pdf",
+            mime = "application/pdf", size = 48_213, version = 2, parentFileId = "f1", author = "u-dee", offline = true, createdAt = 7, updatedAt = 8,
+        ).toJobFile()
+        assertThat(file.folder).isEqualTo("Plans")
+        assertThat(file.version).isEqualTo(2)
+        assertThat(file.parentFileId).isEqualTo("f1")
+        assertThat(file.author).isEqualTo("u-dee")
+        assertThat(file.offline).isTrue()
+        assertThat(file.createdAt).isEqualTo(7)
     }
 }

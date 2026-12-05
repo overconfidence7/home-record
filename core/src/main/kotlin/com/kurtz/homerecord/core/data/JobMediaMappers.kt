@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.core.data
 
+import com.kurtz.homerecord.core.model.JobFile
 import com.kurtz.homerecord.core.model.JobNote
 import com.kurtz.homerecord.core.model.JobPhoto
 import com.kurtz.homerecord.core.photo.AnnotationCodec
@@ -12,3 +13,5 @@ fun PhotoEntity.toJobPhoto(): JobPhoto = JobPhoto(
 )
 
 fun NoteEntity.toJobNote(): JobNote = JobNote(id, jobId, day, text, voicePath, transcript, createdAt)
+
+fun JobFileEntity.toJobFile(): JobFile = JobFile(id, jobId, folder, name, path, mime, size, version, parentFileId, author, offline, createdAt)

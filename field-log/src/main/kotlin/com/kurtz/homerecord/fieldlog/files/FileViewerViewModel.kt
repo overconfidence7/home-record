@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.coreui.pages.PageSource
 import com.kurtz.homerecord.coreui.pages.PageSources
 import com.kurtz.homerecord.core.data.JobFileDao
-import com.kurtz.homerecord.core.data.JobFileEntity
+import com.kurtz.homerecord.core.model.JobFile
 import com.kurtz.homerecord.core.model.JobTask
 import com.kurtz.homerecord.core.model.TaskFilePin
 import com.kurtz.homerecord.core.model.TaskList
@@ -33,7 +33,7 @@ class FileViewerDeps(
     /** Downloads the bytes when they are not on the phone (AC-F20); tests pass a fake. */
     val ensureOnPhone: suspend (fileId: String) -> OnPhone = { OnPhone.Ready },
     /** Every version of the file, newest first (PdfMarkup.history). */
-    val history: suspend (fileId: String) -> List<JobFileEntity> = { emptyList() },
+    val history: suspend (fileId: String) -> List<JobFile> = { emptyList() },
     /** A member's name from their id, for the history sheet. */
     val memberName: suspend (memberId: String) -> String? = { null },
     /** Whether this person may change the job's files (RoleGates.canManageFiles). */
