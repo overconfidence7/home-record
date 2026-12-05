@@ -1,7 +1,5 @@
 package com.kurtz.homerecord.core.model
 
-import com.kurtz.homerecord.core.data.PunchEntity
-
 /** One person currently clocked in, for the Owner's "Who's on site now" list (AC-F16). Pin is the clock-in fix, when there was one. */
 data class OnSiteEntry(
     val memberId: String,
@@ -18,8 +16,8 @@ data class OnSiteEntry(
 
 /** Open shifts of the whole company as list rows, longest-on-site first (AC-F16). */
 object OnSiteBuilder {
-    fun build(punches: List<PunchEntity>, memberNames: Map<String, String>, jobNames: Map<String, String>, now: Long): List<OnSiteEntry> {
-        val shifts = ShiftBuilder.build(punches.map { ShiftPunch(it.memberId, it.jobId, it.kind, it.at, it.farFromJob, it.editsJson != "[]") }, now)
+    fun build(punches: List<Punch>, memberNames: Map<String, String>, jobNames: Map<String, String>, now: Long): List<OnSiteEntry> {
+        val shifts = ShiftBuilder.build(punches.map { it.toShiftPunch() }, now)
         return shifts.filter { it.endAt == null }.map { shift ->
             val mine = punches.filter { it.memberId == shift.memberId && it.at >= shift.startAt }.sortedBy { it.at }
             val start = mine.firstOrNull { it.kind == PunchKind.IN && it.at == shift.startAt }

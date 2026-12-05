@@ -2,6 +2,7 @@ package com.kurtz.homerecord.fieldlog.clock
 
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.data.toPunch
 import com.kurtz.homerecord.core.model.PunchKind
 import com.kurtz.homerecord.core.punch.PunchEdit
 import kotlinx.serialization.json.Json
@@ -21,7 +22,7 @@ class PunchChangesBuilderTest {
     private fun punch(id: String, kind: String, at: Long, vararg edits: PunchEdit, deletedAt: Long? = null) = PunchEntity(
         id = id, companyId = "c1", memberId = "m1", jobId = edits.lastOrNull()?.afterJobId ?: "j1", kind = kind, at = at,
         editsJson = Json.encodeToString(edits.toList()), createdAt = 1, updatedAt = 1, deletedAt = deletedAt,
-    )
+    ).toPunch()
 
     @Test fun showsWhoWhenBeforeAfterAndWhyNewestFirst() {
         val older = PunchEdit("o1", "Dana Ruiz", at(1, 16, 10), "Forgot to clock in", at(1, 7, 30), at(1, 6, 45), "j1", "j1")

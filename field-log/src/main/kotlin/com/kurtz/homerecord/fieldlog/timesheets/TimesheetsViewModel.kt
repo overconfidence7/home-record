@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.model.Member
-import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.model.Punch
 import com.kurtz.homerecord.core.data.TimesheetApprovalEntity
 import com.kurtz.homerecord.core.model.JobStatus
 import com.kurtz.homerecord.core.model.TimesheetRules
@@ -35,7 +35,7 @@ class TimesheetsDeps(
     val punchRepo: PunchRepository,
     val approvals: TimesheetApprovals,
     val members: Flow<List<Member>>,
-    val punches: Flow<List<PunchEntity>>,
+    val punches: Flow<List<Punch>>,
     val jobs: Flow<List<JobEntity>>,
     val approvalRows: Flow<List<TimesheetApprovalEntity>>,
     val settings: Flow<CompanySettings>,
@@ -57,7 +57,7 @@ class TimesheetsViewModel(private val d: TimesheetsDeps, private val saved: Save
 
     private var settings = CompanySettings()
     private val week = MutableStateFlow(weekStart)
-    private var latestPunches: List<PunchEntity> = emptyList()
+    private var latestPunches: List<Punch> = emptyList()
     private var latestJobs: List<JobChoice> = emptyList()
 
     init {

@@ -40,6 +40,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import com.kurtz.homerecord.core.data.toClients
 import com.kurtz.homerecord.core.data.toMembers
+import com.kurtz.homerecord.core.data.toPunches
 import kotlinx.coroutines.launch
 import androidx.glance.appwidget.updateAll
 import com.kurtz.homerecord.core.net.LazyCallFactory
@@ -525,7 +526,7 @@ class AppContainer(private val app: Application) {
             callerName = { db.memberDao().get(memberId)?.name ?: membership.companyName },
             punchRepo = punches, approvals = approvals,
             members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
-            punches = db.punchDao().observeFor(membership.companyId),
+            punches = db.punchDao().observeFor(membership.companyId).map { it.toPunches() },
             jobs = db.jobDao().observeFor(membership.companyId),
             approvalRows = db.timesheetApprovalDao().observeAll(),
             settings = company.settings,
@@ -536,7 +537,7 @@ class AppContainer(private val app: Application) {
         com.kurtz.homerecord.fieldlog.today.TodayDeps(
             memberId = memberId,
             base = com.kurtz.homerecord.fieldlog.today.TodayUiState(membership.companyName, membership.role),
-            punches = db.punchDao().observeFor(membership.companyId),
+            punches = db.punchDao().observeFor(membership.companyId).map { it.toPunches() },
             members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
             jobs = db.jobDao().observeFor(membership.companyId),
             assignments = db.assignmentDao().observeForCompany(membership.companyId),

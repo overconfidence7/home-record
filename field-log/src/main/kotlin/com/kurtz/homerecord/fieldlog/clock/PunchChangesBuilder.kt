@@ -1,8 +1,6 @@
 package com.kurtz.homerecord.fieldlog.clock
 
-import com.kurtz.homerecord.core.data.PunchEntity
-import com.kurtz.homerecord.core.punch.PunchEdit
-import kotlinx.serialization.json.Json
+import com.kurtz.homerecord.core.model.Punch
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -32,16 +30,13 @@ data class PunchChange(
 
 /** The audit trail of this week's punches, newest change first (AC-F14). Pure. */
 object PunchChangesBuilder {
-    private val json = Json { ignoreUnknownKeys = true }
-
-    fun build(punches: List<PunchEntity>, jobNames: Map<String, String>, monday: LocalDate, zone: ZoneId): List<PunchChange> {
+    fun build(punches: List<Punch>, jobNames: Map<String, String>, monday: LocalDate, zone: ZoneId): List<PunchChange> {
         val from = monday.atStartOfDay(zone).toInstant().toEpochMilli()
         val to = monday.plusDays(7).atStartOfDay(zone).toInstant().toEpochMilli()
         fun local(ms: Long) = Instant.ofEpochMilli(ms).atZone(zone)
-        return punches.filter { it.deletedAt == null && it.editsJson != "[]" }
+        return punches.filter { !it.deleted && it.edited }
             .flatMap { p ->
-                val edits = runCatching { json.decodeFromString<List<PunchEdit>>(p.editsJson) }.getOrDefault(emptyList())
-                edits.filter { e -> e.afterAt in from until to || e.beforeAt in from until to }.map { e -> p to e }
+                p.edits.filter { e -> e.afterAt in from until to || e.beforeAt in from until to }.map { e -> p to e }
             }
             .sortedByDescending { (_, e) -> e.at }
             .map { (p, e) ->

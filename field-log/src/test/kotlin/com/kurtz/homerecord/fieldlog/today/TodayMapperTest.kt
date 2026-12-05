@@ -9,6 +9,7 @@ import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.data.toPunches
 import com.kurtz.homerecord.core.model.PunchKind
 import com.kurtz.homerecord.core.punch.ClockStatus
 import org.junit.Test
@@ -26,7 +27,7 @@ class TodayMapperTest {
         PunchEntity(id = "$member$kind$at", companyId = "c", memberId = member, jobId = job, kind = kind, at = at, lat = lat, lng = lng, createdAt = at, updatedAt = at)
 
     private fun map(role: CompanyRole, punches: List<PunchEntity>, assignments: List<AssignmentEntity> = emptyList()) =
-        TodayMapper.map(TodayUiState("Kurtz Electric", role), "me", punches, members, jobs, assignments, "2026-10-25", now)
+        TodayMapper.map(TodayUiState("Kurtz Electric", role), "me", punches.toPunches(), members, jobs, assignments, "2026-10-25", now)
 
     // AC-F16
     @Test fun ownerSeesOpenShiftsWithPinAndCrewDoesNot() {

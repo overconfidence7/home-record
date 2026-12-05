@@ -6,7 +6,7 @@ import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.JobPhoto
-import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.model.Punch
 import com.kurtz.homerecord.core.model.JobTask
 import com.kurtz.homerecord.fieldlog.tasks.TaskUndo
 import kotlinx.coroutines.flow.Flow
@@ -25,7 +25,7 @@ import java.time.ZoneId
 class TodayDeps(
     val memberId: String,
     val base: TodayUiState,
-    val punches: Flow<List<PunchEntity>>,
+    val punches: Flow<List<Punch>>,
     val members: Flow<List<Member>>,
     val jobs: Flow<List<JobEntity>>,
     val assignments: Flow<List<AssignmentEntity>>,
@@ -59,7 +59,7 @@ class TodayViewModel(private val d: TodayDeps) : ViewModel() {
                     val now = d.now()
                     _state.update { prev ->
                         TodayMapper.map(
-                            prev, d.memberId, rows[0] as List<PunchEntity>, rows[1] as List<Member>,
+                            prev, d.memberId, rows[0] as List<Punch>, rows[1] as List<Member>,
                             rows[2] as List<JobEntity>, rows[3] as List<AssignmentEntity>,
                             Instant.ofEpochMilli(now).atZone(d.zone).toLocalDate().toString(), now,
                             extra.first, extra.second,

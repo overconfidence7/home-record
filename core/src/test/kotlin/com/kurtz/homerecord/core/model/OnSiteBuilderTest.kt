@@ -1,6 +1,7 @@
 package com.kurtz.homerecord.core.model
 
 import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.data.toPunch
 import org.junit.Test
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -14,7 +15,7 @@ class OnSiteBuilderTest {
     private val jobs = mapOf("j1" to "Kitchen Remodel", "j2" to "Deck")
 
     private fun punch(member: String, kind: String, at: Long, job: String? = "j1", lat: Double? = null, lng: Double? = null) =
-        PunchEntity(id = "$member-$kind-$at", companyId = "c", memberId = member, jobId = job, kind = kind, at = at, lat = lat, lng = lng, createdAt = at, updatedAt = at)
+        PunchEntity(id = "$member-$kind-$at", companyId = "c", memberId = member, jobId = job, kind = kind, at = at, lat = lat, lng = lng, createdAt = at, updatedAt = at).toPunch()
 
     // AC-F16
     @Test fun listsOnlyOpenShiftsWithJobSinceAndPin() {

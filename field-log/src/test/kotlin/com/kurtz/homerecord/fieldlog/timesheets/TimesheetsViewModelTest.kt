@@ -8,6 +8,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.map
 import com.kurtz.homerecord.core.data.toMembers
+import com.kurtz.homerecord.core.data.toPunches
 import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.JobEntity
@@ -80,7 +81,7 @@ class TimesheetsViewModelTest {
     private suspend fun vm(saved: SavedStateHandle = SavedStateHandle(), startWeek: LocalDate? = null): TimesheetsViewModel {
         val deps = TimesheetsDeps(
             "o1", { "Nate Kurtz" }, repo, TimesheetApprovals(db, { zone }, { now }),
-            db.memberDao().observeFor("c1").map { it.toMembers() }, db.punchDao().observeFor("c1"), db.jobDao().observeFor("c1"),
+            db.memberDao().observeFor("c1").map { it.toMembers() }, db.punchDao().observeFor("c1").map { it.toPunches() }, db.jobDao().observeFor("c1"),
             db.timesheetApprovalDao().observeAll(), settings, zone, { now }, startWeek,
         )
         return TimesheetsViewModel(deps, saved).also { created += it; await(it) { s -> !s.loading } }
@@ -232,7 +233,7 @@ class TimesheetsViewModelTest {
 
     private fun depsFor() = TimesheetsDeps(
         "o1", { "Nate Kurtz" }, repo, TimesheetApprovals(db, { zone }, { now }),
-        db.memberDao().observeFor("c1").map { it.toMembers() }, db.punchDao().observeFor("c1"), db.jobDao().observeFor("c1"),
+        db.memberDao().observeFor("c1").map { it.toMembers() }, db.punchDao().observeFor("c1").map { it.toPunches() }, db.jobDao().observeFor("c1"),
         db.timesheetApprovalDao().observeAll(), settings, zone, { now },
     )
 }

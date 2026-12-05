@@ -5,7 +5,7 @@ import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.JobPhoto
-import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.model.Punch
 import com.kurtz.homerecord.core.model.JobStatus
 import com.kurtz.homerecord.core.model.JobTask
 import com.kurtz.homerecord.core.model.MyTasksDue
@@ -22,7 +22,7 @@ object TodayMapper {
     fun map(
         base: TodayUiState,
         memberId: String,
-        punches: List<PunchEntity>,
+        punches: List<Punch>,
         members: List<Member>,
         jobs: List<JobEntity>,
         assignments: List<AssignmentEntity>,

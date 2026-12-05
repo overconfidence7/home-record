@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.map
 import com.kurtz.homerecord.core.data.toMember
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.PunchEntity
+import com.kurtz.homerecord.core.data.toPunches
 import com.kurtz.homerecord.core.model.PunchKind
 import com.kurtz.homerecord.core.model.ShiftFlag
 import com.kurtz.homerecord.core.model.TimesheetRules
@@ -23,7 +24,7 @@ class TimesheetsBuilderTest {
 
     private fun build(punches: List<PunchEntity>, approved: Set<Pair<String, String>> = emptySet(), start: LocalDate = monday) =
         TimesheetsBuilder.build(
-            listOf(member("m2", "Sam Rivera"), member("m1", "Dana Whitfield"), member("m3", "Idle Ian")), punches, mapOf("j1" to "Garage subpanel"),
+            listOf(member("m2", "Sam Rivera"), member("m1", "Dana Whitfield"), member("m3", "Idle Ian")), punches.toPunches(), mapOf("j1" to "Garage subpanel"),
             approved, start, TimesheetRules.from(com.kurtz.homerecord.core.company.OvertimeRule.None), true, zone, at(6, 20),
         )
 
