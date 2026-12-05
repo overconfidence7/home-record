@@ -40,6 +40,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import com.kurtz.homerecord.core.data.toClients
 import com.kurtz.homerecord.core.data.toMembers
+import com.kurtz.homerecord.core.data.toJobs
 import com.kurtz.homerecord.core.data.toPunches
 import kotlinx.coroutines.launch
 import androidx.glance.appwidget.updateAll
@@ -539,7 +540,7 @@ class AppContainer(private val app: Application) {
             base = com.kurtz.homerecord.fieldlog.today.TodayUiState(membership.companyName, membership.role),
             punches = db.punchDao().observeFor(membership.companyId).map { it.toPunches() },
             members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
-            jobs = db.jobDao().observeFor(membership.companyId),
+            jobs = db.jobDao().observeFor(membership.companyId).map { it.toJobs() },
             assignments = db.assignmentDao().observeForCompany(membership.companyId),
             refreshMembers = { refreshMembers(membership.companyId) },
             requestSync = syncCoordinator::requestSync,

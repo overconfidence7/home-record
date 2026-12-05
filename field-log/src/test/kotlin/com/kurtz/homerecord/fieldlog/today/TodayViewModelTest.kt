@@ -1,6 +1,7 @@
 package com.kurtz.homerecord.fieldlog.today
 
 import com.kurtz.homerecord.core.data.toJobPhoto
+import com.kurtz.homerecord.core.data.toJob
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.company.CompanyRole
 import androidx.lifecycle.viewModelScope
@@ -82,7 +83,7 @@ class TodayViewModelTest {
         val deps = TodayDeps(
             memberId = "me", base = TodayUiState("Kurtz Electric", CompanyRole.Crew),
             punches = flowOf(emptyList()), members = flowOf(emptyList()),
-            jobs = flowOf(listOf(com.kurtz.homerecord.core.data.JobEntity(id = "j1", companyId = "c", name = "Kitchen Remodel", createdAt = 0, updatedAt = 0))),
+            jobs = flowOf(listOf(com.kurtz.homerecord.core.data.JobEntity(id = "j1", companyId = "c", name = "Kitchen Remodel", createdAt = 0, updatedAt = 0).toJob())),
             assignments = flowOf(emptyList()), ticks = flowOf(Unit), tasks = tasks,
             setTaskDone = { id, done ->
                 calls += id to done
@@ -107,9 +108,9 @@ class TodayViewModelTest {
         assertThat(calls).hasSize(3)
     }
 
-    private fun job(id: String, name: String) = com.kurtz.homerecord.core.data.JobEntity(id = id, companyId = "c", name = name, createdAt = 0, updatedAt = 0)
+    private fun job(id: String, name: String) = com.kurtz.homerecord.core.data.JobEntity(id = id, companyId = "c", name = name, createdAt = 0, updatedAt = 0).toJob()
 
-    private fun captureDeps(jobs: List<com.kurtz.homerecord.core.data.JobEntity>, photos: List<com.kurtz.homerecord.core.model.JobPhoto> = emptyList()) = TodayDeps(
+    private fun captureDeps(jobs: List<com.kurtz.homerecord.core.model.Job>, photos: List<com.kurtz.homerecord.core.model.JobPhoto> = emptyList()) = TodayDeps(
         memberId = "me", base = TodayUiState("Kurtz Electric", CompanyRole.Crew),
         punches = flowOf(emptyList()), members = flowOf(emptyList()), jobs = flowOf(jobs),
         assignments = flowOf(emptyList()), ticks = flowOf(Unit), photos = flowOf(photos),

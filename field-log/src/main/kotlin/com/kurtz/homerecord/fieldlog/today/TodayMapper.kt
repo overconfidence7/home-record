@@ -2,7 +2,7 @@ package com.kurtz.homerecord.fieldlog.today
 
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.data.AssignmentEntity
-import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.JobPhoto
 import com.kurtz.homerecord.core.model.Punch
@@ -14,7 +14,6 @@ import java.time.LocalDate
 import com.kurtz.homerecord.core.model.ScheduleWeek
 import com.kurtz.homerecord.core.schedule.toEntry
 import com.kurtz.homerecord.core.model.OnSiteBuilder
-import com.kurtz.homerecord.core.model.effectiveStatus
 import com.kurtz.homerecord.core.punch.ClockStatus
 
 /** Turns synced rows into what FL-Today shows (AC-F16): my clock status, my jobs today, and for admins who is on site. */
@@ -24,7 +23,7 @@ object TodayMapper {
         memberId: String,
         punches: List<Punch>,
         members: List<Member>,
-        jobs: List<JobEntity>,
+        jobs: List<Job>,
         assignments: List<AssignmentEntity>,
         today: String,
         now: Long,
@@ -56,16 +55,16 @@ object TodayMapper {
     }
 
     /** My next scheduled day after [today] on a live job (AC-F41). */
-    fun nextDay(memberId: String, assignments: List<AssignmentEntity>, jobs: List<JobEntity>, today: String): TodayNextDay? {
+    fun nextDay(memberId: String, assignments: List<AssignmentEntity>, jobs: List<Job>, today: String): TodayNextDay? {
         val day = runCatching { LocalDate.parse(today) }.getOrNull() ?: return null
-        val names = jobs.filter { it.deletedAt == null && it.effectiveStatus(today) !in setOf(JobStatus.ARCHIVED, JobStatus.DONE) }.associate { it.id to it.name }
+        val names = jobs.filter { !it.deleted && it.effectiveStatus(today) !in setOf(JobStatus.ARCHIVED, JobStatus.DONE) }.associate { it.id to it.name }
         val entries = assignments.mapNotNull { it.toEntry() }
         return ScheduleWeek.nextUp(memberId, entries, names, day)?.let { TodayNextDay(it.date, it.date == day.plusDays(1), it.jobNames) }
     }
 
     /** The newest [RECENT_PHOTOS] photos on the company's jobs, newest first; an archived or deleted job's are left out. */
-    fun recentPhotos(photos: List<JobPhoto>, jobs: List<JobEntity>, today: String): List<TodayPhoto> {
-        val names = jobs.filter { it.deletedAt == null && it.effectiveStatus(today) != JobStatus.ARCHIVED }.associate { it.id to it.name }
+    fun recentPhotos(photos: List<JobPhoto>, jobs: List<Job>, today: String): List<TodayPhoto> {
+        val names = jobs.filter { !it.deleted && it.effectiveStatus(today) != JobStatus.ARCHIVED }.associate { it.id to it.name }
         return photos.asSequence()
             .filter { !it.deleted && it.jobId in names }
             .sortedByDescending { it.takenAt }
@@ -78,9 +77,9 @@ object TodayMapper {
     const val RECENT_PHOTOS = 12
 
     /** My open tasks overdue or due today, overdue first (AC-F34); an archived job's tasks are left out. */
-    fun myTasks(tasks: List<JobTask>, memberId: String, jobs: List<JobEntity>, today: String): List<TodayTask> {
+    fun myTasks(tasks: List<JobTask>, memberId: String, jobs: List<Job>, today: String): List<TodayTask> {
         val day = runCatching { LocalDate.parse(today) }.getOrNull() ?: return emptyList()
-        val names = jobs.filter { it.deletedAt == null && it.effectiveStatus(today) != JobStatus.ARCHIVED }.associate { it.id to it.name }
+        val names = jobs.filter { !it.deleted && it.effectiveStatus(today) != JobStatus.ARCHIVED }.associate { it.id to it.name }
         val due = MyTasksDue.build(tasks.filter { it.jobId in names }, memberId, day)
         return due.all.map { TodayTask(it.id, it.jobId, it.title, names[it.jobId], it.due, TaskDue.of(it.due, day)) }
     }

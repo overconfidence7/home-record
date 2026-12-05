@@ -3,6 +3,7 @@ package com.kurtz.homerecord.fieldlog.clients
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.ClientEntity
 import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.model.JobStatus
 import org.junit.Test
@@ -13,7 +14,7 @@ class ClientListBuilderTest {
         ClientEntity(id, "co", name, phone, email, createdAt = 1, updatedAt = 1, deletedAt = deletedAt).toClient()
 
     private fun job(id: String, name: String, clientId: String?, status: String = "ACTIVE", deletedAt: Long? = null, startDate: String? = null) =
-        JobEntity(id, "co", clientId = clientId, name = name, status = status, startDate = startDate, createdAt = 1, updatedAt = 1, deletedAt = deletedAt)
+        JobEntity(id, "co", clientId = clientId, name = name, status = status, startDate = startDate, createdAt = 1, updatedAt = 1, deletedAt = deletedAt).toJob()
 
     private val today = "2026-11-04"
 

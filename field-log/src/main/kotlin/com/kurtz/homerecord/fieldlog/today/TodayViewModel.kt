@@ -3,7 +3,7 @@ package com.kurtz.homerecord.fieldlog.today
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.data.AssignmentEntity
-import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.JobPhoto
 import com.kurtz.homerecord.core.model.Punch
@@ -27,7 +27,7 @@ class TodayDeps(
     val base: TodayUiState,
     val punches: Flow<List<Punch>>,
     val members: Flow<List<Member>>,
-    val jobs: Flow<List<JobEntity>>,
+    val jobs: Flow<List<Job>>,
     val assignments: Flow<List<AssignmentEntity>>,
     /** Refreshes the cached team list so names are current; failures are ignored (offline keeps the cache). */
     val refreshMembers: suspend () -> Unit = {},
@@ -60,7 +60,7 @@ class TodayViewModel(private val d: TodayDeps) : ViewModel() {
                     _state.update { prev ->
                         TodayMapper.map(
                             prev, d.memberId, rows[0] as List<Punch>, rows[1] as List<Member>,
-                            rows[2] as List<JobEntity>, rows[3] as List<AssignmentEntity>,
+                            rows[2] as List<Job>, rows[3] as List<AssignmentEntity>,
                             Instant.ofEpochMilli(now).atZone(d.zone).toLocalDate().toString(), now,
                             extra.first, extra.second,
                         )

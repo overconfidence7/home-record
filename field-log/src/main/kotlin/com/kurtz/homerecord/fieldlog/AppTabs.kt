@@ -42,6 +42,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import com.kurtz.homerecord.core.data.toClients
+import com.kurtz.homerecord.core.data.toJobs
 import androidx.compose.runtime.remember
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -436,7 +437,7 @@ private fun FieldLogTabs(container: AppContainer, membership: CompanyMembership)
         }
         entry<ClientsKey> {
             com.kurtz.homerecord.fieldlog.clients.ClientsRoute(
-                { com.kurtz.homerecord.fieldlog.clients.ClientsDeps(container.db.clientDao().observeFor(membership.companyId).map { it.toClients() }, container.db.jobDao().observeFor(membership.companyId)) },
+                { com.kurtz.homerecord.fieldlog.clients.ClientsDeps(container.db.clientDao().observeFor(membership.companyId).map { it.toClients() }, container.db.jobDao().observeFor(membership.companyId).map { it.toJobs() }) },
                 onBack = nav::pop,
                 onOpenJob = { nav.push(JobKey(it)) },
             )

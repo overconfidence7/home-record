@@ -7,6 +7,7 @@ import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.JobEntity
+import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.data.MemberEntity
 import com.kurtz.homerecord.core.data.PunchEntity
 import com.kurtz.homerecord.core.data.toPunches
@@ -21,7 +22,7 @@ class TodayMapperTest {
     private val jobs = listOf(job("j1", "Kitchen Remodel"), job("j2", "Deck Rebuild"), job("j3", "Old Garage", status = "ARCHIVED"))
 
     private fun member(id: String, name: String) = MemberEntity(id = id, companyId = "c", name = name, createdAt = 0, updatedAt = 0).toMember()
-    private fun job(id: String, name: String, status: String = "ACTIVE") = JobEntity(id = id, companyId = "c", name = name, status = status, createdAt = 0, updatedAt = 0)
+    private fun job(id: String, name: String, status: String = "ACTIVE") = JobEntity(id = id, companyId = "c", name = name, status = status, createdAt = 0, updatedAt = 0).toJob()
     private fun assign(job: String, member: String, date: String) = AssignmentEntity("$job-$member-$date", job, member, date, 0, 0)
     private fun punch(member: String, kind: String, at: Long, job: String? = "j1", lat: Double? = null, lng: Double? = null) =
         PunchEntity(id = "$member$kind$at", companyId = "c", memberId = member, jobId = job, kind = kind, at = at, lat = lat, lng = lng, createdAt = at, updatedAt = at)
@@ -59,8 +60,8 @@ class TodayMapperTest {
     // AC-F8: a job saved as Upcoming shows on Today once its start date comes, without a re-save
     @Test fun anUpcomingJobWhoseStartDateCameIsTodaysJob() {
         val saved = listOf(
-            JobEntity(id = "j4", companyId = "c", name = "Basement finish", status = "UPCOMING", startDate = "2026-10-25", createdAt = 0, updatedAt = 0),
-            JobEntity(id = "j5", companyId = "c", name = "Porch rebuild", status = "UPCOMING", startDate = "2026-11-09", createdAt = 0, updatedAt = 0),
+            JobEntity(id = "j4", companyId = "c", name = "Basement finish", status = "UPCOMING", startDate = "2026-10-25", createdAt = 0, updatedAt = 0).toJob(),
+            JobEntity(id = "j5", companyId = "c", name = "Porch rebuild", status = "UPCOMING", startDate = "2026-11-09", createdAt = 0, updatedAt = 0).toJob(),
         )
         val assignments = listOf(assign("j4", "me", "2026-10-25"), assign("j5", "me", "2026-10-25"))
         val state = TodayMapper.map(TodayUiState("Kurtz Electric", CompanyRole.Crew), "me", emptyList(), members, saved, assignments, "2026-10-25", now)
