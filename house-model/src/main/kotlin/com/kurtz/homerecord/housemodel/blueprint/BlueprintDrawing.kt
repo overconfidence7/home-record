@@ -84,6 +84,34 @@ fun DrawScope.drawOpening(room: PlanRoom, o: PlanOpening, z: Float, ox: Float, o
     }
 }
 
+/**
+ * The square each door sweeps as it swings into its room, in canvas pixels, for every door on the plan: room names keep
+ * clear of it so a door arc never runs through a name ("Powder ro(arc)m", [judge:hm-plan-name-under-door], rule 25).
+ */
+internal fun doorSwingBoxes(rooms: List<PlanRoom>, z: Float, ox: Float, oy: Float): List<LabelBox> = rooms.flatMap { room ->
+    room.openings.filter { it.kind == OpeningKind.DOOR }.mapNotNull { o -> doorSwingBox(room, o, z, ox, oy) }
+}
+
+internal fun doorSwingBox(room: PlanRoom, o: PlanOpening, z: Float, ox: Float, oy: Float): LabelBox? {
+    if (room.points.size < 3) return null
+    val a = room.points[o.edgeIndex]
+    val b = room.points[(room.points.size + o.edgeIndex + 1) % room.points.size]
+    val len = room.edgeLength(o.edgeIndex).toFloat()
+    if (len == 0f) return null
+    val ux = (b.x - a.x) / len
+    val uy = (b.y - a.y) / len
+    val sign = if (room.points.indices.sumOf { i -> val p = room.points[i]; val q = room.points[(i + 1) % room.points.size]; p.x.toLong() * q.y - q.x.toLong() * p.y } >= 0) 1f else -1f
+    val nx = -uy * sign
+    val ny = ux * sign
+    val sx = a.x + ux * o.offsetIn
+    val sy = a.y + uy * o.offsetIn
+    val ex = a.x + ux * (o.offsetIn + o.widthIn)
+    val ey = a.y + uy * (o.offsetIn + o.widthIn)
+    val xs = listOf(sx, ex, sx + nx * o.widthIn, ex + nx * o.widthIn).map { it * z + ox }
+    val ys = listOf(sy, ey, sy + ny * o.widthIn, ey + ny * o.widthIn).map { it * z + oy }
+    return LabelBox(xs.min(), ys.min(), xs.max(), ys.max())
+}
+
 /** Stairs as a rectangle crossed by treads along its long side. */
 fun DrawScope.drawStair(st: PlanStair, z: Float, ox: Float, oy: Float, density: Float, line: Color) {
     if (st.points.size < 3) return
@@ -196,6 +224,7 @@ fun DrawScope.drawBlueprint(
         room.stairs.forEach { drawStair(it, z, ox, oy, density, colors.wall) }
         room.openings.forEach { drawOpening(room, it, z, ox, oy, density, colors.wall, colors.fill) }
     }
+    val doors = doorSwingBoxes(rooms, z, ox, oy)
     rooms.forEach { room ->
         val (clx, cly) = labelAnchor(room)
         val roomBox = LabelBox(room.minX * z + ox, room.minY * z + oy, room.maxX * z + ox, room.maxY * z + oy)
@@ -205,7 +234,7 @@ fun DrawScope.drawBlueprint(
         val shape = room.points.map { view.x(it.x) to view.y(it.y) }
         val stairs = room.stairs.filter { it.points.isNotEmpty() }.map { st ->
             LabelBox(st.points.minOf { it.x } * z + ox, st.points.minOf { it.y } * z + oy, st.points.maxOf { it.x } * z + ox, st.points.maxOf { it.y } * z + oy)
-        }
+        } + doors
         // Every size inside the outline first, then (a name too big for any spot there) inside the room's box as before.
         val layouts = roomNameLayouts(room, z, measurer, nameStyle.copy(color = colors.text), dimStyle.copy(color = colors.text)).toList()
         placing@ for (strict in listOf(true, false)) {

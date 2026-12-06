@@ -72,6 +72,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.kurtz.homerecord.housemodel.blueprint.drawOpening
+import com.kurtz.homerecord.housemodel.blueprint.doorSwingBoxes
 import com.kurtz.homerecord.housemodel.blueprint.drawStair
 import com.kurtz.homerecord.housemodel.blueprint.LabelBox
 import com.kurtz.homerecord.housemodel.blueprint.PLAN_SPOT_RADIUS_DP
@@ -758,6 +759,7 @@ private fun DrawScope.drawPlan(
         drawLine(gridColor.copy(alpha = if (gy % 60 == 0) 0.7f else 0.35f), Offset(0f, gy * z + oy), Offset(size.width, gy * z + oy))
         gy += stepIn
     }
+    val doors = doorSwingBoxes(s.rooms, z, ox, oy)
     s.rooms.forEach { room ->
         val path = Path().apply {
             room.points.forEachIndexed { i, p ->
@@ -780,7 +782,7 @@ private fun DrawScope.drawPlan(
         val (ax, ay) = labelAnchor(room)
         val stairBoxes = room.stairs.filter { it.points.isNotEmpty() }.map { st ->
             LabelBox(st.points.minOf { it.x } * z + ox, st.points.minOf { it.y } * z + oy, st.points.maxOf { it.x } * z + ox, st.points.maxOf { it.y } * z + oy)
-        }
+        } + doors
         val roomBox = LabelBox(room.minX * z + ox, room.minY * z + oy, room.maxX * z + ox, room.maxY * z + oy)
         val placed = layouts.firstNotNullOfOrNull { layout ->
             LabelPlacer.place(ax * z + ox, ay * z + oy, layout.size.width.toFloat(), layout.size.height.toFloat(), roomBox, stairBoxes, marks, 4f * density)
