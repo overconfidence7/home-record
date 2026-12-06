@@ -4,6 +4,8 @@ import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.FloorEntity
 import com.kurtz.homerecord.core.data.HomeEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
+import com.kurtz.homerecord.core.data.toHome
+import com.kurtz.homerecord.core.model.Home
 import com.kurtz.homerecord.core.data.OpeningEntity
 import com.kurtz.homerecord.core.data.StairEntity
 import com.kurtz.homerecord.core.data.WallEntity
@@ -85,7 +87,7 @@ class HomeRepository(
     private val onPlanPhotosChanged: suspend (PlanPhotoChanges) -> Unit = {},
 ) {
     /** The device's home. House Manual holds one home until Pro lifts the limit (T032). */
-    fun observeHome(): Flow<HomeEntity?> = db.homeDao().observeAll().map { it.firstOrNull() }
+    fun observeHome(): Flow<Home?> = db.homeDao().observeAll().map { it.firstOrNull()?.toHome() }
 
     fun observeFloors(homeId: String): Flow<List<FloorSummary>> =
         combine(db.floorDao().observeFor(homeId), db.roomDao().observeCounts()) { floors, counts ->

@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import com.kurtz.homerecord.core.data.HomeEntity
+import com.kurtz.homerecord.core.model.Home
 import com.kurtz.homerecord.coreui.components.LoadingState
 import com.kurtz.homerecord.housemodel.ui.PlanEditorRoute
 import com.kurtz.homerecord.housemodel.ui.FloorsRoute
@@ -78,7 +78,7 @@ internal fun shellTabs(): List<AppTab> = tabDefs.map {
 /** No home yet shows onboarding; once one exists the tabs take over (AC-C1, AC-H1). */
 @Composable
 fun HouseManualApp(container: AppContainer, incoming: android.net.Uri? = null, onIncomingHandled: () -> Unit = {}) {
-    var home by remember { mutableStateOf<HomeEntity?>(null) }
+    var home by remember { mutableStateOf<Home?>(null) }
     // A `.homerecord` handoff opened from another app or picked from More (AC-H17); shown over onboarding or the tabs.
     var importUri by rememberSaveable { mutableStateOf<String?>(null) }
     // A claim link (`homerecord://handoff/<token>`) from the handoff email page; downloads, then opens the preview.
@@ -144,7 +144,7 @@ fun HouseManualApp(container: AppContainer, incoming: android.net.Uri? = null, o
 @Composable
 private fun HouseManualTabs(
     container: AppContainer,
-    home: HomeEntity,
+    home: Home,
     openEditor: Boolean = false,
     onImport: (android.net.Uri) -> Unit = {},
     onRestore: (android.net.Uri) -> Unit = {},
