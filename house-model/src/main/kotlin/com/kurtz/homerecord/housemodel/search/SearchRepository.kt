@@ -2,14 +2,15 @@ package com.kurtz.homerecord.housemodel.search
 
 import com.kurtz.homerecord.core.data.BreakerSearchRow
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
-import com.kurtz.homerecord.core.data.RoomEntity
 import com.kurtz.homerecord.core.data.toConsumables
 import com.kurtz.homerecord.core.data.toContacts
 import com.kurtz.homerecord.core.data.toHomeDocuments
+import com.kurtz.homerecord.core.data.toHouseRooms
 import com.kurtz.homerecord.core.data.toItems
 import com.kurtz.homerecord.core.model.Consumable
 import com.kurtz.homerecord.core.model.Contact
 import com.kurtz.homerecord.core.model.HomeDocument
+import com.kurtz.homerecord.core.model.HouseRoom
 import com.kurtz.homerecord.core.model.Item
 import com.kurtz.homerecord.core.model.SearchDocument
 import com.kurtz.homerecord.housemodel.overlays.Overlay
@@ -34,7 +35,7 @@ class SearchRepository(
     fun observeIndex(homeId: String, pseudoNames: Map<String, String>): Flow<List<SearchDocument>> =
         combine(
             db.itemDao().observeFor(homeId).map { it.toItems() },
-            db.roomDao().observeForHome(homeId),
+            db.roomDao().observeForHome(homeId).map { it.toHouseRooms() },
             db.consumableDao().observeForHome(homeId).map { it.toConsumables() },
             db.contactDao().observeFor(homeId).map { it.toContacts() },
             db.documentDao().observeFor(homeId).map { it.toHomeDocuments() },
@@ -44,7 +45,7 @@ class SearchRepository(
             @Suppress("UNCHECKED_CAST")
             SearchIndexBuilder.build(
                 items = rows[0] as List<Item>,
-                rooms = rows[1] as List<RoomEntity>,
+                rooms = rows[1] as List<HouseRoom>,
                 consumables = rows[2] as List<Consumable>,
                 contacts = rows[3] as List<Contact>,
                 documents = rows[4] as List<HomeDocument>,

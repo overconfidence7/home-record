@@ -6,11 +6,11 @@ import com.kurtz.homerecord.core.data.ConsumableEntity
 import com.kurtz.homerecord.core.data.ContactEntity
 import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.core.data.ItemEntity
-import com.kurtz.homerecord.core.data.RoomEntity
 import com.kurtz.homerecord.core.data.toConsumables
 import com.kurtz.homerecord.core.data.toContacts
 import com.kurtz.homerecord.core.data.toHomeDocuments
 import com.kurtz.homerecord.core.data.toItems
+import com.kurtz.homerecord.core.model.HouseRoom
 import com.kurtz.homerecord.core.model.SearchEngine
 import com.kurtz.homerecord.core.model.SearchKind
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
@@ -21,7 +21,7 @@ import com.kurtz.homerecord.housemodel.walls.WallStage
 import org.junit.Test
 
 class SearchIndexBuilderTest {
-    private val rooms = listOf(RoomEntity("r1", "f1", "Garage", createdAt = 0, updatedAt = 0))
+    private val rooms = listOf(HouseRoom("r1", "f1", "Garage"))
     private val items = listOf(
         ItemEntity(id = "i1", homeId = "h", roomId = "r1", category = "HVAC", subtype = "furnace", name = "Furnace", make = "Carrier", model = "59TP6A", serial = "1234A56789", createdAt = 0, updatedAt = 0),
         ItemEntity(id = "i2", homeId = "h", roomId = "pseudo:exterior", category = "HVAC", subtype = "furnace", name = "Condenser", createdAt = 0, updatedAt = 0),

@@ -1,7 +1,7 @@
 package com.kurtz.homerecord.housemodel.search
 
 import com.kurtz.homerecord.core.data.BreakerSearchRow
-import com.kurtz.homerecord.core.data.RoomEntity
+import com.kurtz.homerecord.core.model.HouseRoom
 import com.kurtz.homerecord.core.model.Consumable
 import com.kurtz.homerecord.core.model.Contact
 import com.kurtz.homerecord.core.model.HomeDocument
@@ -21,7 +21,7 @@ import com.kurtz.homerecord.housemodel.overlays.OverlayKind
 object SearchIndexBuilder {
     fun build(
         items: List<Item>,
-        rooms: List<RoomEntity>,
+        rooms: List<HouseRoom>,
         consumables: List<Consumable>,
         contacts: List<Contact>,
         documents: List<HomeDocument>,
