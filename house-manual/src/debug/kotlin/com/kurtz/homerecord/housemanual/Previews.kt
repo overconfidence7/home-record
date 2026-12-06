@@ -39,8 +39,6 @@ import com.kurtz.homerecord.housemodel.RoomChoice
 import com.kurtz.homerecord.housemodel.items.ItemDraft
 import com.kurtz.homerecord.core.model.WarrantyStatus
 import com.kurtz.homerecord.core.model.ItemCategory
-import com.kurtz.homerecord.core.data.ContactEntity
-import com.kurtz.homerecord.core.data.toContact
 import com.kurtz.homerecord.housemanual.contacts.ContactFormContent
 import com.kurtz.homerecord.housemanual.documents.DocumentFormContent
 import com.kurtz.homerecord.housemanual.documents.DocumentForm
@@ -812,7 +810,7 @@ fun ItemDetailRecallsPreview() = Frame {
 @Composable
 fun ItemDetailUpkeepPreview() = Frame {
     ItemDetailScreen(
-        ItemDetailUiState(loading = false, detail = furnaceDetail(), consumables = furnaceConsumables, service = furnaceService, contacts = sampleContacts.map { it.contact.toContact() },
+        ItemDetailUiState(loading = false, detail = furnaceDetail(), consumables = furnaceConsumables, service = furnaceService, contacts = sampleContacts.map { it.contact },
             documents = listOf(DocumentEntity(id = "d1", homeId = "h1", itemId = "i1", folder = "Appliances", name = "Furnace manual.pdf", path = "p1", mime = "application/pdf", size = 2_411_520, createdAt = 2, updatedAt = 2)),
         ),
         {},
@@ -835,7 +833,7 @@ fun ItemDetailServiceFormPreview() = Frame {
     FormScreenScaffold(stringResource(R.string.item_detail_service_add), "hm_item_detail_service_save", true, {}, {}) {
         com.kurtz.homerecord.housemanual.items.ServiceFormContent(
             com.kurtz.homerecord.housemodel.upkeep.ServiceDraft(date = "2026-03-14", contactId = "c1", description = "Annual tune-up and igniter check", cost = "149.00"),
-            sampleContacts.map { it.contact.toContact() }, false, {},
+            sampleContacts.map { it.contact }, false, {},
         )
     }
 }
@@ -853,11 +851,11 @@ fun ItemDetailConsumableDeletePreview() = Frame {
 
 private val sampleContacts = listOf(
     com.kurtz.homerecord.housemodel.upkeep.ContactRow(
-        ContactEntity(id = "c1", homeId = "h1", name = "Dale Harlan", company = "Harlan Heating", trade = "HVAC", phone = "555-0142", email = "dale@harlanheating.example", notes = "Annual tune-up in September.", createdAt = 1, updatedAt = 1),
+        com.kurtz.homerecord.core.model.Contact(id = "c1", homeId = "h1", name = "Dale Harlan", company = "Harlan Heating", trade = "HVAC", phone = "555-0142", email = "dale@harlanheating.example", notes = "Annual tune-up in September."),
         2, listOf("i1"), listOf("Basement furnace"),
     ),
     com.kurtz.homerecord.housemodel.upkeep.ContactRow(
-        ContactEntity(id = "c2", homeId = "h1", name = "Maria Soto", trade = "Plumber", phone = "555-0177", createdAt = 1, updatedAt = 1), 0, emptyList(), emptyList(),
+        com.kurtz.homerecord.core.model.Contact(id = "c2", homeId = "h1", name = "Maria Soto", trade = "Plumber", phone = "555-0177"), 0, emptyList(), emptyList(),
     ),
 )
 
@@ -2132,7 +2130,7 @@ fun ItemDetailViewOnlyPreview() = Frame {
     ItemDetailScreen(
         ItemDetailUiState(
             loading = false, viewOnly = true, detail = furnaceDetail(), consumables = furnaceConsumables, service = furnaceService,
-            contacts = sampleContacts.map { it.contact.toContact() }, reminders = furnaceReminders, today = reminderToday,
+            contacts = sampleContacts.map { it.contact }, reminders = furnaceReminders, today = reminderToday,
         ),
         {},
     )

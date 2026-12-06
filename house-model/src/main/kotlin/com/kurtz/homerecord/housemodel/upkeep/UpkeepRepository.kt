@@ -4,6 +4,8 @@ import com.kurtz.homerecord.core.units.Money
 import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.ConsumableEntity
 import com.kurtz.homerecord.core.data.ContactEntity
+import com.kurtz.homerecord.core.data.toContact
+import com.kurtz.homerecord.core.model.Contact
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.ServiceRecordEntity
 import com.kurtz.homerecord.core.model.ConsumableKind
@@ -64,7 +66,7 @@ data class ContactDraft(
 }
 
 /** A contact with the items it has serviced, for the Contacts screen (AC-C39). */
-data class ContactRow(val contact: ContactEntity, val serviceCount: Int, val itemIds: List<String>, val itemNames: List<String> = emptyList())
+data class ContactRow(val contact: Contact, val serviceCount: Int, val itemIds: List<String>, val itemNames: List<String> = emptyList())
 
 /** Consumables, service history and contacts. [onChange] feeds the sync outbox after every write. */
 class UpkeepRepository(
@@ -126,7 +128,7 @@ class UpkeepRepository(
             contacts.sortedBy { it.name.lowercase() }.map { c ->
                 val mine = records.filter { it.contactId == c.id && it.itemId in live }
                 val ids = mine.map { it.itemId }.distinct()
-                ContactRow(c, mine.size, ids, ids.mapNotNull { id -> items.firstOrNull { it.id == id }?.name })
+                ContactRow(c.toContact(), mine.size, ids, ids.mapNotNull { id -> items.firstOrNull { it.id == id }?.name })
             }
         }
 

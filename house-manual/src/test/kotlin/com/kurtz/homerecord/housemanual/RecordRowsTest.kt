@@ -6,7 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import com.google.common.truth.Truth.assertThat
-import com.kurtz.homerecord.core.data.ContactEntity
+import com.kurtz.homerecord.core.model.Contact
 import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
 import com.kurtz.homerecord.coreui.theme.Brand
@@ -35,8 +35,8 @@ class RecordRowsTest {
     @AcceptanceCriterion("AC-U3", "AC-C39")
     @Test fun contactRowEditsOnTapAndCallsFromItsButton() {
         val events = mutableListOf<ContactsEvent>()
-        val dale = ContactEntity(id = "c1", homeId = "h1", name = "Dale Harlan", company = "Harlan Heating", trade = "HVAC", phone = "555-0142", email = "dale@harlanheating.example", createdAt = 1, updatedAt = 1)
-        val maria = ContactEntity(id = "c2", homeId = "h1", name = "Maria Soto", trade = "Plumber", createdAt = 1, updatedAt = 1)
+        val dale = Contact(id = "c1", homeId = "h1", name = "Dale Harlan", company = "Harlan Heating", trade = "HVAC", phone = "555-0142", email = "dale@harlanheating.example")
+        val maria = Contact(id = "c2", homeId = "h1", name = "Maria Soto", trade = "Plumber")
         rule.setContent {
             HomeRecordTheme(Brand.HouseManual, dynamicColor = false) {
                 ContactsScreen(
