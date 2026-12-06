@@ -1,4 +1,4 @@
-package com.kurtz.homerecord.core.photo
+package com.kurtz.homerecord.fieldlog.capture
 
 import com.kurtz.homerecord.core.model.JobPhoto
 

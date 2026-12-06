@@ -1,8 +1,9 @@
-package com.kurtz.homerecord.core.photo
+package com.kurtz.homerecord.fieldlog.capture
 
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.PhotoEntity
 import com.kurtz.homerecord.core.data.toJobPhoto
+import com.kurtz.homerecord.core.photo.PhotoEdits
 import org.junit.Test
 
 class GhostPickerTest {

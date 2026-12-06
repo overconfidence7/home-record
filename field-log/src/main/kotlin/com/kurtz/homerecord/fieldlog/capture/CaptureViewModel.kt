@@ -7,7 +7,6 @@ import com.kurtz.homerecord.core.data.JobDao
 import com.kurtz.homerecord.core.data.RoomDao
 import com.kurtz.homerecord.core.location.LocationProvider
 import com.kurtz.homerecord.core.photo.CaptureTags
-import com.kurtz.homerecord.core.photo.GhostPicker
 import com.kurtz.homerecord.core.photo.JobNotes
 import com.kurtz.homerecord.core.photo.JobPhotos
 import com.kurtz.homerecord.core.photo.VoiceRecorder
