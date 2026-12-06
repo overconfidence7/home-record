@@ -15,7 +15,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.google.common.truth.Truth.assertThat
-import com.kurtz.homerecord.core.data.DocumentEntity
+import com.kurtz.homerecord.core.model.HomeDocument
 import com.kurtz.homerecord.core.model.PlateField
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
 import com.kurtz.homerecord.coreui.theme.Brand
@@ -70,4 +70,4 @@ class ItemSheetsTest {
 }
 
 private fun doc(id: String, name: String) =
-    DocumentEntity(id = id, homeId = "h1", name = name, path = "/media/$id.pdf", mime = "application/pdf", createdAt = 0, updatedAt = 0)
+    HomeDocument(id = id, homeId = "h1", name = name, mime = "application/pdf")

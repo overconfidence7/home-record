@@ -2,7 +2,7 @@ package com.kurtz.homerecord.housemanual.items
 
 import com.kurtz.homerecord.core.lookup.RecallInfo
 import com.kurtz.homerecord.core.warranty.WarrantyTerms
-import com.kurtz.homerecord.core.data.DocumentEntity
+import com.kurtz.homerecord.core.model.HomeDocument
 import com.kurtz.homerecord.core.model.Consumable
 import com.kurtz.homerecord.core.model.Contact
 import com.kurtz.homerecord.core.model.ServiceRecord
@@ -28,9 +28,9 @@ data class ItemDetailUiState(
     /** The home's contacts, for the service form picker (AC-C39). */
     val contacts: List<Contact> = emptyList(),
     /** Documents attached to this item, newest first (AC-C37). */
-    val documents: List<DocumentEntity> = emptyList(),
+    val documents: List<HomeDocument> = emptyList(),
     /** The home's other documents that can be attached to this item (AC-C37). */
-    val attachable: List<DocumentEntity> = emptyList(),
+    val attachable: List<HomeDocument> = emptyList(),
     val showAttach: Boolean = false,
     /** Set when a picked or scanned file was not a PDF or photo. */
     val documentNotice: Boolean = false,

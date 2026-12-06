@@ -12,7 +12,7 @@ import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.ConsumableEntity
 import com.kurtz.homerecord.core.data.toConsumable
 import com.kurtz.homerecord.core.data.toServiceRecord
-import com.kurtz.homerecord.core.data.DocumentEntity
+import com.kurtz.homerecord.core.model.HomeDocument
 import com.kurtz.homerecord.core.data.ServiceRecordEntity
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
 import com.kurtz.homerecord.coreui.theme.Brand
@@ -62,7 +62,7 @@ class ItemSectionRowsTest {
     @AcceptanceCriterion("AC-U3", "AC-C37")
     @Test fun documentRowOpensTheViewer() {
         val events = mutableListOf<ItemDetailEvent>()
-        val manual = DocumentEntity(id = "d1", homeId = "h1", folder = "Appliances", name = "Furnace manual.pdf", path = "p1", mime = "application/pdf", size = 2_411_520, createdAt = 1, updatedAt = 1)
+        val manual = HomeDocument(id = "d1", homeId = "h1", folder = "Appliances", name = "Furnace manual.pdf", mime = "application/pdf", size = 2_411_520, createdAt = 1)
         rule.setContent {
             HomeRecordTheme(Brand.HouseManual, dynamicColor = false) { DocumentsSection(ItemDetailUiState(loading = false, documents = listOf(manual))) { events += it } }
         }

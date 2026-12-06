@@ -309,7 +309,7 @@ fun DocumentsSection(state: ItemDetailUiState, onEvent: (ItemDetailEvent) -> Uni
         state.documents.forEach { doc ->
             RecordListItem(
                 headline = doc.name,
-                leading = { Icon(if (doc.mime == "application/pdf") Icons.Rounded.PictureAsPdf else Icons.Rounded.Image, contentDescription = null) },
+                leading = { Icon(if (doc.isPdf) Icons.Rounded.PictureAsPdf else Icons.Rounded.Image, contentDescription = null) },
                 onClick = { onEvent(ItemDetailEvent.OpenDocument(doc.id)) },
                 modifier = Modifier.testTag("hm_item_detail_document_row"),
             )
