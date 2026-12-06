@@ -12,6 +12,7 @@ import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.data.ClientEntity
 import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.data.CompanyEntity
+import com.kurtz.homerecord.core.data.toCompany
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.log.DailyLog
@@ -45,7 +46,7 @@ class LogPdfTest {
     private val company = CompanyEntity(
         id = "c1", name = "Ortiz Electric", phone = "(610) 555-0142", email = "office@ortizelectric.com", logoPath = "/files/media/logo.png",
         createdAt = 1, updatedAt = 1,
-    )
+    ).toCompany()
     private val job = JobEntity(id = "j1", companyId = "c1", name = "Hale kitchen", address = "14 Maple Ave, Wayne, PA", createdAt = 1, updatedAt = 1).toJob()
     private val client = ClientEntity(id = "cl1", companyId = "c1", name = "Dana Hale", email = "dana@halehome.com", createdAt = 1, updatedAt = 1).toClient()
     private val sections = DailyLogSections(
@@ -62,7 +63,7 @@ class LogPdfTest {
     )
     private val log = DailyLog("l1", "j1", LocalDate.of(2026, 10, 30), sections, "DRAFT", null, 1)
 
-    private fun build(c: CompanyEntity? = company, s: DailyLogSections = sections) = LogPdfContentBuilder.build(
+    private fun build(c: com.kurtz.homerecord.core.model.Company? = company, s: DailyLogSections = sections) = LogPdfContentBuilder.build(
         res, c, job, client, log.copy(sections = s), mapOf("ph1" to "/m/ph1.jpg", "ph2" to "", "ph3" to "/m/ph3.jpg"), logoExists = { true },
     )
 

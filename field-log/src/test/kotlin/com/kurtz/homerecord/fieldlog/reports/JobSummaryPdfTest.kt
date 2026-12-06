@@ -6,6 +6,7 @@ import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.ClientEntity
 import com.kurtz.homerecord.core.data.toClient
 import com.kurtz.homerecord.core.data.CompanyEntity
+import com.kurtz.homerecord.core.data.toCompany
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.log.LogPdfLayout
@@ -28,7 +29,7 @@ import org.robolectric.annotation.GraphicsMode
 class JobSummaryPdfTest {
     private val res = ApplicationProvider.getApplicationContext<Context>().resources
     private val h = 3_600_000L
-    private val company = CompanyEntity(id = "c1", name = "Ortiz Electric", phone = "(610) 555-0142", createdAt = 1, updatedAt = 1)
+    private val company = CompanyEntity(id = "c1", name = "Ortiz Electric", phone = "(610) 555-0142", createdAt = 1, updatedAt = 1).toCompany()
     private val job = JobEntity(id = "j1", companyId = "c1", name = "Hale kitchen", address = "14 Maple Ave, Wayne, PA", budgetHours = 40, createdAt = 1, updatedAt = 1).toJob()
     private val client = ClientEntity(id = "k1", companyId = "c1", name = "Dana Hale", createdAt = 1, updatedAt = 1).toClient()
     private val today = LocalDate.of(2026, 11, 4)

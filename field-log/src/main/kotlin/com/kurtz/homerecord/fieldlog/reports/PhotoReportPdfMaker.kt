@@ -5,7 +5,8 @@ import android.content.res.Resources
 import com.kurtz.homerecord.core.company.CompanyMembership
 import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.toClient
-import com.kurtz.homerecord.core.data.CompanyEntity
+import com.kurtz.homerecord.core.data.toCompany
+import com.kurtz.homerecord.core.model.Company
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.model.Job
@@ -68,7 +69,7 @@ class PhotoReportPdfMaker(
         val rooms = photos.mapNotNull { it.roomId }.distinct().mapNotNull { id -> db.roomDao().get(id)?.let { id to it.name } }.toMap()
         val picked = PhotoReportPicker.pick(photos.map { it.toReportPhoto() }, jobId, from, to, zone(), rooms) { File(it).exists() }
         if (picked.photos.isEmpty()) return@withContext Made.NoneHere
-        val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId), membership())
+        val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId)?.toCompany(), membership())
         val client = job.clientId?.let { db.clientDao().get(it) }?.toClient()
         val res = context.resources
         val content = PhotoReportPdfContent.build(res, company, job.toJob(), client, picked, from, to, zone())
@@ -97,7 +98,7 @@ class PhotoReportPdfMaker(
 object PhotoReportPdfContent {
     fun build(
         res: Resources,
-        company: CompanyEntity?,
+        company: Company?,
         job: Job,
         client: Client?,
         picked: PhotoReportPicker.Result,

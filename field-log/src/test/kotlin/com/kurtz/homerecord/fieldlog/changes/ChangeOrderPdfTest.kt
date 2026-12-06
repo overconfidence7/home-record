@@ -11,6 +11,7 @@ import com.kurtz.homerecord.core.changeorder.ChangeOrderDraft
 import com.kurtz.homerecord.core.changeorder.ChangeOrderPdfLayout
 import com.kurtz.homerecord.core.changeorder.JobChangeOrders
 import com.kurtz.homerecord.core.data.CompanyEntity
+import com.kurtz.homerecord.core.data.toCompany
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.toJob
@@ -40,7 +41,7 @@ class ChangeOrderPdfTest {
     private val company = CompanyEntity(
         id = "c1", name = "Ortiz Electric", phone = "(610) 555-0142", email = "office@ortizelectric.com", logoPath = "/files/media/logo.png",
         createdAt = 1, updatedAt = 1,
-    )
+    ).toCompany()
     private val jobRow = JobEntity(id = "j1", companyId = "c1", name = "Hale kitchen", address = "14 Maple Ave, Wayne, PA", createdAt = 1, updatedAt = 1)
     private val job = jobRow.toJob()
 

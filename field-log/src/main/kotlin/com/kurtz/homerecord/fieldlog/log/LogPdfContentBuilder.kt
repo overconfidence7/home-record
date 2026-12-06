@@ -2,7 +2,7 @@ package com.kurtz.homerecord.fieldlog.log
 
 import android.content.res.Resources
 import com.kurtz.homerecord.core.model.Client
-import com.kurtz.homerecord.core.data.CompanyEntity
+import com.kurtz.homerecord.core.model.Company
 import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.log.DailyLog
 import com.kurtz.homerecord.core.log.LogPdfContent
@@ -22,7 +22,7 @@ import java.util.Locale
 object LogPdfContentBuilder {
     fun build(
         res: Resources,
-        company: CompanyEntity?,
+        company: Company?,
         job: Job,
         client: Client?,
         log: DailyLog,

@@ -5,7 +5,8 @@ import android.content.res.Resources
 import com.kurtz.homerecord.core.company.CompanyMembership
 import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.toClient
-import com.kurtz.homerecord.core.data.CompanyEntity
+import com.kurtz.homerecord.core.data.toCompany
+import com.kurtz.homerecord.core.model.Company
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.model.Job
@@ -57,7 +58,7 @@ class JobSummaryPdfMaker(
         val tasks = db.taskDao().observeFor(jobId).first().map { it.done }
         val at = now()
         val summary = JobSummaryReport.build(jobId, job.budgetHours, punches, orders, tasks, delays(jobId).first(), zone(), at)
-        val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId), membership())
+        val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId)?.toCompany(), membership())
         val client = job.clientId?.let { db.clientDao().get(it) }?.toClient()
         val res = context.resources
         val content = JobSummaryPdfContent.build(res, company, job.toJob(), client, summary, Instant.ofEpochMilli(at).atZone(zone()).toLocalDate())
@@ -91,7 +92,7 @@ class JobSummaryPdfMaker(
 object JobSummaryPdfContent {
     fun build(
         res: Resources,
-        company: CompanyEntity?,
+        company: Company?,
         job: Job,
         client: Client?,
         s: JobSummaryTotals,

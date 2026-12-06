@@ -1,6 +1,7 @@
 package com.kurtz.homerecord.fieldlog.log
 
 import android.content.Context
+import com.kurtz.homerecord.core.data.toCompany
 import com.kurtz.homerecord.core.company.CompanyMembership
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.toClient
@@ -32,7 +33,7 @@ class LogPdfMaker(
 
     suspend fun make(log: DailyLog): LogPdfFile? = withContext(Dispatchers.IO) {
         val job = db.jobDao().get(log.jobId) ?: return@withContext null
-        val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId), membership())
+        val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId)?.toCompany(), membership())
         val client = job.clientId?.let { db.clientDao().get(it) }?.toClient()
         // the full photo when it is on this phone, else its thumbnail; neither means it is still on another phone
         val photos = db.photoDao().observeForJob(job.id).first().associate { p ->

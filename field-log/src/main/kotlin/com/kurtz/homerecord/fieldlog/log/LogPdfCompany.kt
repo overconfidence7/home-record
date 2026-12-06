@@ -1,7 +1,7 @@
 package com.kurtz.homerecord.fieldlog.log
 
 import com.kurtz.homerecord.core.company.CompanyMembership
-import com.kurtz.homerecord.core.data.CompanyEntity
+import com.kurtz.homerecord.core.model.Company
 
 /**
  * Who heads a daily log PDF (AC-F33). The company profile lives on the server, so the local company row may not exist
@@ -10,10 +10,10 @@ import com.kurtz.homerecord.core.data.CompanyEntity
  * rest, and only when it is the job's company.
  */
 object LogPdfCompany {
-    fun of(jobCompanyId: String, local: CompanyEntity?, membership: CompanyMembership?): CompanyEntity? {
+    fun of(jobCompanyId: String, local: Company?, membership: CompanyMembership?): Company? {
         val m = membership?.takeIf { it.companyId == jobCompanyId } ?: return local
         fun String?.orFrom(other: String?) = this?.takeIf { it.isNotBlank() } ?: other?.takeIf { it.isNotBlank() }
-        val base = local ?: CompanyEntity(id = jobCompanyId, name = "", createdAt = 0, updatedAt = 0)
+        val base = local ?: Company(id = jobCompanyId, name = "")
         return base.copy(
             name = base.name.orFrom(m.companyName).orEmpty(),
             phone = base.phone.orFrom(m.phone),

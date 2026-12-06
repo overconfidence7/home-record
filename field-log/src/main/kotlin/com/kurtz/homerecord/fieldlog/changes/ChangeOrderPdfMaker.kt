@@ -7,7 +7,8 @@ import com.kurtz.homerecord.core.changeorder.ChangeOrderPdfLayout
 import com.kurtz.homerecord.core.changeorder.ChangeOrderPdfRow
 import com.kurtz.homerecord.core.changeorder.toModel
 import com.kurtz.homerecord.core.company.CompanyMembership
-import com.kurtz.homerecord.core.data.CompanyEntity
+import com.kurtz.homerecord.core.data.toCompany
+import com.kurtz.homerecord.core.model.Company
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.model.Job
@@ -62,7 +63,7 @@ class ChangeOrderPdfMaker(
         val stored = db.changeOrderDao().get(changeOrderId)?.toModel() ?: return@withContext null
         val order = if (stored.status == ChangeOrderStatus.SIGNED) stored.copy(signaturePath = signatureImage(changeOrderId) ?: stored.signaturePath) else stored
         val job = db.jobDao().get(order.jobId) ?: return@withContext null
-        val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId), membership())
+        val company = LogPdfCompany.of(job.companyId, db.companyDao().get(job.companyId)?.toCompany(), membership())
         // the full photo when it is on this phone, else its thumbnail; neither means it is still on another phone
         val photos = order.photoIds.mapNotNull { id ->
             db.photoDao().get(id)?.let { p -> p.path.takeIf { it.isNotBlank() && File(it).exists() } ?: p.thumbPath?.takeIf { File(it).exists() } }
@@ -95,7 +96,7 @@ class ChangeOrderPdfMaker(
 object ChangeOrderPdfContentBuilder {
     fun build(
         res: Resources,
-        company: CompanyEntity?,
+        company: Company?,
         job: Job,
         order: JobChangeOrder,
         photoPaths: List<String>,
