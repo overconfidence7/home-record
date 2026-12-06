@@ -2,9 +2,8 @@ package com.kurtz.homerecord.fieldlog.jobs
 
 import com.kurtz.homerecord.core.model.ScheduleEntry
 import com.kurtz.homerecord.core.model.Client
-import com.kurtz.homerecord.core.data.JobCrewEntity
 import com.kurtz.homerecord.core.model.Member
-import com.kurtz.homerecord.core.data.TaskEntity
+import com.kurtz.homerecord.core.model.JobTask
 import com.kurtz.homerecord.core.model.JobOrdering
 import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.JobSummary
@@ -16,10 +15,11 @@ object JobOverviewMapper {
     fun build(
         job: Job,
         client: Client?,
-        crew: List<JobCrewEntity>,
+        /** Who is on the job's crew, by member id; a removed member drops out through [members]. */
+        crewMemberIds: List<String>,
         members: List<Member>,
         assignments: List<ScheduleEntry>,
-        tasks: List<TaskEntity>,
+        tasks: List<JobTask>,
         workedMillis: Long,
         photoCount: Int,
         today: String,
@@ -45,7 +45,7 @@ object JobOverviewMapper {
             // the same tasks the Tasks tab shows this person: Crew and Sub see only their own (R09, AC-F7)
             openTasks = tasks.count { !it.done && (canManageTasks || (me != null && it.assigneeId == me)) },
             nextDay = JobOrdering.nextDay(summary, today),
-            crew = crew.mapNotNull { names[it.memberId] }.distinct().sorted(),
+            crew = crewMemberIds.mapNotNull { names[it] }.distinct().sorted(),
             today = today,
             homeId = job.homeId,
         )
