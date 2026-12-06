@@ -1,12 +1,12 @@
 package com.kurtz.homerecord.housemodel.search
 
 import com.kurtz.homerecord.core.data.BreakerSearchRow
-import com.kurtz.homerecord.core.data.ConsumableEntity
-import com.kurtz.homerecord.core.data.ContactEntity
-import com.kurtz.homerecord.core.data.DocumentEntity
-import com.kurtz.homerecord.core.data.ItemEntity
 import com.kurtz.homerecord.core.data.OverlayEntity
 import com.kurtz.homerecord.core.data.RoomEntity
+import com.kurtz.homerecord.core.model.Consumable
+import com.kurtz.homerecord.core.model.Contact
+import com.kurtz.homerecord.core.model.HomeDocument
+import com.kurtz.homerecord.core.model.Item
 import com.kurtz.homerecord.core.model.SearchDocument
 import com.kurtz.homerecord.core.model.SearchKind
 import com.kurtz.homerecord.housemodel.overlays.OverlayKind
@@ -20,11 +20,11 @@ import com.kurtz.homerecord.housemodel.overlays.OverlayKind
  */
 object SearchIndexBuilder {
     fun build(
-        items: List<ItemEntity>,
+        items: List<Item>,
         rooms: List<RoomEntity>,
-        consumables: List<ConsumableEntity>,
-        contacts: List<ContactEntity>,
-        documents: List<DocumentEntity>,
+        consumables: List<Consumable>,
+        contacts: List<Contact>,
+        documents: List<HomeDocument>,
         pseudoNames: Map<String, String>,
         overlays: List<OverlayEntity> = emptyList(),
         overlayKindName: (OverlayKind) -> String = { it.wire },
@@ -37,7 +37,7 @@ object SearchIndexBuilder {
         val itemDocs = items.map { i ->
             val room = i.roomId?.let { roomNames[it] ?: pseudoNames[it] }
             val subtype = subtypeName(i.subtype)
-            val specs = specsByItem[i.id].orEmpty().flatMap { listOf(it.spec, it.kind) }
+            val specs = specsByItem[i.id].orEmpty().flatMap { listOf(it.spec, it.kind.name) }
             SearchDocument(
                 SearchKind.ITEM, i.id, i.name,
                 subtitle = listOfNotNull(i.make, i.model).joinToString(" ").ifEmpty { room },

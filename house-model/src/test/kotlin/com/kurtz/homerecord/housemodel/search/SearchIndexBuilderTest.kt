@@ -8,6 +8,10 @@ import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.core.data.ItemEntity
 import com.kurtz.homerecord.core.data.OverlayEntity
 import com.kurtz.homerecord.core.data.RoomEntity
+import com.kurtz.homerecord.core.data.toConsumables
+import com.kurtz.homerecord.core.data.toContacts
+import com.kurtz.homerecord.core.data.toHomeDocuments
+import com.kurtz.homerecord.core.data.toItems
 import com.kurtz.homerecord.core.model.SearchEngine
 import com.kurtz.homerecord.core.model.SearchKind
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
@@ -19,7 +23,7 @@ class SearchIndexBuilderTest {
         ItemEntity(id = "i1", homeId = "h", roomId = "r1", category = "HVAC", subtype = "furnace", name = "Furnace", make = "Carrier", model = "59TP6A", serial = "1234A56789", createdAt = 0, updatedAt = 0),
         ItemEntity(id = "i2", homeId = "h", roomId = "pseudo:exterior", category = "HVAC", subtype = "furnace", name = "Condenser", createdAt = 0, updatedAt = 0),
     )
-    private val consumables = listOf(ConsumableEntity("c1", "i1", "Filter", "16x25x1 MERV 11", createdAt = 0, updatedAt = 0))
+    private val consumables = listOf(ConsumableEntity("c1", "i1", "FILTER", "16x25x1 MERV 11", createdAt = 0, updatedAt = 0))
     private val contacts = listOf(ContactEntity("k1", "h", "Maria Soto", trade = "Plumber", createdAt = 0, updatedAt = 0))
     private val documents = listOf(DocumentEntity("d1", "h", name = "Furnace manual", path = "p", mime = "application/pdf", createdAt = 0, updatedAt = 0))
     private val overlays = listOf(
@@ -29,7 +33,7 @@ class SearchIndexBuilderTest {
     )
     private val kindNames = mapOf("water_cold" to "Cold water", "outlet" to "Outlet", "drain" to "Drain")
     private val index = SearchIndexBuilder.build(
-        items, rooms, consumables, contacts, documents, mapOf("pseudo:exterior" to "Exterior"),
+        items.toItems(), rooms, consumables.toConsumables(), contacts.toContacts(), documents.toHomeDocuments(), mapOf("pseudo:exterior" to "Exterior"),
         overlays = overlays, overlayKindName = { kindNames.getValue(it.wire) },
     ) { if (it == "furnace") "Gas furnace" else null }
 
@@ -45,6 +49,7 @@ class SearchIndexBuilderTest {
     fun findsAnItemByModelNumberAndByConsumableSpec() {
         assertThat(ids("59TP6A")).containsExactly(SearchKind.ITEM to "i1")
         assertThat(ids("16x25x1")).containsExactly(SearchKind.ITEM to "i1")
+        assertThat(ids("filter")).containsExactly(SearchKind.ITEM to "i1")
     }
 
     @Test @AcceptanceCriterion("AC-H3")
@@ -94,7 +99,7 @@ class SearchIndexBuilderTest {
             BreakerSearchRow("b3", "[3]", null, "", "sub-item", "Garage sub-panel"),
         )
         val withBreakers = SearchIndexBuilder.build(
-            items, rooms, consumables, contacts, documents, emptyMap(), breakers = breakers, breakerName = { "Breaker $it" },
+            items.toItems(), rooms, consumables.toConsumables(), contacts.toContacts(), documents.toHomeDocuments(), emptyMap(), breakers = breakers, breakerName = { "Breaker $it" },
         ) { null }
         fun hits(q: String) = SearchEngine.search(withBreakers, q).map { it.document }.filter { it.kind == SearchKind.BREAKER }
 
