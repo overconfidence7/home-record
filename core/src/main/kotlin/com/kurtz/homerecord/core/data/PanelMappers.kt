@@ -1,6 +1,7 @@
 package com.kurtz.homerecord.core.data
 
 import com.kurtz.homerecord.core.model.Breaker
+import com.kurtz.homerecord.core.model.BreakerLink
 import com.kurtz.homerecord.core.model.BreakerType
 import com.kurtz.homerecord.core.model.LinkConfidence
 import com.kurtz.homerecord.core.model.Panel
@@ -15,6 +16,9 @@ fun BreakerEntity.toBreaker(): Breaker = Breaker(
     id = id, panelId = panelId, slots = decodeSlots(slotsJson), poles = poles, amps = amps,
     type = BreakerType.of(type), label = label, confidence = LinkConfidence.of(confidence), createdAt = createdAt,
 )
+
+fun BreakerLinkEntity.toBreakerLink(): BreakerLink =
+    BreakerLink(id, breakerId, roomId, itemId, endpointLabel, LinkConfidence.of(confidence))
 
 fun encodeSlots(slots: List<Int>): String = slotsJson.encodeToString(slots.sorted())
 

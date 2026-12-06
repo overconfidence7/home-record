@@ -8,8 +8,10 @@ import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.PanelEntity
 import com.kurtz.homerecord.core.data.encodeSlots
 import com.kurtz.homerecord.core.data.toBreaker
+import com.kurtz.homerecord.core.data.toBreakerLink
 import com.kurtz.homerecord.core.data.toPanel
 import com.kurtz.homerecord.core.model.Breaker
+import com.kurtz.homerecord.core.model.BreakerLink
 import com.kurtz.homerecord.core.model.BreakerType
 import com.kurtz.homerecord.core.model.LinkConfidence
 import com.kurtz.homerecord.core.model.Panel
@@ -77,7 +79,7 @@ data class PanelState(
     val panel: Panel,
     val breakers: List<Breaker>,
     val grid: PanelGrid,
-    val links: Map<String, List<BreakerLinkEntity>>,
+    val links: Map<String, List<BreakerLink>>,
 ) {
     fun breaker(id: String): Breaker? = breakers.firstOrNull { it.id == id }
 }
@@ -118,7 +120,7 @@ class PanelRepository(
         val panel = row.toPanel()
         combine(db.breakerDao().observeFor(row.id), db.breakerLinkDao().observeForPanel(row.id)) { breakerRows, links ->
             val breakers = breakerRows.map { it.toBreaker() }.sortedWith(compareBy<Breaker> { it.number }.thenBy { it.createdAt })
-            PanelState(panel, breakers, SlotOccupancy.grid(panel.layout, panel.slotCount, breakers), links.groupBy { it.breakerId })
+            PanelState(panel, breakers, SlotOccupancy.grid(panel.layout, panel.slotCount, breakers), links.map { it.toBreakerLink() }.groupBy { it.breakerId })
         }
     }
 

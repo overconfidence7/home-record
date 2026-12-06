@@ -58,6 +58,19 @@ data class Breaker(
     val number: Int get() = slots.minOrNull() ?: 0
 }
 
+/** What one breaker feeds: a room or an item (one of the two), with how sure the mapping is (AC-C41, AC-C42). */
+data class BreakerLink(
+    val id: String,
+    val breakerId: String,
+    val roomId: String?,
+    val itemId: String?,
+    val endpointLabel: String?,
+    val confidence: LinkConfidence,
+) {
+    /** The room or item this link points at. */
+    val targetId: String? get() = roomId ?: itemId
+}
+
 /**
  * One cell of the panel grid. [rowSpan] is 2 for a two-pole breaker on a two-column panel (one tall cell over both
  * slots); [breakerIds] is empty for an open slot, one id for a breaker and two ids (top half first) for a tandem.

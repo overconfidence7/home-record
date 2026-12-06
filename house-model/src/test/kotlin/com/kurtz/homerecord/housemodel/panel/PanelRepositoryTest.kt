@@ -98,7 +98,7 @@ class PanelRepositoryTest {
         var links = checkNotNull(repo.observe("panel-item").first()).links.getValue(id)
         assertThat(links.mapNotNull { it.roomId }).containsExactly("kitchen")
         assertThat(links.mapNotNull { it.itemId }).containsExactly("fridge", "dishwasher")
-        assertThat(links.map { it.confidence }.toSet()).containsExactly("LIKELY")
+        assertThat(links.map { it.confidence }.toSet()).containsExactly(com.kurtz.homerecord.core.model.LinkConfidence.LIKELY)
 
         val draft = checkNotNull(repo.draftFor(id))
         assertThat(draft.type).isEqualTo(BreakerType.GFCI)
@@ -197,12 +197,12 @@ class PanelRepositoryTest {
         val state = checkNotNull(repo.observe("panel-item").first())
         val links = state.links.getValue(id)
         assertThat(links).hasSize(2)
-        assertThat(links.map { it.confidence }.toSet()).containsExactly("CONFIRMED")
+        assertThat(links.map { it.confidence }.toSet()).containsExactly(com.kurtz.homerecord.core.model.LinkConfidence.CONFIRMED)
         assertThat(links.map { it.endpointLabel }.toSet()).containsExactly("Outlet left of sink")
         assertThat(state.breaker(id)?.confidence).isEqualTo(com.kurtz.homerecord.core.model.LinkConfidence.CONFIRMED)
 
         // Saving the breaker form afterwards keeps the confirmed links as they are.
         repo.saveBreaker(panel, checkNotNull(repo.draftFor(id)))
-        assertThat(checkNotNull(repo.observe("panel-item").first()).links.getValue(id).map { it.confidence }.toSet()).containsExactly("CONFIRMED")
+        assertThat(checkNotNull(repo.observe("panel-item").first()).links.getValue(id).map { it.confidence }.toSet()).containsExactly(com.kurtz.homerecord.core.model.LinkConfidence.CONFIRMED)
     }
 }

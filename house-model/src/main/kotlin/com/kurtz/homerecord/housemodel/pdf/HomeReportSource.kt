@@ -55,7 +55,7 @@ class HomeReportSource(
         val header = PanelLegendPdfWriter(legendWords)
         val panelPages = rows.filter { isPanelSubtype(it.subtypeId) }.sortedBy { it.createdAt }.mapNotNull { row ->
             val p = panels.observe(row.id).first() ?: return@mapNotNull null
-            val feeds = p.links.mapValues { (_, links) -> links.mapNotNull { l -> (l.roomId ?: l.itemId)?.let(names::get) }.distinct() }
+            val feeds = p.links.mapValues { (_, links) -> links.mapNotNull { l -> l.targetId?.let(names::get) }.distinct() }
             ReportPanel(row.name, header.headerLine(p.panel), PanelLegend.columns(p.panel.layout), PanelLegend.rows(p.panel, p.breakers, feeds, legendWords))
         }
         return HomeReportData(

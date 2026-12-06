@@ -181,7 +181,7 @@ class PanelViewModel(
             val uri = if (p == null) null else {
                 val c = choices.first()
                 val names = (c.rooms + c.items).associate { it.id to it.name }
-                val feeds = p.links.mapValues { (_, links) -> links.mapNotNull { l -> (l.roomId ?: l.itemId)?.let(names::get) }.distinct() }
+                val feeds = p.links.mapValues { (_, links) -> links.mapNotNull { l -> l.targetId?.let(names::get) }.distinct() }
                 legendExporter.export(itemName.first().orEmpty(), p.panel, p.breakers, feeds)
             }
             legend.value = LegendUi(uri = uri, failed = uri == null)
