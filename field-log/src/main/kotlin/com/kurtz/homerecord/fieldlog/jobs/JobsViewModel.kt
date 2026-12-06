@@ -1,6 +1,7 @@
 package com.kurtz.homerecord.fieldlog.jobs
 
 import androidx.lifecycle.SavedStateHandle
+import com.kurtz.homerecord.core.data.toScheduleEntries
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.company.RoleGates
@@ -42,7 +43,7 @@ class JobsViewModel(
     val state: StateFlow<JobsUiState> = load.wrap(JobsUiState(loading = false, loadFailed = true, canAddJob = false)) { combine(
         combine(jobs.observeFor(companyId).map { it.toJobs() }, gates) { j, g -> j to g },
         clients.observeFor(companyId).map { it.toClients() },
-        assignments.observeForCompany(companyId),
+        assignments.observeForCompany(companyId).map { it.toScheduleEntries() },
         query,
         showArchived,
     ) { (j, g), c, a, q, arch ->

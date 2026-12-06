@@ -1,7 +1,8 @@
 package com.kurtz.homerecord.fieldlog.jobs
 
 import com.google.common.truth.Truth.assertThat
-import com.kurtz.homerecord.core.data.AssignmentEntity
+import com.kurtz.homerecord.core.model.ScheduleEntry
+import java.time.LocalDate
 import com.kurtz.homerecord.core.data.ClientEntity
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.toJob
@@ -13,7 +14,7 @@ class JobListMapperTest {
     private fun job(id: String, name: String, status: String = "ACTIVE", clientId: String? = null, address: String? = null, start: String? = null) =
         JobEntity(id, "c1", clientId = clientId, name = name, address = address, status = status, startDate = start, createdAt = 1, updatedAt = 1).toJob()
     private val clients = listOf(ClientEntity("k1", "c1", "Rivera family", createdAt = 1, updatedAt = 1).toClient())
-    private fun day(job: String, date: String) = AssignmentEntity("a-$job-$date", job, "m1", date, 1, 1)
+    private fun day(job: String, date: String) = ScheduleEntry("a-$job-$date", job, "m1", LocalDate.parse(date))
 
     private val jobs = listOf(
         job("j1", "Panel upgrade", clientId = "k1", address = "418 Maple St"),

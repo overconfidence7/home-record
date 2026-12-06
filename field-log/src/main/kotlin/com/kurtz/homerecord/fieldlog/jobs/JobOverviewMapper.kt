@@ -1,6 +1,6 @@
 package com.kurtz.homerecord.fieldlog.jobs
 
-import com.kurtz.homerecord.core.data.AssignmentEntity
+import com.kurtz.homerecord.core.model.ScheduleEntry
 import com.kurtz.homerecord.core.model.Client
 import com.kurtz.homerecord.core.data.JobCrewEntity
 import com.kurtz.homerecord.core.model.Member
@@ -18,7 +18,7 @@ object JobOverviewMapper {
         client: Client?,
         crew: List<JobCrewEntity>,
         members: List<Member>,
-        assignments: List<AssignmentEntity>,
+        assignments: List<ScheduleEntry>,
         tasks: List<TaskEntity>,
         workedMillis: Long,
         photoCount: Int,
@@ -27,7 +27,7 @@ object JobOverviewMapper {
         me: String? = null,
     ): JobOverviewUiState {
         val status = job.effectiveStatus(today)
-        val summary = JobSummary(job.id, job.name, status, job.startDate, job.endDate, assignments.map { it.date })
+        val summary = JobSummary(job.id, job.name, status, job.startDate, job.endDate, assignments.map { it.date.toString() })
         val names = members.associate { it.id to it.name }
         return JobOverviewUiState(
             loading = false,

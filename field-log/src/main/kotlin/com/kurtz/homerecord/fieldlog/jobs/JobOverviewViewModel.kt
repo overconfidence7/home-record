@@ -1,6 +1,7 @@
 package com.kurtz.homerecord.fieldlog.jobs
 
 import androidx.lifecycle.ViewModel
+import com.kurtz.homerecord.core.data.toScheduleEntries
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.data.AssignmentDao
 import com.kurtz.homerecord.core.data.ClientDao
@@ -63,7 +64,7 @@ class JobOverviewViewModel(
             val client = clients.observeFor(companyId).map { l -> l.firstOrNull { it.id == j.clientId }?.toClient() }
             combine(
                 combine(client, crew.observeFor(jobId), members.observeFor(companyId).map { it.toMembers() }) { c, cr, m -> Triple(c, cr, m) },
-                combine(assignments.observeFor(jobId), tasks.observeFor(jobId)) { a, t -> a to t },
+                combine(assignments.observeFor(jobId).map { it.toScheduleEntries() }, tasks.observeFor(jobId)) { a, t -> a to t },
                 combine(punches.observeFor(companyId), photos.observeCountForJob(jobId)) { p, n -> p to n },
                 gates,
             ) { (c, cr, m), (a, t), (p, n), g ->

@@ -1,7 +1,8 @@
 package com.kurtz.homerecord.fieldlog.jobs
 
 import com.kurtz.homerecord.core.data.toMember
-import com.kurtz.homerecord.core.data.AssignmentEntity
+import com.kurtz.homerecord.core.model.ScheduleEntry
+import java.time.LocalDate
 import com.kurtz.homerecord.core.data.ClientEntity
 import com.kurtz.homerecord.core.data.JobCrewEntity
 import com.kurtz.homerecord.core.data.JobEntity
@@ -18,7 +19,7 @@ class JobOverviewMapperTest {
     private fun task(id: String, done: Boolean) = TaskEntity(id = id, jobId = "j1", title = id, done = done, createdAt = 1, updatedAt = 1)
     private fun member(id: String, name: String) = MemberEntity(id = id, companyId = "c", name = name, createdAt = 1, updatedAt = 1).toMember()
 
-    private fun build(assignments: List<AssignmentEntity> = emptyList(), worked: Long = 0) = JobOverviewMapper.build(
+    private fun build(assignments: List<ScheduleEntry> = emptyList(), worked: Long = 0) = JobOverviewMapper.build(
         job, ClientEntity(id = "cl", companyId = "c", name = "Rivera", createdAt = 1, updatedAt = 1).toClient(),
         listOf(JobCrewEntity("x1", "j1", "m2", 1, 1), JobCrewEntity("x2", "j1", "m1", 1, 1), JobCrewEntity("x3", "j1", "gone", 1, 1)),
         listOf(member("m1", "Dana"), member("m2", "Bell")),
@@ -47,8 +48,8 @@ class JobOverviewMapperTest {
 
     // AC-F7
     @Test fun nextDaySkipsThePastAndIsNullWhenNothingAhead() {
-        val past = AssignmentEntity("a1", "j1", "m1", "2026-10-20", 1, 1)
-        val future = AssignmentEntity("a2", "j1", "m1", "2026-10-25", 1, 1)
+        val past = ScheduleEntry("a1", "j1", "m1", LocalDate.parse("2026-10-20"))
+        val future = ScheduleEntry("a2", "j1", "m1", LocalDate.parse("2026-10-25"))
         assertEquals("2026-10-25", build(listOf(past, future)).nextDay)
         assertNull(build(listOf(past)).nextDay)
     }
