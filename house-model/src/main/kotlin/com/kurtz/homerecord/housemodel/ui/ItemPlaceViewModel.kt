@@ -3,8 +3,8 @@ package com.kurtz.homerecord.housemodel.ui
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.kurtz.homerecord.core.data.ItemEntity
 import com.kurtz.homerecord.core.data.Reloadable
+import com.kurtz.homerecord.core.model.Item
 import com.kurtz.homerecord.core.model.ItemCategory
 import com.kurtz.homerecord.core.units.UnitSystem
 import com.kurtz.homerecord.housemodel.FloorSummary
@@ -109,7 +109,7 @@ class ItemPlaceViewModel(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ItemPlaceUiState(itemId = itemId, system = system))
 
-    private fun build(floors: List<FloorSummary>, floorId: String?, rooms: List<com.kurtz.homerecord.housemodel.plan.PlanRoom>, item: ItemEntity?, loading: Boolean): ItemPlaceUiState {
+    private fun build(floors: List<FloorSummary>, floorId: String?, rooms: List<com.kurtz.homerecord.housemodel.plan.PlanRoom>, item: Item?, loading: Boolean): ItemPlaceUiState {
         if (loading) return ItemPlaceUiState(itemId = itemId, system = system)
         if (item == null) return ItemPlaceUiState(loading = false, missing = true, itemId = itemId, system = system)
         val spot = item.roomId?.let { r -> item.planX?.let { x -> item.planY?.let { y -> ItemPlace(r, x, y) } } }

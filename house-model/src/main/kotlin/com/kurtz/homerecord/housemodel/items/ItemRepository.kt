@@ -12,7 +12,9 @@ import com.kurtz.homerecord.core.data.ConsumableEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.ItemEntity
 import com.kurtz.homerecord.core.data.MaintenanceTaskEntity
+import com.kurtz.homerecord.core.data.toItem
 import com.kurtz.homerecord.core.data.toReminders
+import com.kurtz.homerecord.core.model.Item
 import com.kurtz.homerecord.core.data.PhotoEntity
 import com.kurtz.homerecord.core.data.WarrantyEntity
 import com.kurtz.homerecord.core.model.ItemCategory
@@ -193,7 +195,7 @@ class ItemRepository(
     }
 
     /** One item as it changes; null once it is deleted. */
-    fun observeItem(id: String): Flow<ItemEntity?> = db.itemDao().observeOne(id)
+    fun observeItem(id: String): Flow<Item?> = db.itemDao().observeOne(id).map { it?.toItem() }
 
     /**
      * Places item [itemId] at [place] on the plan, moving it into that room (AC-C30 position), or takes it off the plan
