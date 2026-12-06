@@ -124,7 +124,7 @@ class JobItemViewModelTest {
         val offline = vm(heater())
         offline.onEvent(JobItemEvent.LookUp(again = false))
         assertThat(offline.await { it.lookupNote != null }.lookupNote).isEqualTo(JobItemLookupNote.Queued)
-        assertThat(offline.await { it.detail?.warranty != null }.detail?.warranty?.confidence).isEqualTo(WarrantyLookupRepository.PENDING)
+        assertThat(offline.await { it.detail?.warranty != null }.detail?.warranty?.stage).isEqualTo(com.kurtz.homerecord.core.model.WarrantyStage.Queued)
     }
 
     @Test fun deleteAsksFirstThenClosesAndTheConfirmSurvivesProcessDeath() = runTest {

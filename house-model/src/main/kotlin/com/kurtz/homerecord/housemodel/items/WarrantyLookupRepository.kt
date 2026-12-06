@@ -150,7 +150,7 @@ class WarrantyLookupRepository(
     )
 
     companion object {
-        const val PENDING = "PENDING"
-        const val REVIEW = "REVIEW_"
+        const val PENDING = com.kurtz.homerecord.core.model.Warranty.PENDING
+        const val REVIEW = com.kurtz.homerecord.core.model.Warranty.REVIEW_PREFIX
     }
 }

@@ -53,4 +53,32 @@ class ItemMappersTest {
         assertThat(photo?.takenAt).isEqualTo(42)
         assertThat(PhotoEntity(id = "p2", homeId = "h1", roomId = "kitchen", path = "/media/p2.jpg", takenAt = 1, createdAt = 1, updatedAt = 1).toItemPhoto()).isNull()
     }
+
+    // AC-C34: the stored confidence decodes once: a queued lookup, found terms awaiting review (level without the prefix),
+    // and confirmed terms; the parts, labor, summary, source, lookup date and registration carry over.
+    @Test fun warrantyDecodesStage() {
+        val row = WarrantyEntity(
+            id = "w1", itemId = "fridge", partsMonths = 120, laborMonths = 12, endsOn = "2031-05-20", registrationRequired = true,
+            registered = true, registrationUrl = "https://example.com/register", sourceUrl = "https://example.com/terms",
+            lookedUpAt = 77, confidence = "HIGH", summary = "10-year sealed system", createdAt = 1, updatedAt = 2,
+        )
+        val w = row.toWarranty()
+        assertThat(w.id).isEqualTo("w1")
+        assertThat(w.itemId).isEqualTo("fridge")
+        assertThat(w.partsMonths).isEqualTo(120)
+        assertThat(w.laborMonths).isEqualTo(12)
+        assertThat(w.endsOn).isEqualTo("2031-05-20")
+        assertThat(w.registrationRequired).isTrue()
+        assertThat(w.registered).isTrue()
+        assertThat(w.registrationUrl).isEqualTo("https://example.com/register")
+        assertThat(w.sourceUrl).isEqualTo("https://example.com/terms")
+        assertThat(w.lookedUpAt).isEqualTo(77)
+        assertThat(w.summary).isEqualTo("10-year sealed system")
+        assertThat(w.confidence).isEqualTo("HIGH")
+        assertThat(w.stage).isEqualTo(com.kurtz.homerecord.core.model.WarrantyStage.Confirmed)
+        val review = row.copy(confidence = "REVIEW_MEDIUM").toWarranty()
+        assertThat(review.stage).isEqualTo(com.kurtz.homerecord.core.model.WarrantyStage.AwaitingReview)
+        assertThat(review.confidence).isEqualTo("MEDIUM")
+        assertThat(row.copy(confidence = "PENDING").toWarranty().stage).isEqualTo(com.kurtz.homerecord.core.model.WarrantyStage.Queued)
+    }
 }

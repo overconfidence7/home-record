@@ -56,6 +56,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.kurtz.homerecord.core.model.WarrantyStage
 import com.kurtz.homerecord.core.warranty.WarrantyTerms
 import com.kurtz.homerecord.coreui.components.EmptyState
 import com.kurtz.homerecord.coreui.components.LoadingState
@@ -67,7 +68,6 @@ import com.kurtz.homerecord.coreui.shell.ScreenScaffold
 import com.kurtz.homerecord.fieldlog.R
 import com.kurtz.homerecord.housemodel.items.ItemDetail
 import com.kurtz.homerecord.housemodel.items.PseudoRooms
-import com.kurtz.homerecord.housemodel.items.WarrantyLookupRepository
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
@@ -233,8 +233,8 @@ private fun WhereSection(detail: ItemDetail, canEdit: Boolean, onEvent: (JobItem
 @Composable
 private fun WarrantySection(detail: ItemDetail, state: JobItemUiState, onEvent: (JobItemEvent) -> Unit) {
     val w = detail.warranty
-    val awaiting = w?.confidence?.startsWith(WarrantyLookupRepository.REVIEW) == true
-    val queued = w?.confidence == WarrantyLookupRepository.PENDING
+    val awaiting = w?.stage == WarrantyStage.AwaitingReview
+    val queued = w?.stage == WarrantyStage.Queued
     Section(stringResource(R.string.jobitem_warranty), Modifier.testTag("fl_jobitem_warranty")) {
         Inset {
             if (awaiting) {

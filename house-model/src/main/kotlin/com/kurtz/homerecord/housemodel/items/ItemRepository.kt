@@ -15,9 +15,9 @@ import com.kurtz.homerecord.core.data.MaintenanceTaskEntity
 import com.kurtz.homerecord.core.data.toItem
 import com.kurtz.homerecord.core.data.toItemPhoto
 import com.kurtz.homerecord.core.data.toReminders
+import com.kurtz.homerecord.core.data.toWarranty
 import com.kurtz.homerecord.core.model.Item
 import com.kurtz.homerecord.core.data.PhotoEntity
-import com.kurtz.homerecord.core.data.WarrantyEntity
 import com.kurtz.homerecord.core.model.ItemCategory
 import com.kurtz.homerecord.core.model.WarrantyStatus
 import com.kurtz.homerecord.housemodel.plan.PlanCodec
@@ -90,7 +90,7 @@ data class ItemDetail(
     val category: ItemCategory,
     val subtypeLabel: String,
     val roomName: String,
-    val warranty: WarrantyEntity?,
+    val warranty: com.kurtz.homerecord.core.model.Warranty?,
     val status: WarrantyStatus,
     val photos: List<com.kurtz.homerecord.core.model.ItemPhoto>,
     /** The wall the item hangs on (AC-C30 position), named as the room page names it; null when it is not on a wall. */
@@ -181,7 +181,7 @@ class ItemRepository(
             ItemDetail(
                 item = item.toItem(), category = ItemCategory.orOther(item.category), subtypeLabel = subtype?.let { strings(it.labelRes) } ?: item.subtype,
                 roomName = item.roomId?.let { rid -> rooms.firstOrNull { it.id == rid }?.name ?: pseudoNames[rid] }.orEmpty(),
-                warranty = warranty, status = WarrantyStatus.of(warranty?.endsOn, today().toString()), photos = photos.mapNotNull { it.toItemPhoto() },
+                warranty = warranty?.toWarranty(), status = WarrantyStatus.of(warranty?.endsOn, today().toString()), photos = photos.mapNotNull { it.toItemPhoto() },
                 wall = item.wallId?.let { wid ->
                     item.roomId?.let { rid -> com.kurtz.homerecord.housemodel.walls.RoomWalls.build(db.wallDao().listFor(rid), emptyList()).firstOrNull { it.id == wid } }
                 },

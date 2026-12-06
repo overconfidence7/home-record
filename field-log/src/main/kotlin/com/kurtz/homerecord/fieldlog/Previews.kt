@@ -2466,10 +2466,10 @@ private val waterHeaterEntity = com.kurtz.homerecord.core.data.ItemEntity(
     notes = "50 gal electric. Expansion tank added on the cold side; drain pan piped to the floor drain.", createdAt = 1, updatedAt = 1,
 )
 
-private val waterHeaterWarranty = com.kurtz.homerecord.core.data.WarrantyEntity(
+private val waterHeaterWarranty = com.kurtz.homerecord.core.model.Warranty(
     id = "w-it1", itemId = "it1", partsMonths = 72, laborMonths = 12, endsOn = "2032-10-21", registered = false,
     sourceUrl = "https://example.com/rheem-warranty", lookedUpAt = 1_761_000_000_000, confidence = "HIGH",
-    summary = "6-year tank and parts, 1-year in-home labor.", createdAt = 1, updatedAt = 1,
+    summary = "6-year tank and parts, 1-year in-home labor.",
 )
 
 private fun waterHeaterDetail(warranty: Boolean = true, item: com.kurtz.homerecord.core.data.ItemEntity = waterHeaterEntity) =

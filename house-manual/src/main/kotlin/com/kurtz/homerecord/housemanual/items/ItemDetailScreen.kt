@@ -35,8 +35,8 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.ui.text.input.KeyboardType
+import com.kurtz.homerecord.core.model.WarrantyStage
 import com.kurtz.homerecord.core.warranty.WarrantyTerms
-import com.kurtz.homerecord.housemodel.items.WarrantyLookupRepository
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -491,8 +491,8 @@ internal fun PanelSection(onEvent: (ItemDetailEvent) -> Unit) {
 @Composable
 private fun WarrantySection(detail: ItemDetail, state: ItemDetailUiState, onEvent: (ItemDetailEvent) -> Unit) {
     val w = detail.warranty
-    val awaiting = w?.confidence?.startsWith(WarrantyLookupRepository.REVIEW) == true
-    val queued = w?.confidence == WarrantyLookupRepository.PENDING
+    val awaiting = w?.stage == WarrantyStage.AwaitingReview
+    val queued = w?.stage == WarrantyStage.Queued
     Section(stringResource(R.string.item_detail_warranty)) {
         Inset {
             if (awaiting) {

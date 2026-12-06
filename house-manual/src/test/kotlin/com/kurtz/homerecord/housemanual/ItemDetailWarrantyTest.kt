@@ -204,10 +204,10 @@ class ItemDetailWarrantyTest {
         result = ApiResult.Err(ApiFailure.Offline)
         vm.onEvent(ItemDetailEvent.LookUp(again = false))
         assertThat(vm.await { it.lookupNote != null }.lookupNote).isEqualTo(LookupNote.Queued)
-        assertThat(vm.await { it.detail?.warranty != null }.detail?.warranty?.confidence).isEqualTo(WarrantyLookupRepository.PENDING)
+        assertThat(vm.await { it.detail?.warranty != null }.detail?.warranty?.stage).isEqualTo(com.kurtz.homerecord.core.model.WarrantyStage.Queued)
         result = ApiResult.Ok(WarrantyTerms(partsMonths = 72, confidence = "HIGH"))
         lookup.runPending()
-        assertThat(vm.await { it.detail?.warranty?.confidence?.startsWith(WarrantyLookupRepository.REVIEW) == true }.detail).isNotNull()
+        assertThat(vm.await { it.detail?.warranty?.stage == com.kurtz.homerecord.core.model.WarrantyStage.AwaitingReview }.detail).isNotNull()
         vm.onEvent(ItemDetailEvent.OpenReview)
         assertThat(vm.await { it.review != null }.review?.partsMonths).isEqualTo(72)
     }
@@ -218,7 +218,8 @@ class ItemDetailWarrantyTest {
         assertThat(lookup.autoLookup(id)).isTrue()
         val vm = vm(id)
         assertThat(vm.await { it.detail?.warranty != null }.review).isNull()
-        assertThat(vm.state.value.detail?.warranty?.confidence).isEqualTo("REVIEW_HIGH")
+        assertThat(vm.state.value.detail?.warranty?.stage).isEqualTo(com.kurtz.homerecord.core.model.WarrantyStage.AwaitingReview)
+        assertThat(vm.state.value.detail?.warranty?.confidence).isEqualTo("HIGH")
     }
 
     @AcceptanceCriterion("AC-C35")

@@ -700,10 +700,9 @@ private val furnaceEntity = com.kurtz.homerecord.core.data.ItemEntity(
     notes = "Filter is 16x25x1. Pilot light was replaced with an igniter in 2021.", createdAt = 1, updatedAt = 1,
 )
 
-private val furnaceWarranty = com.kurtz.homerecord.core.data.WarrantyEntity(
+private val furnaceWarranty = com.kurtz.homerecord.core.model.Warranty(
     id = "w1", itemId = "i1", partsMonths = 120, laborMonths = 12, endsOn = "2026-09-20", registered = true,
     sourceUrl = "https://example.com/carrier-warranty", lookedUpAt = 1_760_000_000_000, summary = "10-year limited parts when registered within 90 days.",
-    createdAt = 1, updatedAt = 1,
 )
 
 private fun furnaceDetail(withWarranty: Boolean = true) = com.kurtz.homerecord.housemodel.items.ItemDetail(
@@ -763,7 +762,7 @@ fun ItemDetailLookupNotePreview() = Frame {
 @ThemePreviews
 @Composable
 fun ItemDetailReviewBadgePreview() = Frame {
-    val awaiting = furnaceDetail().copy(warranty = furnaceWarranty.copy(confidence = "REVIEW_HIGH"))
+    val awaiting = furnaceDetail().copy(warranty = furnaceWarranty.copy(confidence = "HIGH", stage = com.kurtz.homerecord.core.model.WarrantyStage.AwaitingReview))
     ItemDetailScreen(ItemDetailUiState(loading = false, detail = awaiting), {})
 }
 
