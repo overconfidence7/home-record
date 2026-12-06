@@ -1,7 +1,6 @@
 package com.kurtz.homerecord.housemodel.search
 
 import com.kurtz.homerecord.core.data.BreakerSearchRow
-import com.kurtz.homerecord.core.data.OverlayEntity
 import com.kurtz.homerecord.core.data.RoomEntity
 import com.kurtz.homerecord.core.model.Consumable
 import com.kurtz.homerecord.core.model.Contact
@@ -9,6 +8,7 @@ import com.kurtz.homerecord.core.model.HomeDocument
 import com.kurtz.homerecord.core.model.Item
 import com.kurtz.homerecord.core.model.SearchDocument
 import com.kurtz.homerecord.core.model.SearchKind
+import com.kurtz.homerecord.housemodel.overlays.Overlay
 import com.kurtz.homerecord.housemodel.overlays.OverlayKind
 
 /**
@@ -26,7 +26,7 @@ object SearchIndexBuilder {
         contacts: List<Contact>,
         documents: List<HomeDocument>,
         pseudoNames: Map<String, String>,
-        overlays: List<OverlayEntity> = emptyList(),
+        overlays: List<Overlay> = emptyList(),
         overlayKindName: (OverlayKind) -> String = { it.wire },
         breakers: List<BreakerSearchRow> = emptyList(),
         breakerName: (Int) -> String = { "Breaker $it" },
@@ -50,7 +50,7 @@ object SearchIndexBuilder {
         }
         val docDocs = documents.map { SearchDocument(SearchKind.DOCUMENT, it.id, it.name, it.folder.ifEmpty { null }, listOfNotNull(it.name, it.folder.ifEmpty { null })) }
         val overlayDocs = overlays.map { o ->
-            val kind = OverlayKind.fromWire(o.kind)
+            val kind = o.kind
             val kindName = overlayKindName(kind)
             val room = o.roomId?.let { roomNames[it] }
             val label = o.label.trim()

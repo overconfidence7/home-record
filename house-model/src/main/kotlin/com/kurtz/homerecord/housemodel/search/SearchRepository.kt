@@ -2,7 +2,6 @@ package com.kurtz.homerecord.housemodel.search
 
 import com.kurtz.homerecord.core.data.BreakerSearchRow
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
-import com.kurtz.homerecord.core.data.OverlayEntity
 import com.kurtz.homerecord.core.data.RoomEntity
 import com.kurtz.homerecord.core.data.toConsumables
 import com.kurtz.homerecord.core.data.toContacts
@@ -13,7 +12,9 @@ import com.kurtz.homerecord.core.model.Contact
 import com.kurtz.homerecord.core.model.HomeDocument
 import com.kurtz.homerecord.core.model.Item
 import com.kurtz.homerecord.core.model.SearchDocument
+import com.kurtz.homerecord.housemodel.overlays.Overlay
 import com.kurtz.homerecord.housemodel.overlays.OverlayKind
+import com.kurtz.homerecord.housemodel.overlays.toOverlay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -37,7 +38,7 @@ class SearchRepository(
             db.consumableDao().observeForHome(homeId).map { it.toConsumables() },
             db.contactDao().observeFor(homeId).map { it.toContacts() },
             db.documentDao().observeFor(homeId).map { it.toHomeDocuments() },
-            db.overlayDao().observeFor(homeId),
+            db.overlayDao().observeFor(homeId).map { rows -> rows.map { it.toOverlay() } },
             db.breakerDao().observeForHome(homeId),
         ) { rows ->
             @Suppress("UNCHECKED_CAST")
@@ -48,7 +49,7 @@ class SearchRepository(
                 contacts = rows[3] as List<Contact>,
                 documents = rows[4] as List<HomeDocument>,
                 pseudoNames = pseudoNames,
-                overlays = rows[5] as List<OverlayEntity>,
+                overlays = rows[5] as List<Overlay>,
                 overlayKindName = overlayKindName,
                 subtypeName = subtypeName,
                 breakers = rows[6] as List<BreakerSearchRow>,

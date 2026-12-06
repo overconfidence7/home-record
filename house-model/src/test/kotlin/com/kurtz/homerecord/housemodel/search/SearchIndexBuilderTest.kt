@@ -6,7 +6,6 @@ import com.kurtz.homerecord.core.data.ConsumableEntity
 import com.kurtz.homerecord.core.data.ContactEntity
 import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.core.data.ItemEntity
-import com.kurtz.homerecord.core.data.OverlayEntity
 import com.kurtz.homerecord.core.data.RoomEntity
 import com.kurtz.homerecord.core.data.toConsumables
 import com.kurtz.homerecord.core.data.toContacts
@@ -15,6 +14,10 @@ import com.kurtz.homerecord.core.data.toItems
 import com.kurtz.homerecord.core.model.SearchEngine
 import com.kurtz.homerecord.core.model.SearchKind
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
+import com.kurtz.homerecord.housemodel.overlays.Overlay
+import com.kurtz.homerecord.housemodel.overlays.OverlayDepth
+import com.kurtz.homerecord.housemodel.overlays.OverlayKind
+import com.kurtz.homerecord.housemodel.walls.WallStage
 import org.junit.Test
 
 class SearchIndexBuilderTest {
@@ -26,10 +29,14 @@ class SearchIndexBuilderTest {
     private val consumables = listOf(ConsumableEntity("c1", "i1", "FILTER", "16x25x1 MERV 11", createdAt = 0, updatedAt = 0))
     private val contacts = listOf(ContactEntity("k1", "h", "Maria Soto", trade = "Plumber", createdAt = 0, updatedAt = 0))
     private val documents = listOf(DocumentEntity("d1", "h", name = "Furnace manual", path = "p", mime = "application/pdf", createdAt = 0, updatedAt = 0))
+    private fun overlay(id: String, roomId: String?, wallId: String?, kind: String, label: String) = Overlay(
+        id, "h", roomId, wallId, OverlayKind.fromWire(kind), label, note = null, depth = OverlayDepth.BEHIND_DRYWALL, points = emptyList(),
+        stage = WallStage.FRAMING, photoPath = null, itemId = null, updatedAt = 0,
+    )
     private val overlays = listOf(
-        OverlayEntity("o1", "h", roomId = "r1", wallId = "w1", kind = "water_cold", label = "Sink cold supply", createdAt = 0, updatedAt = 0),
-        OverlayEntity("o2", "h", roomId = "r1", wallId = "w1", kind = "outlet", label = "", createdAt = 0, updatedAt = 0),
-        OverlayEntity("o3", "h", roomId = null, wallId = null, kind = "drain", label = "Laundry standpipe", createdAt = 0, updatedAt = 0),
+        overlay("o1", roomId = "r1", wallId = "w1", kind = "water_cold", label = "Sink cold supply"),
+        overlay("o2", roomId = "r1", wallId = "w1", kind = "outlet", label = ""),
+        overlay("o3", roomId = null, wallId = null, kind = "drain", label = "Laundry standpipe"),
     )
     private val kindNames = mapOf("water_cold" to "Cold water", "outlet" to "Outlet", "drain" to "Drain")
     private val index = SearchIndexBuilder.build(
