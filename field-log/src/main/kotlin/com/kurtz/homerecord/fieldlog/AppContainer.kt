@@ -43,6 +43,7 @@ import com.kurtz.homerecord.core.data.toMembers
 import com.kurtz.homerecord.core.data.toJobs
 import com.kurtz.homerecord.core.data.toPunches
 import com.kurtz.homerecord.core.data.toTimesheetApprovals
+import com.kurtz.homerecord.core.data.toScheduleEntries
 import kotlinx.coroutines.launch
 import androidx.glance.appwidget.updateAll
 import com.kurtz.homerecord.core.net.LazyCallFactory
@@ -542,7 +543,7 @@ class AppContainer(private val app: Application) {
             punches = db.punchDao().observeFor(membership.companyId).map { it.toPunches() },
             members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
             jobs = db.jobDao().observeFor(membership.companyId).map { it.toJobs() },
-            assignments = db.assignmentDao().observeForCompany(membership.companyId),
+            assignments = db.assignmentDao().observeForCompany(membership.companyId).map { it.toScheduleEntries() },
             refreshMembers = { refreshMembers(membership.companyId) },
             requestSync = syncCoordinator::requestSync,
             tasks = jobTasks.observeAssigned(membership.companyId, memberId),

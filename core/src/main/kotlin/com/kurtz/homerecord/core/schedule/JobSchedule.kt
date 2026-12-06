@@ -4,13 +4,11 @@ import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.Sources
+import com.kurtz.homerecord.core.data.toScheduleEntries
 import com.kurtz.homerecord.core.model.ScheduleEntry
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
-
-fun AssignmentEntity.toEntry(): ScheduleEntry? =
-    runCatching { LocalDate.parse(date) }.getOrNull()?.let { ScheduleEntry(id, jobId, memberId, it) }
 
 /**
  * The company schedule (AC-F41): put a person on a job for a day, move that day, take it off. Every write is one outbox
@@ -25,7 +23,7 @@ class JobSchedule(
     private val dao get() = db.assignmentDao()
 
     fun observeForCompany(companyId: String): Flow<List<ScheduleEntry>> =
-        dao.observeForCompany(companyId).map { rows -> rows.sortedBy { it.createdAt }.mapNotNull { it.toEntry() } }
+        dao.observeForCompany(companyId).map { it.toScheduleEntries() }
 
     /**
      * Schedules [memberId] on [jobId] for [date]. Returns the assignment id, the existing one when that person already

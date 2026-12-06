@@ -1,7 +1,6 @@
 package com.kurtz.homerecord.fieldlog.today
 
 import com.kurtz.homerecord.core.company.CompanyRole
-import com.kurtz.homerecord.core.data.AssignmentEntity
 import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.JobPhoto
@@ -12,7 +11,7 @@ import com.kurtz.homerecord.core.model.MyTasksDue
 import com.kurtz.homerecord.core.model.TaskDue
 import java.time.LocalDate
 import com.kurtz.homerecord.core.model.ScheduleWeek
-import com.kurtz.homerecord.core.schedule.toEntry
+import com.kurtz.homerecord.core.model.ScheduleEntry
 import com.kurtz.homerecord.core.model.OnSiteBuilder
 import com.kurtz.homerecord.core.punch.ClockStatus
 
@@ -24,7 +23,7 @@ object TodayMapper {
         punches: List<Punch>,
         members: List<Member>,
         jobs: List<Job>,
-        assignments: List<AssignmentEntity>,
+        assignments: List<ScheduleEntry>,
         today: String,
         now: Long,
         tasks: List<JobTask> = emptyList(),
@@ -39,7 +38,7 @@ object TodayMapper {
             mine.onBreak -> ClockStatus.OnBreak(mine.jobId, mine.since, mine.since)
             else -> ClockStatus.Working(mine.jobId, mine.since)
         }
-        val myJobIds = assignments.filter { it.memberId == memberId && it.date == today }.map { it.jobId }.toSet()
+        val myJobIds = assignments.filter { it.memberId == memberId && it.date.toString() == today }.map { it.jobId }.toSet()
         val live = liveJobs.map { TodayJob(it.id, it.name, it.address) }
         val myJobs = live.filter { it.id in myJobIds }
         return base.copy(
@@ -55,11 +54,10 @@ object TodayMapper {
     }
 
     /** My next scheduled day after [today] on a live job (AC-F41). */
-    fun nextDay(memberId: String, assignments: List<AssignmentEntity>, jobs: List<Job>, today: String): TodayNextDay? {
+    fun nextDay(memberId: String, assignments: List<ScheduleEntry>, jobs: List<Job>, today: String): TodayNextDay? {
         val day = runCatching { LocalDate.parse(today) }.getOrNull() ?: return null
         val names = jobs.filter { !it.deleted && it.effectiveStatus(today) !in setOf(JobStatus.ARCHIVED, JobStatus.DONE) }.associate { it.id to it.name }
-        val entries = assignments.mapNotNull { it.toEntry() }
-        return ScheduleWeek.nextUp(memberId, entries, names, day)?.let { TodayNextDay(it.date, it.date == day.plusDays(1), it.jobNames) }
+        return ScheduleWeek.nextUp(memberId, assignments, names, day)?.let { TodayNextDay(it.date, it.date == day.plusDays(1), it.jobNames) }
     }
 
     /** The newest [RECENT_PHOTOS] photos on the company's jobs, newest first; an archived or deleted job's are left out. */

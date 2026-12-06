@@ -6,6 +6,7 @@ import com.kurtz.homerecord.core.data.toJobPhoto
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.data.AssignmentEntity
+import com.kurtz.homerecord.core.data.toScheduleEntries
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.data.MemberEntity
@@ -28,7 +29,7 @@ class TodayMapperTest {
         PunchEntity(id = "$member$kind$at", companyId = "c", memberId = member, jobId = job, kind = kind, at = at, lat = lat, lng = lng, createdAt = at, updatedAt = at)
 
     private fun map(role: CompanyRole, punches: List<PunchEntity>, assignments: List<AssignmentEntity> = emptyList()) =
-        TodayMapper.map(TodayUiState("Kurtz Electric", role), "me", punches.toPunches(), members, jobs, assignments, "2026-10-25", now)
+        TodayMapper.map(TodayUiState("Kurtz Electric", role), "me", punches.toPunches(), members, jobs, assignments.toScheduleEntries(), "2026-10-25", now)
 
     // AC-F16
     @Test fun ownerSeesOpenShiftsWithPinAndCrewDoesNot() {
@@ -64,7 +65,7 @@ class TodayMapperTest {
             JobEntity(id = "j5", companyId = "c", name = "Porch rebuild", status = "UPCOMING", startDate = "2026-11-09", createdAt = 0, updatedAt = 0).toJob(),
         )
         val assignments = listOf(assign("j4", "me", "2026-10-25"), assign("j5", "me", "2026-10-25"))
-        val state = TodayMapper.map(TodayUiState("Kurtz Electric", CompanyRole.Crew), "me", emptyList(), members, saved, assignments, "2026-10-25", now)
+        val state = TodayMapper.map(TodayUiState("Kurtz Electric", CompanyRole.Crew), "me", emptyList(), members, saved, assignments.toScheduleEntries(), "2026-10-25", now)
         assertThat(state.jobs.map { it.id }).containsExactly("j4")
         assertThat(state.hasJobs).isTrue()
     }
@@ -130,7 +131,7 @@ class TodayMapperTest {
     // AC-F41: crew see their next day on Today ("Tomorrow: Deck Rebuild"); archived jobs and other people are left out
     @Test fun nextDayIsTomorrowOrTheNextScheduledDay() {
         fun a(id: String, job: String, member: String, date: String) =
-            com.kurtz.homerecord.core.data.AssignmentEntity(id, job, member, date, createdAt = 0, updatedAt = 0)
+            com.kurtz.homerecord.core.model.ScheduleEntry(id, job, member, java.time.LocalDate.parse(date))
         val today = "2026-11-04"
         val tomorrow = TodayMapper.nextDay("me", listOf(a("a1", "j2", "me", "2026-11-05"), a("a2", "j1", "dev", "2026-11-05")), jobs, today)
         assertThat(tomorrow).isEqualTo(TodayNextDay(java.time.LocalDate.of(2026, 11, 5), tomorrow = true, jobNames = listOf("Deck Rebuild")))
