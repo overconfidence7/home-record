@@ -58,7 +58,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
 import com.kurtz.homerecord.core.photo.Annotation
-import com.kurtz.homerecord.core.photo.AnnotationTool
 import com.kurtz.homerecord.core.photo.NormPoint
 import com.kurtz.homerecord.coreui.components.FormScaffold
 import com.kurtz.homerecord.coreui.components.LoadingState
@@ -212,10 +211,10 @@ private fun PhotoCanvas(state: AnnotateUiState, onEvent: (AnnotateEvent) -> Unit
 }
 
 private fun liveMark(tool: AnnotationTool, points: List<NormPoint>, aspect: Float): Annotation? {
-    val r = com.kurtz.homerecord.core.photo.MarkSketch.finish(tool, points, aspect)
+    val r = MarkSketch.finish(tool, points, aspect)
     return when (r) {
-        is com.kurtz.homerecord.core.photo.SketchResult.Mark -> r.mark
-        is com.kurtz.homerecord.core.photo.SketchResult.AskMeasure -> Annotation.Measure(r.from, r.to, " ")
+        is com.kurtz.homerecord.fieldlog.photos.SketchResult.Mark -> r.mark
+        is com.kurtz.homerecord.fieldlog.photos.SketchResult.AskMeasure -> Annotation.Measure(r.from, r.to, " ")
         else -> null
     }
 }

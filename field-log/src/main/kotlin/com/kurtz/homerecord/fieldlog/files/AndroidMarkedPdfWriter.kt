@@ -12,7 +12,6 @@ import android.os.ParcelFileDescriptor
 import com.kurtz.homerecord.core.photo.MarkedPdfWriter
 import com.kurtz.homerecord.core.photo.NormPoint
 import com.kurtz.homerecord.core.photo.PdfMark
-import com.kurtz.homerecord.core.photo.PdfMarkColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

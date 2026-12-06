@@ -1,7 +1,6 @@
 package com.kurtz.homerecord.fieldlog.photos
 
 import com.kurtz.homerecord.core.photo.Annotation
-import com.kurtz.homerecord.core.photo.AnnotationTool
 import com.kurtz.homerecord.core.photo.NormPoint
 
 /** A text or measure mark waiting for its typed value. */

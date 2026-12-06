@@ -21,7 +21,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.photo.NormPoint
 import com.kurtz.homerecord.core.photo.PdfMark
-import com.kurtz.homerecord.core.photo.PdfTool
+import com.kurtz.homerecord.fieldlog.files.PdfTool
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
 import com.kurtz.homerecord.coreui.pages.PageSource
 import com.kurtz.homerecord.coreui.shell.LocalTagPrefix

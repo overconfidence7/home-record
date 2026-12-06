@@ -1111,7 +1111,7 @@ fun AnnotateEmptyPreview() = Frame { com.kurtz.homerecord.fieldlog.photos.Annota
 @Composable
 fun AnnotateTextPreview() = Frame {
     com.kurtz.homerecord.fieldlog.photos.AnnotateScreen(
-        annotateReady.copy(tool = com.kurtz.homerecord.core.photo.AnnotationTool.Measure,
+        annotateReady.copy(tool = com.kurtz.homerecord.fieldlog.photos.AnnotationTool.Measure,
             pending = com.kurtz.homerecord.fieldlog.photos.PendingMark.Measure(com.kurtz.homerecord.core.photo.NormPoint(.2f, .8f), com.kurtz.homerecord.core.photo.NormPoint(.7f, .8f)), pendingText = "36 in"),
         {}, {},
     )
@@ -1222,7 +1222,7 @@ fun FileViewerHistoryPreview() = Frame {
 }
 
 private val markupReady = com.kurtz.homerecord.fieldlog.files.MarkupUiState(
-    loading = false, name = "Garage plan.pdf", pages = SamplePlanPages, tool = com.kurtz.homerecord.core.photo.PdfTool.Highlight,
+    loading = false, name = "Garage plan.pdf", pages = SamplePlanPages, tool = com.kurtz.homerecord.fieldlog.files.PdfTool.Highlight,
     marks = listOf(
         com.kurtz.homerecord.core.photo.PdfMark.Highlight(0, com.kurtz.homerecord.core.photo.NormPoint(0.05f, 0.15f), com.kurtz.homerecord.core.photo.NormPoint(0.75f, 0.2f)),
         com.kurtz.homerecord.core.photo.PdfMark.Rect(0, com.kurtz.homerecord.core.photo.NormPoint(0.05f, 0.3f), com.kurtz.homerecord.core.photo.NormPoint(0.9f, 0.4f)),
@@ -1242,7 +1242,7 @@ fun MarkupPreview() = Frame { com.kurtz.homerecord.fieldlog.files.MarkupScreen(m
 @ThemePreviews
 @Composable
 fun MarkupEmptyPreview() = Frame {
-    com.kurtz.homerecord.fieldlog.files.MarkupScreen(markupReady.copy(marks = emptyList(), page = 1, tool = com.kurtz.homerecord.core.photo.PdfTool.Pen)) {}
+    com.kurtz.homerecord.fieldlog.files.MarkupScreen(markupReady.copy(marks = emptyList(), page = 1, tool = com.kurtz.homerecord.fieldlog.files.PdfTool.Pen)) {}
 }
 
 @ThemePreviews
@@ -1250,7 +1250,7 @@ fun MarkupEmptyPreview() = Frame {
 fun MarkupTextPreview() = Frame {
     com.kurtz.homerecord.fieldlog.files.MarkupScreen(
         markupReady.copy(
-            tool = com.kurtz.homerecord.core.photo.PdfTool.Text, pendingText = com.kurtz.homerecord.core.photo.NormPoint(0.4f, 0.5f),
+            tool = com.kurtz.homerecord.fieldlog.files.PdfTool.Text, pendingText = com.kurtz.homerecord.core.photo.NormPoint(0.4f, 0.5f),
             pendingValue = "Check clearance",
         ),
     ) {}

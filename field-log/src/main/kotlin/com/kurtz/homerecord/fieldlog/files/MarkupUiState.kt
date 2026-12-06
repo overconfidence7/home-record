@@ -2,7 +2,6 @@ package com.kurtz.homerecord.fieldlog.files
 
 import com.kurtz.homerecord.core.photo.NormPoint
 import com.kurtz.homerecord.core.photo.PdfMark
-import com.kurtz.homerecord.core.photo.PdfTool
 import com.kurtz.homerecord.coreui.pages.PageSource
 
 /** Why a file cannot be marked up. */

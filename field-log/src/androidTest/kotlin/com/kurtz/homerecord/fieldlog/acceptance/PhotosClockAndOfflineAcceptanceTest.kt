@@ -30,7 +30,7 @@ import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.photo.Annotation
-import com.kurtz.homerecord.core.photo.AnnotationTool
+import com.kurtz.homerecord.fieldlog.photos.AnnotationTool
 import com.kurtz.homerecord.core.photo.JobFiles
 import com.kurtz.homerecord.core.photo.NormPoint
 import com.kurtz.homerecord.core.photo.PdfMark

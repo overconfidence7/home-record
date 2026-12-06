@@ -67,10 +67,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import com.kurtz.homerecord.core.photo.NormPoint
 import com.kurtz.homerecord.core.photo.PdfMark
-import com.kurtz.homerecord.core.photo.PdfMarkColors
-import com.kurtz.homerecord.core.photo.PdfMarkSketch
-import com.kurtz.homerecord.core.photo.PdfSketchResult
-import com.kurtz.homerecord.core.photo.PdfTool
 import com.kurtz.homerecord.coreui.components.EmptyState
 import com.kurtz.homerecord.coreui.components.FormScaffold
 import com.kurtz.homerecord.coreui.components.LoadingState

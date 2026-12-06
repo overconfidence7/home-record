@@ -1,5 +1,7 @@
-package com.kurtz.homerecord.core.photo
+package com.kurtz.homerecord.fieldlog.photos
 
+import com.kurtz.homerecord.core.photo.Annotation
+import com.kurtz.homerecord.core.photo.NormPoint
 import kotlin.math.hypot
 
 enum class AnnotationTool { Arrow, Circle, Rectangle, Freehand, Text, Measure }
