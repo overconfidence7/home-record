@@ -9,8 +9,6 @@ import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.photo.JobFiles
 import com.kurtz.homerecord.core.photo.NormPoint
-import com.kurtz.homerecord.core.photo.PdfMark
-import com.kurtz.homerecord.core.photo.PdfMarkup
 import com.kurtz.homerecord.coreui.pages.PageSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi

@@ -1224,11 +1224,11 @@ fun FileViewerHistoryPreview() = Frame {
 private val markupReady = com.kurtz.homerecord.fieldlog.files.MarkupUiState(
     loading = false, name = "Garage plan.pdf", pages = SamplePlanPages, tool = com.kurtz.homerecord.fieldlog.files.PdfTool.Highlight,
     marks = listOf(
-        com.kurtz.homerecord.core.photo.PdfMark.Highlight(0, com.kurtz.homerecord.core.photo.NormPoint(0.05f, 0.15f), com.kurtz.homerecord.core.photo.NormPoint(0.75f, 0.2f)),
-        com.kurtz.homerecord.core.photo.PdfMark.Rect(0, com.kurtz.homerecord.core.photo.NormPoint(0.05f, 0.3f), com.kurtz.homerecord.core.photo.NormPoint(0.9f, 0.4f)),
-        com.kurtz.homerecord.core.photo.PdfMark.Arrow(0, com.kurtz.homerecord.core.photo.NormPoint(0.6f, 0.7f), com.kurtz.homerecord.core.photo.NormPoint(0.45f, 0.42f)),
-        com.kurtz.homerecord.core.photo.PdfMark.Text(0, com.kurtz.homerecord.core.photo.NormPoint(0.35f, 0.78f), "Move to north wall"),
-        com.kurtz.homerecord.core.photo.PdfMark.Pen(0, listOf(
+        com.kurtz.homerecord.fieldlog.files.PdfMark.Highlight(0, com.kurtz.homerecord.core.photo.NormPoint(0.05f, 0.15f), com.kurtz.homerecord.core.photo.NormPoint(0.75f, 0.2f)),
+        com.kurtz.homerecord.fieldlog.files.PdfMark.Rect(0, com.kurtz.homerecord.core.photo.NormPoint(0.05f, 0.3f), com.kurtz.homerecord.core.photo.NormPoint(0.9f, 0.4f)),
+        com.kurtz.homerecord.fieldlog.files.PdfMark.Arrow(0, com.kurtz.homerecord.core.photo.NormPoint(0.6f, 0.7f), com.kurtz.homerecord.core.photo.NormPoint(0.45f, 0.42f)),
+        com.kurtz.homerecord.fieldlog.files.PdfMark.Text(0, com.kurtz.homerecord.core.photo.NormPoint(0.35f, 0.78f), "Move to north wall"),
+        com.kurtz.homerecord.fieldlog.files.PdfMark.Pen(0, listOf(
             com.kurtz.homerecord.core.photo.NormPoint(0.1f, 0.6f), com.kurtz.homerecord.core.photo.NormPoint(0.15f, 0.55f),
             com.kurtz.homerecord.core.photo.NormPoint(0.22f, 0.62f), com.kurtz.homerecord.core.photo.NormPoint(0.3f, 0.56f),
         )),

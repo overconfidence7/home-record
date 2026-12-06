@@ -1,7 +1,6 @@
 package com.kurtz.homerecord.fieldlog.files
 
 import com.kurtz.homerecord.core.photo.NormPoint
-import com.kurtz.homerecord.core.photo.PdfMark
 
 /** The marks a PDF page takes (AC-F21). */
 enum class PdfTool { Pen, Arrow, Rectangle, Text, Highlight }

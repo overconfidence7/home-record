@@ -9,9 +9,7 @@ import android.graphics.Rect
 import android.graphics.pdf.PdfDocument
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
-import com.kurtz.homerecord.core.photo.MarkedPdfWriter
 import com.kurtz.homerecord.core.photo.NormPoint
-import com.kurtz.homerecord.core.photo.PdfMark
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

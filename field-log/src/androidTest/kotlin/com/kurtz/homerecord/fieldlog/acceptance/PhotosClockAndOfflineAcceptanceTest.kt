@@ -33,8 +33,8 @@ import com.kurtz.homerecord.core.photo.Annotation
 import com.kurtz.homerecord.fieldlog.photos.AnnotationTool
 import com.kurtz.homerecord.core.photo.JobFiles
 import com.kurtz.homerecord.core.photo.NormPoint
-import com.kurtz.homerecord.core.photo.PdfMark
-import com.kurtz.homerecord.core.photo.PdfMarkup
+import com.kurtz.homerecord.fieldlog.files.PdfMark
+import com.kurtz.homerecord.fieldlog.files.PdfMarkup
 import com.kurtz.homerecord.core.punch.NewPunch
 import com.kurtz.homerecord.core.model.PunchKind
 import com.kurtz.homerecord.core.punch.PunchRepository

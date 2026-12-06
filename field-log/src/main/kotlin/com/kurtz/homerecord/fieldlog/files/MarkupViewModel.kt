@@ -3,8 +3,6 @@ package com.kurtz.homerecord.fieldlog.files
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kurtz.homerecord.core.data.JobFileDao
-import com.kurtz.homerecord.core.photo.PdfMark
-import com.kurtz.homerecord.core.photo.PdfMarkup
 import com.kurtz.homerecord.coreui.pages.PageSource
 import com.kurtz.homerecord.coreui.pages.PageSources
 import kotlinx.coroutines.Dispatchers

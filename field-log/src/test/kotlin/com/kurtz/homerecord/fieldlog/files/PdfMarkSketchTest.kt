@@ -2,7 +2,6 @@ package com.kurtz.homerecord.fieldlog.files
 
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.photo.NormPoint
-import com.kurtz.homerecord.core.photo.PdfMark
 import org.junit.Test
 
 // AC-F21 (markup on a PDF page: pen, arrow, rectangle, text, highlight)

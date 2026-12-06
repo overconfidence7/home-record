@@ -429,7 +429,7 @@ class AppContainer(private val app: Application) {
 
     /** Marks on a PDF are saved as a new version in filesDir/media and queued for upload (AC-F21). */
     val pdfMarkup by lazy {
-        com.kurtz.homerecord.core.photo.PdfMarkup(
+        com.kurtz.homerecord.fieldlog.files.PdfMarkup(
             db, com.kurtz.homerecord.fieldlog.files.AndroidMarkedPdfWriter,
             mediaDir = { java.io.File(app.filesDir, "media").also { it.mkdirs() }.path },
             queueUpload = ::uploadMedia, companyId = { company.current?.companyId }, onChange = ::recordChange,

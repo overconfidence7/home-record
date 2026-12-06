@@ -1,4 +1,6 @@
-package com.kurtz.homerecord.core.photo
+package com.kurtz.homerecord.fieldlog.files
+
+import com.kurtz.homerecord.core.photo.NormPoint
 
 import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
