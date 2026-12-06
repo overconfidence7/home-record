@@ -31,4 +31,14 @@ class PunchMappersTest {
         assertThat(row(deletedAt = 9).toPunch().deleted).isTrue()
         assertThat(listOf(row("not json")).toPunches().single().edits).isEmpty()
     }
+
+    // AC-F14: an approved week keeps who it is for, its Monday, who approved it and when.
+    @Test fun approvalCarriesWeek() {
+        val a = listOf(TimesheetApprovalEntity("a1", "m1", "2026-11-30", "owner", 42, 1, 2)).toTimesheetApprovals().single()
+        assertThat(a.id).isEqualTo("a1")
+        assertThat(a.memberId).isEqualTo("m1")
+        assertThat(a.weekStart).isEqualTo("2026-11-30")
+        assertThat(a.approvedBy).isEqualTo("owner")
+        assertThat(a.at).isEqualTo(42)
+    }
 }

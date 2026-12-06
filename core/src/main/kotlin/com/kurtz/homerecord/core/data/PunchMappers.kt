@@ -1,6 +1,7 @@
 package com.kurtz.homerecord.core.data
 
 import com.kurtz.homerecord.core.model.Punch
+import com.kurtz.homerecord.core.model.TimesheetApproval
 import com.kurtz.homerecord.core.punch.PunchEdit
 import kotlinx.serialization.json.Json
 
@@ -15,3 +16,8 @@ fun PunchEntity.toPunch(): Punch = Punch(
 )
 
 fun List<PunchEntity>.toPunches(): List<Punch> = map { it.toPunch() }
+
+fun TimesheetApprovalEntity.toTimesheetApproval(): TimesheetApproval =
+    TimesheetApproval(id = id, memberId = memberId, weekStart = weekStart, approvedBy = approvedBy, at = at)
+
+fun List<TimesheetApprovalEntity>.toTimesheetApprovals(): List<TimesheetApproval> = map { it.toTimesheetApproval() }

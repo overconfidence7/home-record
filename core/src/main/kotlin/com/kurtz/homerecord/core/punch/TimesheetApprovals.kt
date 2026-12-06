@@ -3,6 +3,8 @@ package com.kurtz.homerecord.core.punch
 import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.TimesheetApprovalEntity
+import com.kurtz.homerecord.core.data.toTimesheetApprovals
+import kotlinx.coroutines.flow.map
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -45,5 +47,6 @@ class TimesheetApprovals(
     /** True when the punch time falls in a week that is approved for the member. */
     suspend fun isLocked(memberId: String, at: Long): Boolean = isApproved(memberId, WeekKey.of(at, zone()))
 
-    fun observe(memberId: String) = db.timesheetApprovalDao().observeFor(memberId)
+    fun observe(memberId: String): kotlinx.coroutines.flow.Flow<List<com.kurtz.homerecord.core.model.TimesheetApproval>> =
+        db.timesheetApprovalDao().observeFor(memberId).map { it.toTimesheetApprovals() }
 }

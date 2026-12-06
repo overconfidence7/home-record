@@ -7,7 +7,7 @@ import com.kurtz.homerecord.core.company.CompanyRole
 import com.kurtz.homerecord.core.company.RoleGates
 import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.model.Member
-import com.kurtz.homerecord.core.data.TimesheetApprovalEntity
+import com.kurtz.homerecord.core.model.TimesheetApproval
 import com.kurtz.homerecord.core.punch.WeekKey
 import com.kurtz.homerecord.core.punch.CrewClock
 import com.kurtz.homerecord.core.punch.CrewResult
@@ -57,7 +57,7 @@ class ClockDeps(
     val crewClock: CrewClock? = null,
     val members: Flow<List<Member>> = emptyFlow(),
     /** This person's approved weeks, so the sheet can say Approved (AC-F14). */
-    val approvals: Flow<List<TimesheetApprovalEntity>> = flowOf(emptyList()),
+    val approvals: Flow<List<TimesheetApproval>> = flowOf(emptyList()),
     /** Which jobs this person runs; a Lead clocks in the crew only on those (AC-F3). */
     val gates: Flow<RoleGates> = flowOf(RoleGates(role)),
 )
@@ -66,7 +66,7 @@ private data class ClockRows(
     val jobs: List<com.kurtz.homerecord.core.model.Job>,
     val shifts: List<com.kurtz.homerecord.core.model.Shift>,
     val punches: List<com.kurtz.homerecord.core.model.Punch>,
-    val approved: List<TimesheetApprovalEntity>,
+    val approved: List<TimesheetApproval>,
     val settings: CompanySettings,
 )
 

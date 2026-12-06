@@ -42,6 +42,7 @@ import com.kurtz.homerecord.core.data.toClients
 import com.kurtz.homerecord.core.data.toMembers
 import com.kurtz.homerecord.core.data.toJobs
 import com.kurtz.homerecord.core.data.toPunches
+import com.kurtz.homerecord.core.data.toTimesheetApprovals
 import kotlinx.coroutines.launch
 import androidx.glance.appwidget.updateAll
 import com.kurtz.homerecord.core.net.LazyCallFactory
@@ -487,7 +488,7 @@ class AppContainer(private val app: Application) {
             role = membership.role,
             crewClock = com.kurtz.homerecord.core.punch.CrewClock(punches, controller, location),
             members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
-            approvals = db.timesheetApprovalDao().observeFor(memberId),
+            approvals = approvals.observe(memberId),
             gates = roleGates,
         )
     }
@@ -529,7 +530,7 @@ class AppContainer(private val app: Application) {
             members = db.memberDao().observeFor(membership.companyId).map { it.toMembers() },
             punches = db.punchDao().observeFor(membership.companyId).map { it.toPunches() },
             jobs = db.jobDao().observeFor(membership.companyId).map { it.toJobs() },
-            approvalRows = db.timesheetApprovalDao().observeAll(),
+            approvalRows = db.timesheetApprovalDao().observeAll().map { it.toTimesheetApprovals() },
             settings = company.settings,
             startWeek = startWeek,
         )

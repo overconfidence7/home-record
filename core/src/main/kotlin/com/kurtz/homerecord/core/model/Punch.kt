@@ -24,3 +24,12 @@ data class Punch(
 
     fun toShiftPunch(): ShiftPunch = ShiftPunch(memberId, jobId, kind, at, farFromJob, edited)
 }
+
+/** One person's approved week (AC-F14), keyed by the Monday's ISO date; punches in it are locked. */
+data class TimesheetApproval(
+    val id: String,
+    val memberId: String,
+    val weekStart: String,
+    val approvedBy: String,
+    val at: Long,
+)

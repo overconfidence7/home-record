@@ -80,7 +80,7 @@ class ClockViewModelTest {
         main.close()
     }
 
-    private suspend fun vm(role: CompanyRole = CompanyRole.Crew, leadJobs: Set<String> = emptySet(), approvals: kotlinx.coroutines.flow.Flow<List<com.kurtz.homerecord.core.data.TimesheetApprovalEntity>> = kotlinx.coroutines.flow.flowOf(emptyList()), saved: SavedStateHandle = SavedStateHandle()): ClockViewModel {
+    private suspend fun vm(role: CompanyRole = CompanyRole.Crew, leadJobs: Set<String> = emptySet(), approvals: kotlinx.coroutines.flow.Flow<List<com.kurtz.homerecord.core.model.TimesheetApproval>> = kotlinx.coroutines.flow.flowOf(emptyList()), saved: SavedStateHandle = SavedStateHandle()): ClockViewModel {
         val punches = PunchRepository(db, { clock })
         val deps = ClockDeps(
             "c1", "m1", ClockController(punches, location), punches, db.jobDao(), location, settings,
@@ -110,7 +110,7 @@ class ClockViewModelTest {
     @Test fun showsApprovedWhenThisWeekIsApproved() = runBlocking<Unit> {
         assertThat(vm().state.value.weekApproved).isFalse()
         val week = com.kurtz.homerecord.core.punch.WeekKey.of(clock, java.time.ZoneId.systemDefault())
-        val row = com.kurtz.homerecord.core.data.TimesheetApprovalEntity("a1", "m1", week, "boss", 1, 1, 1)
+        val row = com.kurtz.homerecord.core.model.TimesheetApproval("a1", "m1", week, "boss", 1)
         assertThat(vm(approvals = kotlinx.coroutines.flow.flowOf(listOf(row))).state.value.weekApproved).isTrue()
     }
 

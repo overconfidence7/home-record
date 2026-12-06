@@ -7,7 +7,7 @@ import com.kurtz.homerecord.core.company.CompanySettings
 import com.kurtz.homerecord.core.model.Job
 import com.kurtz.homerecord.core.model.Member
 import com.kurtz.homerecord.core.model.Punch
-import com.kurtz.homerecord.core.data.TimesheetApprovalEntity
+import com.kurtz.homerecord.core.model.TimesheetApproval
 import com.kurtz.homerecord.core.model.JobStatus
 import com.kurtz.homerecord.core.model.TimesheetRules
 import com.kurtz.homerecord.core.punch.PunchRepository
@@ -36,7 +36,7 @@ class TimesheetsDeps(
     val members: Flow<List<Member>>,
     val punches: Flow<List<Punch>>,
     val jobs: Flow<List<Job>>,
-    val approvalRows: Flow<List<TimesheetApprovalEntity>>,
+    val approvalRows: Flow<List<TimesheetApproval>>,
     val settings: Flow<CompanySettings>,
     val zone: ZoneId = ZoneId.systemDefault(),
     val now: () -> Long = System::currentTimeMillis,
