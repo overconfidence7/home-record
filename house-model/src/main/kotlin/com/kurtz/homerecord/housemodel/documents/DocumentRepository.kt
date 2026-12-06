@@ -3,7 +3,9 @@ package com.kurtz.homerecord.housemodel.documents
 import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
+import com.kurtz.homerecord.core.data.toHomeDocuments
 import com.kurtz.homerecord.core.media.DocumentFiles
+import com.kurtz.homerecord.core.model.HomeDocument
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -14,8 +16,8 @@ sealed interface DocumentScope {
     data class Item(val itemId: String) : DocumentScope
 }
 
-/** A folder and its files, for the Documents screen. */
-data class DocumentFolder(val name: String, val documents: List<DocumentEntity>)
+/** A folder and its files as the HomeDocument domain model, for the Documents screen and the item page (AC-C37). */
+data class DocumentFolder(val name: String, val documents: List<HomeDocument>)
 
 fun isSupportedDocumentMime(mime: String): Boolean = mime == "application/pdf" || mime.startsWith("image/")
 
@@ -31,7 +33,7 @@ class DocumentRepository(
         db.documentDao().observeFor(homeId).map { rows ->
             rows.filter { scope == null || matches(it, scope) }
                 .groupBy { it.folder }
-                .map { (name, docs) -> DocumentFolder(name, docs.sortedByDescending { it.createdAt }) }
+                .map { (name, docs) -> DocumentFolder(name, docs.sortedByDescending { it.createdAt }.toHomeDocuments()) }
                 .sortedBy { it.name.lowercase() }
         }
 

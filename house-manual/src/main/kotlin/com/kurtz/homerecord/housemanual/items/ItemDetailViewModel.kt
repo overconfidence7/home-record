@@ -10,7 +10,6 @@ import com.kurtz.homerecord.core.data.toConsumables
 import com.kurtz.homerecord.core.data.toServiceRecords
 import com.kurtz.homerecord.core.model.ConsumableKind
 import com.kurtz.homerecord.core.warranty.WarrantyTerms
-import com.kurtz.homerecord.core.data.toHomeDocuments
 import com.kurtz.homerecord.housemodel.documents.DocumentRepository
 import com.kurtz.homerecord.housemodel.documents.DocumentScope
 import com.kurtz.homerecord.housemodel.items.ItemDetail
@@ -119,7 +118,7 @@ class ItemDetailViewModel(
     private data class DocumentUi(val showAttach: Boolean = false, val notice: Boolean = false)
 
     private val documentRows = combine(documents.observeFolders(homeId), documentUi) { folders, ui ->
-        val all = folders.flatMap { it.documents }.toHomeDocuments()
+        val all = folders.flatMap { it.documents }
         Triple(all.filter { it.itemId == itemId }.sortedByDescending { it.createdAt }, all.filter { it.itemId != itemId }, ui)
     }
 

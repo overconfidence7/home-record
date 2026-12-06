@@ -45,7 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.kurtz.homerecord.core.data.DocumentEntity
+import com.kurtz.homerecord.core.model.HomeDocument
 import com.kurtz.homerecord.core.media.ByteSize
 import com.kurtz.homerecord.coreui.components.EmptyState
 import com.kurtz.homerecord.coreui.components.ErrorState
@@ -175,11 +175,11 @@ private fun DocumentsAddMenu(open: Boolean, onEvent: (DocumentsEvent) -> Unit) {
 
 /** One document as a list row (rule 7): tap opens the viewer, the trailing button renames or moves it. */
 @Composable
-private fun DocumentRow(doc: DocumentEntity, onEvent: (DocumentsEvent) -> Unit, modifier: Modifier = Modifier, canEdit: Boolean = true) {
+private fun DocumentRow(doc: HomeDocument, onEvent: (DocumentsEvent) -> Unit, modifier: Modifier = Modifier, canEdit: Boolean = true) {
     RecordListItem(
         headline = doc.name,
         supporting = ByteSize.label(doc.size),
-        leading = { Icon(if (doc.mime == "application/pdf") Icons.Rounded.PictureAsPdf else Icons.Rounded.Image, contentDescription = null) },
+        leading = { Icon(if (doc.isPdf) Icons.Rounded.PictureAsPdf else Icons.Rounded.Image, contentDescription = null) },
         // A viewer's row only opens the document: the usual chevron instead of rename/move (AC-H16).
         trailing = if (!canEdit) ({ Icon(androidx.compose.material.icons.Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) }) else {
             {

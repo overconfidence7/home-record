@@ -7,7 +7,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.model.Contact
-import com.kurtz.homerecord.core.data.DocumentEntity
+import com.kurtz.homerecord.core.model.HomeDocument
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
 import com.kurtz.homerecord.coreui.theme.Brand
 import com.kurtz.homerecord.coreui.theme.HomeRecordTheme
@@ -63,7 +63,7 @@ class RecordRowsTest {
     @AcceptanceCriterion("AC-U3", "AC-C37")
     @Test fun documentRowOpensOnTapAndRenamesFromItsButton() {
         val events = mutableListOf<DocumentsEvent>()
-        val manual = DocumentEntity(id = "d1", homeId = "h1", folder = "Appliances", name = "Furnace manual.pdf", path = "p1", mime = "application/pdf", size = 2_411_520, createdAt = 1, updatedAt = 1)
+        val manual = HomeDocument(id = "d1", homeId = "h1", folder = "Appliances", name = "Furnace manual.pdf", mime = "application/pdf", size = 2_411_520, createdAt = 1)
         rule.setContent {
             HomeRecordTheme(Brand.HouseManual, dynamicColor = false) {
                 DocumentsScreen(DocumentsUiState(loading = false, folders = listOf(DocumentFolder("Appliances", listOf(manual)))), { events += it })

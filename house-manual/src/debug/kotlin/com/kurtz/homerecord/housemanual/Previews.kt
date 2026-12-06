@@ -44,7 +44,6 @@ import com.kurtz.homerecord.housemanual.documents.DocumentFormContent
 import com.kurtz.homerecord.housemanual.documents.DocumentForm
 import com.kurtz.homerecord.housemanual.documents.DocumentsScreen
 import com.kurtz.homerecord.housemanual.documents.DocumentsUiState
-import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.housemanual.contacts.ContactsScreen
 import com.kurtz.homerecord.housemanual.contacts.ContactsUiState
 import com.kurtz.homerecord.housemodel.upkeep.ContactDraft
@@ -892,13 +891,13 @@ private val sampleDocuments = listOf(
     com.kurtz.homerecord.housemodel.documents.DocumentFolder(
         "Appliances",
         listOf(
-            DocumentEntity(id = "d1", homeId = "h1", folder = "Appliances", name = "Furnace manual.pdf", path = "p1", mime = "application/pdf", size = 2_411_520, createdAt = 2, updatedAt = 2),
-            DocumentEntity(id = "d2", homeId = "h1", folder = "Appliances", name = "Water heater receipt.jpg", path = "p2", mime = "image/jpeg", size = 318_000, createdAt = 1, updatedAt = 1),
+            com.kurtz.homerecord.core.model.HomeDocument(id = "d1", homeId = "h1", folder = "Appliances", name = "Furnace manual.pdf", mime = "application/pdf", size = 2_411_520, createdAt = 2),
+            com.kurtz.homerecord.core.model.HomeDocument(id = "d2", homeId = "h1", folder = "Appliances", name = "Water heater receipt.jpg", mime = "image/jpeg", size = 318_000, createdAt = 1),
         ),
     ),
     com.kurtz.homerecord.housemodel.documents.DocumentFolder(
         "Permits",
-        listOf(DocumentEntity(id = "d3", homeId = "h1", folder = "Permits", name = "Deck permit 2024.pdf", path = "p3", mime = "application/pdf", size = 96_000, createdAt = 3, updatedAt = 3)),
+        listOf(com.kurtz.homerecord.core.model.HomeDocument(id = "d3", homeId = "h1", folder = "Permits", name = "Deck permit 2024.pdf", mime = "application/pdf", size = 96_000, createdAt = 3)),
     ),
 )
 
