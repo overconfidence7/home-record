@@ -9,8 +9,9 @@ import com.kurtz.homerecord.core.data.toCompany
 import com.kurtz.homerecord.core.model.Company
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.toJob
+import com.kurtz.homerecord.core.data.toJobPhoto
+import com.kurtz.homerecord.core.model.JobPhoto
 import com.kurtz.homerecord.core.model.Job
-import com.kurtz.homerecord.core.data.PhotoEntity
 import com.kurtz.homerecord.core.log.PhotoReportCell
 import com.kurtz.homerecord.core.log.PhotoReportContent
 import com.kurtz.homerecord.core.log.PhotoReportLayout
@@ -34,7 +35,7 @@ import kotlinx.coroutines.withContext
 /** What came of asking for a photo report. */
 enum class PhotoReportOutcome { Shared, NoneHere, Failed }
 
-fun PhotoEntity.toReportPhoto() = ReportPhoto(id, jobId, takenAt, path.takeIf { it.isNotBlank() }, roomId, stage, caption, deletedAt != null)
+fun JobPhoto.toReportPhoto() = ReportPhoto(id, jobId, takenAt, path.takeIf { it.isNotBlank() }, roomId, phase, caption, deleted)
 
 /**
  * Writes a job's photo report PDF for a date range into `cache/reports/` and opens the share sheet (AC-F28): the
@@ -65,7 +66,7 @@ class PhotoReportPdfMaker(
     /** The PDF, [Made.NoneHere] when no photo from those dates is on this phone, or null when it could not be written. */
     suspend fun make(jobId: String, from: LocalDate, to: LocalDate): Made? = withContext(Dispatchers.IO) {
         val job = db.jobDao().get(jobId) ?: return@withContext null
-        val photos = db.photoDao().listForJob(jobId)
+        val photos = db.photoDao().listForJob(jobId).map { it.toJobPhoto() }
         val rooms = photos.mapNotNull { it.roomId }.distinct().mapNotNull { id -> db.roomDao().get(id)?.let { id to it.name } }.toMap()
         val picked = PhotoReportPicker.pick(photos.map { it.toReportPhoto() }, jobId, from, to, zone(), rooms) { File(it).exists() }
         if (picked.photos.isEmpty()) return@withContext Made.NoneHere

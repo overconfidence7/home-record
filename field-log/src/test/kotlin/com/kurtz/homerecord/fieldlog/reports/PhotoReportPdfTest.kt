@@ -10,6 +10,7 @@ import com.kurtz.homerecord.core.data.toCompany
 import com.kurtz.homerecord.core.data.JobEntity
 import com.kurtz.homerecord.core.data.toJob
 import com.kurtz.homerecord.core.data.PhotoEntity
+import com.kurtz.homerecord.core.data.toJobPhoto
 import com.kurtz.homerecord.core.log.LogPdfOp
 import com.kurtz.homerecord.core.log.PhotoReportLayout
 import com.kurtz.homerecord.core.log.PhotoReportPicker
@@ -70,9 +71,10 @@ class PhotoReportPdfTest {
         assertThat(pages.map { p -> p.count { it is LogPdfOp.Image } }).containsExactly(4, 2).inOrder()
     }
 
+    @AcceptanceCriterion("AC-F28")
     @Test fun aPhotoNotDownloadedHasNoPath() {
         val p = PhotoEntity(id = "p1", homeId = "", jobId = "j1", path = "", takenAt = 1, createdAt = 1, updatedAt = 1)
-        assertThat(p.toReportPhoto().path).isNull()
+        assertThat(p.toJobPhoto().toReportPhoto().path).isNull()
     }
 
     @Test fun fileNameDropsCharactersAFileCannotHold() {
