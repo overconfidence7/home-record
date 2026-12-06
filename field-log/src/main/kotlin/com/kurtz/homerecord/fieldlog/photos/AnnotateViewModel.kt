@@ -7,7 +7,6 @@ import com.kurtz.homerecord.core.data.PhotoDao
 import com.kurtz.homerecord.core.photo.Annotation
 import com.kurtz.homerecord.core.photo.AnnotationCodec
 import com.kurtz.homerecord.core.photo.AnnotationEditor
-import com.kurtz.homerecord.core.photo.PhotoAnnotator
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

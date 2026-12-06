@@ -8,7 +8,6 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.media.ExifInterface
 import com.kurtz.homerecord.core.photo.Annotation
-import com.kurtz.homerecord.core.photo.AnnotatedImageRenderer
 import com.kurtz.homerecord.core.photo.ImageOrientation
 import com.kurtz.homerecord.core.photo.NormPoint
 import kotlinx.coroutines.Dispatchers

@@ -1,4 +1,8 @@
-package com.kurtz.homerecord.core.photo
+package com.kurtz.homerecord.fieldlog.photos
+
+import com.kurtz.homerecord.core.photo.Annotation
+import com.kurtz.homerecord.core.photo.AnnotationCodec
+import com.kurtz.homerecord.core.photo.NormPoint
 
 import android.content.Context
 import androidx.room.Room

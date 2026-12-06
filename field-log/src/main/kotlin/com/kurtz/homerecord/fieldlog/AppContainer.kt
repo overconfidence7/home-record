@@ -209,7 +209,7 @@ class AppContainer(private val app: Application) {
     }
 
     val photoAnnotator by lazy {
-        com.kurtz.homerecord.core.photo.PhotoAnnotator(
+        com.kurtz.homerecord.fieldlog.photos.PhotoAnnotator(
             db, com.kurtz.homerecord.fieldlog.photos.BitmapAnnotationRenderer, queueUpload = ::uploadMedia,
             companyId = { company.current?.companyId }, onChange = ::recordChange,
         )

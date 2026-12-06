@@ -1,7 +1,9 @@
-package com.kurtz.homerecord.core.photo
+package com.kurtz.homerecord.fieldlog.photos
 
 import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
+import com.kurtz.homerecord.core.photo.Annotation
+import com.kurtz.homerecord.core.photo.PhotoGallery
 import com.kurtz.homerecord.core.sync.TenantKind
 import com.kurtz.homerecord.core.sync.TenantRef
 
