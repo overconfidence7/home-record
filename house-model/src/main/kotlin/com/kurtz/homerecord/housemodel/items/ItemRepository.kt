@@ -12,6 +12,7 @@ import com.kurtz.homerecord.core.data.ConsumableEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.ItemEntity
 import com.kurtz.homerecord.core.data.MaintenanceTaskEntity
+import com.kurtz.homerecord.core.data.toReminders
 import com.kurtz.homerecord.core.data.PhotoEntity
 import com.kurtz.homerecord.core.data.WarrantyEntity
 import com.kurtz.homerecord.core.model.ItemCategory
@@ -162,7 +163,7 @@ class ItemRepository(
     /** HM-Home: attention rows, recent items and the shutoff count, as of today (AC-H2). */
     fun observeHomeSummary(homeId: String, pseudoNames: Map<String, String>): Flow<com.kurtz.homerecord.housemodel.home.HomeSummary> =
         combine(observeRows(homeId, pseudoNames), db.maintenanceTaskDao().observeFor(homeId)) { rows, tasks ->
-            com.kurtz.homerecord.housemodel.home.HomeSummaryBuilder.build(rows, tasks, today())
+            com.kurtz.homerecord.housemodel.home.HomeSummaryBuilder.build(rows, tasks.toReminders(), today())
         }
 
     /** The item page; emits null when the item is gone. */

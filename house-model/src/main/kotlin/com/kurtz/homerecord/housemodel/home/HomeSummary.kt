@@ -1,7 +1,7 @@
 package com.kurtz.homerecord.housemodel.home
 
-import com.kurtz.homerecord.core.data.MaintenanceTaskEntity
 import com.kurtz.homerecord.core.model.ItemCategory
+import com.kurtz.homerecord.core.model.Reminder
 import com.kurtz.homerecord.core.model.WarrantyStatus
 import com.kurtz.homerecord.housemodel.items.ItemRow
 import java.time.LocalDate
@@ -22,7 +22,7 @@ data class HomeSummary(
 object HomeSummaryBuilder {
     const val RECENT_LIMIT = 5
 
-    fun build(items: List<ItemRow>, tasks: List<MaintenanceTaskEntity>, today: LocalDate): HomeSummary {
+    fun build(items: List<ItemRow>, tasks: List<Reminder>, today: LocalDate): HomeSummary {
         val names = items.associate { it.id to it.name }
         val warranties = items.mapNotNull { row ->
             (row.warranty as? WarrantyStatus.Expiring)?.let { it to row }
@@ -44,7 +44,7 @@ object HomeSummaryBuilder {
         )
     }
 
-    private fun isOverdue(t: MaintenanceTaskEntity, today: LocalDate): Boolean {
+    private fun isOverdue(t: Reminder, today: LocalDate): Boolean {
         val due = runCatching { LocalDate.parse(t.dueOn) }.getOrNull() ?: return false
         val snoozed = t.snoozedUntil?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
         return due.isBefore(today) && (snoozed == null || !snoozed.isAfter(today))

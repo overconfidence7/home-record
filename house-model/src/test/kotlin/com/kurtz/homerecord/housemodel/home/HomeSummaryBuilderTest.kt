@@ -1,8 +1,8 @@
 package com.kurtz.homerecord.housemodel.home
 
 import com.google.common.truth.Truth.assertThat
-import com.kurtz.homerecord.core.data.MaintenanceTaskEntity
 import com.kurtz.homerecord.core.model.ItemCategory
+import com.kurtz.homerecord.core.model.Reminder
 import com.kurtz.homerecord.core.model.WarrantyStatus
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
 import com.kurtz.homerecord.housemodel.items.ItemRow
@@ -16,7 +16,7 @@ class HomeSummaryBuilderTest {
         ItemRow(id, name, make, model, cat, "x", "r", "Basement", w, at)
 
     private fun task(id: String, due: String, item: String? = null, snoozed: String? = null) =
-        MaintenanceTaskEntity(id = id, homeId = "h", itemId = item, title = "Task $id", dueOn = due, snoozedUntil = snoozed, createdAt = 0, updatedAt = 0)
+        Reminder(id = id, homeId = "h", itemId = item, title = "Task $id", dueOn = due, snoozedUntil = snoozed)
 
     @Test @AcceptanceCriterion("AC-H2")
     fun listsExpiringWarrantiesOverdueRemindersAndMissingMakeModel() {

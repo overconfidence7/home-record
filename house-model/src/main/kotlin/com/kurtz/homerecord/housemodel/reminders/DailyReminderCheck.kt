@@ -1,6 +1,6 @@
 package com.kurtz.homerecord.housemodel.reminders
 
-import com.kurtz.homerecord.core.data.MaintenanceTaskEntity
+import com.kurtz.homerecord.core.model.Reminder
 import java.time.Duration
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -30,9 +30,9 @@ object DailyReminderCheck {
     }
 
     /** The summary of [due] (already filtered to due-now reminders), or null when nothing is due and nothing should show. */
-    fun digest(due: List<MaintenanceTaskEntity>): ReminderDigest? {
+    fun digest(due: List<Reminder>): ReminderDigest? {
         if (due.isEmpty()) return null
-        val named = due.sortedWith(compareBy<MaintenanceTaskEntity> { maxOf(it.dueOn, it.snoozedUntil ?: "") }.thenBy { it.title.lowercase() })
+        val named = due.sortedWith(compareBy<Reminder> { maxOf(it.dueOn, it.snoozedUntil ?: "") }.thenBy { it.title.lowercase() })
             .take(NAMED)
             .map { it.title }
         return ReminderDigest(due.size, named)

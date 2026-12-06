@@ -4,6 +4,8 @@ import androidx.annotation.StringRes
 import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.data.MaintenanceTaskEntity
+import com.kurtz.homerecord.core.data.toReminders
+import com.kurtz.homerecord.core.model.Reminder
 import com.kurtz.homerecord.core.data.Sources
 import com.kurtz.homerecord.coreui.components.displayDate
 import com.kurtz.homerecord.housemodel.R
@@ -76,9 +78,9 @@ class ReminderRepository(
     }
 
     /** Live reminders of the home that are due now: what the daily notification counts (AC-C50). */
-    suspend fun dueNow(homeId: String): List<MaintenanceTaskEntity> {
+    suspend fun dueNow(homeId: String): List<Reminder> {
         val day = today()
-        return dao.listFor(homeId).filter { t -> t.dates()?.let { MaintenanceRule.dueToday(it, day) } == true }
+        return dao.listFor(homeId).filter { t -> t.dates()?.let { MaintenanceRule.dueToday(it, day) } == true }.toReminders()
     }
 
     /** Count of live reminders of the home, for asking for notification permission after the first one exists (AC-C50). */

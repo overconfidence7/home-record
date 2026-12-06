@@ -6,7 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.HomeEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
-import com.kurtz.homerecord.core.data.MaintenanceTaskEntity
+import com.kurtz.homerecord.core.model.Reminder
 import com.kurtz.homerecord.core.testing.AcceptanceCriterion
 import java.time.Duration
 import java.time.LocalDate
@@ -25,7 +25,7 @@ class DailyReminderCheckTest {
     private fun at(text: String) = ZonedDateTime.of(java.time.LocalDateTime.parse(text), zone)
 
     private fun task(id: String, title: String, dueOn: String, snoozedUntil: String? = null) =
-        MaintenanceTaskEntity(id = id, homeId = "h1", title = title, dueOn = dueOn, snoozedUntil = snoozedUntil, createdAt = 1, updatedAt = 1)
+        Reminder(id = id, homeId = "h1", title = title, dueOn = dueOn, snoozedUntil = snoozedUntil)
 
     @Test @AcceptanceCriterion("AC-C50")
     fun theNextRunIsTheComing0800Local() {

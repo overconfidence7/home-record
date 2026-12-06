@@ -38,4 +38,23 @@ class UpkeepMappersTest {
         assertThat(dale.email).isEqualTo("dale@example.com")
         assertThat(dale.notes).isEqualTo("Ask for Dale")
     }
+
+    // AC-C50: a reminder keeps its title, item, due day, interval, last done and snooze for Home and the daily check.
+    @Test fun reminderCarriesFields() {
+        val filter = listOf(
+            MaintenanceTaskEntity(
+                id = "t1", homeId = "h1", itemId = "i1", title = "Replace the furnace filter", intervalMonths = 3, dueOn = "2026-12-01",
+                lastDoneOn = "2026-09-01", snoozedUntil = "2026-12-08", seasonal = true, createdAt = 1, updatedAt = 1,
+            ),
+        ).toReminders().single()
+        assertThat(filter.id).isEqualTo("t1")
+        assertThat(filter.homeId).isEqualTo("h1")
+        assertThat(filter.itemId).isEqualTo("i1")
+        assertThat(filter.title).isEqualTo("Replace the furnace filter")
+        assertThat(filter.intervalMonths).isEqualTo(3)
+        assertThat(filter.dueOn).isEqualTo("2026-12-01")
+        assertThat(filter.lastDoneOn).isEqualTo("2026-09-01")
+        assertThat(filter.snoozedUntil).isEqualTo("2026-12-08")
+        assertThat(filter.seasonal).isTrue()
+    }
 }
