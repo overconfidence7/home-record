@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.housemanual
 
+import com.kurtz.homerecord.core.data.toItem
 import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import com.kurtz.homerecord.coreui.pages.PageSource
@@ -706,7 +707,7 @@ private val furnaceWarranty = com.kurtz.homerecord.core.data.WarrantyEntity(
 )
 
 private fun furnaceDetail(withWarranty: Boolean = true) = com.kurtz.homerecord.housemodel.items.ItemDetail(
-    item = furnaceEntity, category = ItemCategory.HEATING_COOLING, subtypeLabel = "Furnace", roomName = "Utility room",
+    item = furnaceEntity.toItem(), category = ItemCategory.HEATING_COOLING, subtypeLabel = "Furnace", roomName = "Utility room",
     warranty = furnaceWarranty.takeIf { withWarranty },
     status = if (withWarranty) WarrantyStatus.Expired("2026-09-20") else WarrantyStatus.Unknown, photos = emptyList(),
 )

@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.housemanual
 
+import com.kurtz.homerecord.core.data.toItem
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -174,7 +175,7 @@ class ItemPlaceScreenTest {
     }
 
     private fun detail(roomId: String?, roomName: String, x: Int? = null) = ItemDetail(
-        item = ItemEntity(id = "i1", homeId = "h1", roomId = roomId, category = "APPLIANCES", subtype = "refrigerator", name = "Refrigerator", planX = x, planY = x, createdAt = 0, updatedAt = 0),
+        item = ItemEntity(id = "i1", homeId = "h1", roomId = roomId, category = "APPLIANCES", subtype = "refrigerator", name = "Refrigerator", planX = x, planY = x, createdAt = 0, updatedAt = 0).toItem(),
         category = ItemCategory.APPLIANCES, subtypeLabel = "Refrigerator", roomName = roomName, warranty = null, status = WarrantyStatus.Unknown, photos = emptyList(),
     )
 

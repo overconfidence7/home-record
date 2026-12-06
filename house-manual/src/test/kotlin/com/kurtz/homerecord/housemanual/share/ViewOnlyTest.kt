@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.housemanual.share
 
+import com.kurtz.homerecord.core.data.toItem
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
@@ -107,7 +108,7 @@ class ViewOnlyTest {
             name = "Furnace", createdAt = 1, updatedAt = 1,
         )
         val detail = com.kurtz.homerecord.housemodel.items.ItemDetail(
-            item, com.kurtz.homerecord.core.model.ItemCategory.HEATING_COOLING, "Furnace", "Basement", null, com.kurtz.homerecord.core.model.WarrantyStatus.Unknown, emptyList(),
+            item.toItem(), com.kurtz.homerecord.core.model.ItemCategory.HEATING_COOLING, "Furnace", "Basement", null, com.kurtz.homerecord.core.model.WarrantyStatus.Unknown, emptyList(),
         )
         val consumable = com.kurtz.homerecord.core.model.Consumable(id = "c1", itemId = "i1", kind = com.kurtz.homerecord.core.model.ConsumableKind.FILTER, spec = "16x25x1 MERV 11")
         rule.setContent {

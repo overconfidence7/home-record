@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.housemanual.items
 
+import com.kurtz.homerecord.core.data.toItem
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -29,7 +30,7 @@ class ItemDetailShutoffTest {
     private val main = ShutoffChoice("main", "Water main", "Utility room")
 
     private fun state(linked: ShutoffChoice?, choices: List<ShutoffChoice>) = ItemDetailUiState(
-        loading = false, detail = ItemDetail(dishwasher, ItemCategory.APPLIANCES, "Dishwasher", "Kitchen", null, WarrantyStatus.Unknown, emptyList()),
+        loading = false, detail = ItemDetail(dishwasher.toItem(), ItemCategory.APPLIANCES, "Dishwasher", "Kitchen", null, WarrantyStatus.Unknown, emptyList()),
         shutoff = linked, shutoffChoices = choices,
     )
 
@@ -80,7 +81,7 @@ class ItemDetailShutoffTest {
         )
         val s = ItemDetailUiState(
             loading = false,
-            detail = ItemDetail(waterMain, ItemCategory.SHUTOFFS, "Water main", "Utility room", null, WarrantyStatus.Unknown, emptyList()),
+            detail = ItemDetail(waterMain.toItem(), ItemCategory.SHUTOFFS, "Water main", "Utility room", null, WarrantyStatus.Unknown, emptyList()),
         )
         rule.setContent { ItemDetailScreen(s, onEvent = {}) }
         rule.onNodeWithText("How to shut it off").assertIsDisplayed()
@@ -90,7 +91,7 @@ class ItemDetailShutoffTest {
 
     @Test
     fun anItemThatIsNotAShutoffKeepsItsNotesAtTheEnd() {
-        val s = state(null, emptyList()).let { it.copy(detail = it.detail?.copy(item = dishwasher.copy(notes = "Rinse aid every month"))) }
+        val s = state(null, emptyList()).let { it.copy(detail = it.detail?.copy(item = dishwasher.toItem().copy(notes = "Rinse aid every month"))) }
         rule.setContent { ItemDetailScreen(s, onEvent = {}) }
         rule.onNodeWithTag("hm_item_detail_shutoff_how").assertDoesNotExist()
         rule.onNodeWithText("Notes").performScrollTo().assertIsDisplayed()

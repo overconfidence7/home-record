@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.housemanual.items
 
+import com.kurtz.homerecord.core.data.toItem
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -36,7 +37,7 @@ class ItemDetailRemindersTest {
     private fun state(rows: List<ReminderRow>, snooze: String? = null) = ItemDetailUiState(
         loading = false,
         detail = ItemDetail(
-            ItemEntity(id = "f", homeId = "h1", category = ItemCategory.HEATING_COOLING.name, subtype = "furnace", name = "Furnace", createdAt = 1, updatedAt = 1),
+            ItemEntity(id = "f", homeId = "h1", category = ItemCategory.HEATING_COOLING.name, subtype = "furnace", name = "Furnace", createdAt = 1, updatedAt = 1).toItem(),
             ItemCategory.HEATING_COOLING, "Furnace", "Utility room", null, WarrantyStatus.Unknown, emptyList(),
         ),
         reminders = rows, reminderSnoozeFor = snooze, today = LocalDate.of(2026, 11, 6),

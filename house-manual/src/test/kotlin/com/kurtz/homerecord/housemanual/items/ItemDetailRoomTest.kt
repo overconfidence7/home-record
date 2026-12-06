@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.housemanual.items
 
+import com.kurtz.homerecord.core.data.toItem
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
@@ -29,7 +30,7 @@ class ItemDetailRoomTest {
     private fun state(roomId: String, roomName: String, choices: List<MoveChoice> = emptyList()) = ItemDetailUiState(
         loading = false,
         detail = ItemDetail(
-            ItemEntity(id = "dw", homeId = "h1", roomId = roomId, category = ItemCategory.APPLIANCES.name, subtype = "dishwasher", name = "Dishwasher", createdAt = 1, updatedAt = 1),
+            ItemEntity(id = "dw", homeId = "h1", roomId = roomId, category = ItemCategory.APPLIANCES.name, subtype = "dishwasher", name = "Dishwasher", createdAt = 1, updatedAt = 1).toItem(),
             ItemCategory.APPLIANCES, "Dishwasher", roomName, null, WarrantyStatus.Unknown, emptyList(),
         ),
         showMove = choices.isNotEmpty(), moveChoices = choices,

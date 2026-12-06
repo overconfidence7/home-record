@@ -86,7 +86,7 @@ internal fun isIsoDate(s: String) = runCatching { LocalDate.parse(s) }.isSuccess
 
 /** Everything the item page shows; [warranty] is null until one is looked up or entered (AC-H7). */
 data class ItemDetail(
-    val item: ItemEntity,
+    val item: Item,
     val category: ItemCategory,
     val subtypeLabel: String,
     val roomName: String,
@@ -179,7 +179,7 @@ class ItemRepository(
             val warranty = warranties.firstOrNull()
             val subtype = ItemCategory.subtype(item.subtype)
             ItemDetail(
-                item = item, category = ItemCategory.orOther(item.category), subtypeLabel = subtype?.let { strings(it.labelRes) } ?: item.subtype,
+                item = item.toItem(), category = ItemCategory.orOther(item.category), subtypeLabel = subtype?.let { strings(it.labelRes) } ?: item.subtype,
                 roomName = item.roomId?.let { rid -> rooms.firstOrNull { it.id == rid }?.name ?: pseudoNames[rid] }.orEmpty(),
                 warranty = warranty, status = WarrantyStatus.of(warranty?.endsOn, today().toString()), photos = photos.mapNotNull { it.toItemPhoto() },
                 wall = item.wallId?.let { wid ->

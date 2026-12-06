@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.fieldlog
 
+import com.kurtz.homerecord.core.data.toItem
 import androidx.compose.material.icons.rounded.Work
 import androidx.compose.ui.graphics.asImageBitmap
 import android.content.res.Configuration
@@ -2473,7 +2474,7 @@ private val waterHeaterWarranty = com.kurtz.homerecord.core.data.WarrantyEntity(
 
 private fun waterHeaterDetail(warranty: Boolean = true, item: com.kurtz.homerecord.core.data.ItemEntity = waterHeaterEntity) =
     com.kurtz.homerecord.housemodel.items.ItemDetail(
-        item = item, category = com.kurtz.homerecord.core.model.ItemCategory.WATER, subtypeLabel = "Water heater", roomName = "Utility room",
+        item = item.toItem(), category = com.kurtz.homerecord.core.model.ItemCategory.WATER, subtypeLabel = "Water heater", roomName = "Utility room",
         warranty = waterHeaterWarranty.takeIf { warranty },
         status = if (warranty) com.kurtz.homerecord.core.model.WarrantyStatus.Active("2032-10-21") else com.kurtz.homerecord.core.model.WarrantyStatus.Unknown,
         photos = emptyList(),

@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.housemanual.items
 
+import com.kurtz.homerecord.core.data.toItem
 import android.content.Context
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -28,7 +29,7 @@ class ItemShareTextTest {
     private val strings = { id: Int, args: Array<out Any> -> context.getString(id, *args) }
 
     private fun detail(make: String?, model: String?, serial: String?, status: WarrantyStatus) = ItemDetail(
-        ItemEntity(id = "f", homeId = "h1", category = ItemCategory.HEATING_COOLING.name, subtype = "furnace", name = "Basement furnace", make = make, model = model, serial = serial, createdAt = 1, updatedAt = 1),
+        ItemEntity(id = "f", homeId = "h1", category = ItemCategory.HEATING_COOLING.name, subtype = "furnace", name = "Basement furnace", make = make, model = model, serial = serial, createdAt = 1, updatedAt = 1).toItem(),
         ItemCategory.HEATING_COOLING, "Furnace", "Utility room", null, status, emptyList(),
     )
 

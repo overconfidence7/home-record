@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.housemanual.items
 
+import com.kurtz.homerecord.core.data.toItem
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -35,7 +36,7 @@ class ItemDetailPowerTest {
     )
 
     private fun show(feeding: List<FeedingBreaker>, events: MutableList<ItemDetailEvent>) = rule.setContent {
-        ItemDetailScreen(ItemDetailUiState(loading = false, detail = ItemDetail(fridge, ItemCategory.APPLIANCES, "Refrigerator", "Kitchen", null, WarrantyStatus.Unknown, emptyList()), feeding = feeding), onEvent = { events += it })
+        ItemDetailScreen(ItemDetailUiState(loading = false, detail = ItemDetail(fridge.toItem(), ItemCategory.APPLIANCES, "Refrigerator", "Kitchen", null, WarrantyStatus.Unknown, emptyList()), feeding = feeding), onEvent = { events += it })
     }
 
     @Test

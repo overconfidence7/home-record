@@ -1,5 +1,6 @@
 package com.kurtz.homerecord.fieldlog.house
 
+import com.kurtz.homerecord.core.data.toItem
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -37,7 +38,7 @@ class JobItemScreenTest {
         item = ItemEntity(
             id = "it1", homeId = "h1", roomId = "r1", category = "WATER", subtype = "water_heater", name = "Water heater",
             make = "Rheem", model = "XE50M06ST45U1", serial = "Q051826153", inServiceOn = "2026-10-21", createdAt = 1, updatedAt = 1,
-        ),
+        ).toItem(),
         category = ItemCategory.WATER, subtypeLabel = "Water heater", roomName = "Utility room", warranty = null,
         status = WarrantyStatus.Unknown, photos = emptyList(),
     )
