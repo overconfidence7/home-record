@@ -5013,3 +5013,70 @@ Walkthrough steps exercised by flows: field-log F01 Pass, field-log F02 Pass, fi
 Not built yet or skipped: handoff variants (no _tour.yaml for handoff)
 
 Tested: 102 device stages, 2396 unit tests, 222 backend tests, coverage 497/497 ACs. Passed: 99. New issues: 2. Critical: 0. Product gaps: n/a (judge entry follows).
+
+## QA judge 2026-12-05 (commit 00ff32d9)
+
+Judged the suite results for 00ff32d9 (run of 2026-12-06 01:25 UTC, 102 stages, 99 passed: both jank stages failed at 11%, handoff variants skipped; every H and F flow and X02 passed; 0 crashes, ANRs or StrictMode violations). `build` HEAD is ca40e9f3; after 00ff32d9 it adds four more cr:no-domain-models slices (House Manual contacts and documents) that this run did not test. Changes since the judged 58a4a58d are 16 cr:no-domain-models commits: Field Log Today, Clients, Jobs, Job overview, Clock, Schedule, Timesheets, Reports, the time export and the log, change order, job summary and photo report PDFs now take Job/Client/Member/Punch/JobPhoto/JobFile domain models; the House Manual item page takes Consumable and ServiceRecord. Type swaps only; no composable layout, string or theme changed.
+
+Verdict: House Manual: unchanged to the eye; Home still leads with search, Add item, Scan data plate and shutoffs, and the item page's Consumables, Reminders and Service history sections render as before the refactor. Nate would say first that the paywall still shows "Can't load prices", so he still can't see what Pro costs. / Field Log: Today, Jobs, Clock, Schedule, Reports and the signed change order look the same after the model swap, with job names, addresses and client names all in place. Nate would say first that the seeded Hale kitchen handoff and daily log PDF still look empty (job name only, no body), so the contractor-to-homeowner story doesn't show off on this data.
+
+No new findings.
+
+Auto entry review: the two `auto:jank` Majors (11% on both apps) are not flow errors, so no [judge: flow error] tag. I agree with the builder's reading that nothing that draws either list changed in this range: both apps rose in step, the overall janky share on SwiftShader (84%/91%) is runner-bound, and uiP50 held at 2.8 ms. A repeat over 10% on the next run should be treated as real.
+
+Screens opened this run (refactored areas in both apps): Field Log tour dark Today, tour 200% Jobs, F03 job overview, tour landscape Schedule, tour dark Clock, F13 Tomorrow on Today, F15 job summaries, F09b daily log PDF, F12 signed change order, crawler Clients list; House Manual tour dark Home, H07 item page (Consumables, Reminders), x-contacts, crawler Contacts at 200%, x-documents. Each matches its earlier judged state; no rule in docs/ui-standards.md fails on them. Known and not refiled: paywalls in H15, H17, H18b, H19 and F17 can't load prices because the runner has no RevenueCat key (Needs Nate); the F14 scanner can't load on the CI emulator; the 3D stage ran at 8.9 fps on SwiftShader (software renderer, not a device number); the F09b log PDF shows only the job name because the flow's job has no client, address or entries.
+
+### House Manual walkthrough
+
+| Step | Score | Note | Screenshot |
+| --- | --- | --- | --- |
+| H1 | Pass | Onboarding, Home with Add item, Scan data plate, Emergency | qa-results:latest/house-manual/screenshots/flow-H01-onboarding-H01-home-after-onboarding.png |
+| H2 | Pass | Rooms drawn, shape edit, stairs | qa-results:latest/house-manual/screenshots/flow-H02b-shape-doors-stairs-H02b-stairs.png |
+| H3 | Pass | Blueprint, room page, electrical layer, room 3D | qa-results:latest/house-manual/screenshots/flow-H03-blueprint-room-H03-3d-room.png |
+| H4 | Pass | Item form with make and model | qa-results:latest/house-manual/screenshots/flow-H04-add-item-H04-item-form.png |
+| H5 | Pass | Type picker, items by category and room | qa-results:latest/house-manual/screenshots/flow-H05-add-items-H05-type-picker.png |
+| H6 | Pass | By category, by room, Expired filter | qa-results:latest/house-manual/screenshots/flow-H06-items-H06-items-expired.png |
+| H7 | Pass | Place on plan, on a wall, move to room, reminder; Consumables and Reminders sections render after the domain-model change | qa-results:latest/house-manual/screenshots/flow-H07-item-page-H07-item-reminders.png |
+| H8 | Pass | Item readable offline | qa-results:latest/house-manual/screenshots/flow-H08-offline-item-H08-offline-item.png |
+| H9 | Pass | Wall outline and photo in 3D | qa-results:latest/house-manual/screenshots/flow-H09-wall-photo-H09-wall-in-3d.png |
+| H10 | Pass | Floor, all floors and kitchen 3D | qa-results:latest/house-manual/screenshots/flow-H10-3d-H10-all-floors-3d.png |
+| H11 | Pass | Pipe on wall photo, blueprint, 3D and search | qa-results:latest/house-manual/screenshots/flow-H11-overlay-pipe-H11-3d-pipe.png |
+| H12 | Pass | Panel, slot 12 Refrigerator, search, mapping | qa-results:latest/house-manual/screenshots/flow-H12-breaker-panel-H12-search-panel-highlight.png |
+| H13 | Pass | Emergency from Home, item and tile | qa-results:latest/house-manual/screenshots/flow-H13-emergency-H13-emergency.png |
+| H14 | Pass | Due now and Upcoming, Done, zone | qa-results:latest/house-manual/screenshots/flow-H14-reminders-H14-reminders-done.png |
+| H15 | Pass | Paywall on free, PDF shared | qa-results:latest/house-manual/screenshots/flow-H15-home-report-H15-report-share.png |
+| H16 | Pass | Backup, wrong passphrase, restore | qa-results:latest/house-manual/screenshots/flow-H16-backup-restore-H16-restored-house.png |
+| H17 | Pass | Sign in, second phone, edit arrives | qa-results:latest/house-manual/screenshots/flow-H17b-second-phone-H17b-edit-arrived.png |
+| H18 | Pass | File and claim-link imports | qa-results:latest/handoff/screenshots/flow-X02-claim-link-X02-house-after-claim.png |
+| H19 | Clunky | Paywall shows "Can't load prices" with Retry (no RevenueCat key on the runner) | qa-results:latest/house-manual/screenshots/flow-H19-paywall-H19-paywall.png |
+
+Not built yet: none.
+
+### Field Log walkthrough
+
+| Step | Score | Note | Screenshot |
+| --- | --- | --- | --- |
+| F1 | Pass | Welcome, sign in, code, empty Today with Add a job | qa-results:latest/field-log/screenshots/flow-F01-welcome-F01-today-empty.png |
+| F2 | Pass | Invite code, lead, remove | qa-results:latest/field-log/screenshots/flow-F02-invite-join-F02-team-lead.png |
+| F3 | Pass | Jobs list and overview read from the Job model unchanged: name, address, client subtitle; 200% rows readable | qa-results:latest/field-log/screenshots/flow-F03-jobs-F03-job-overview.png |
+| F4 | Pass | Clock with crew card in every variant | qa-results:latest/field-log/screenshots/tour-dark-clock.png |
+| F5 | Pass | Catalog and unit tests; no flow | qa-results:latest/field-log/screenshots/tour-font200-clock.png |
+| F6 | Pass | Timesheets flow passes; hours empty state | qa-results:latest/field-log/screenshots/flow-F09-daily-log-F09-daily-log-reports-delays.png |
+| F7 | Pass | Markup with version history | qa-results:latest/field-log/screenshots/flow-F07c-markup-F07c-version-history.png |
+| F8 | Pass | Capture, photos by day, gallery link | qa-results:latest/field-log/screenshots/flow-F08b-capture-photo-F08b-photos-today.png |
+| F9 | Pass | Log with weather and delay, sent, changed since sent | qa-results:latest/field-log/screenshots/flow-F09b-log-send-F09b-log-sent.png |
+| F10 | Pass | Job 3D, behind the wall, installed item, handoff sent | qa-results:latest/field-log/screenshots/flow-F10e-handoff-send-F10e-handoff-sent.png |
+| F11 | Pass | Task pin on plan and file | qa-results:latest/field-log/screenshots/flow-F11b-task-pin-F11b-house-pin.png |
+| F12 | Pass | Signed change order, share, duplicate | qa-results:latest/field-log/screenshots/flow-F12-change-order-F12-change-order-signed.png |
+| F13 | Pass | Week view, conflict, Tomorrow on Today (Smith deck · Hale kitchen) | qa-results:latest/field-log/screenshots/flow-F13-schedule-F13-today-tomorrow.png |
+| F14 | Pass | Receipt form, materials by job (scanner unavailable on CI) | qa-results:latest/field-log/screenshots/flow-F14-materials-F14-receipt-form.png |
+| F15 | Pass | Hours, photo reports, job summaries | qa-results:latest/field-log/screenshots/flow-F15-reports-F15-job-summaries.png |
+| F16 | Pass | Saved here, then synced | qa-results:latest/field-log/screenshots/flow-F16-offline-F16-offline-synced.png |
+| F17 | Pass | Trial and lapsed plan (prices not loaded on the runner) | qa-results:latest/field-log/screenshots/flow-F17-trial-expiry-F17-plan-lapsed.png |
+| F18 | Pass | Every More screen opens | qa-results:latest/field-log/screenshots/flow-F18-more-F18-settings.png |
+
+Not built yet: none.
+
+Coverage note: the auto entry reports coverage 497/497 ACs; no ticked task is without tests or flows.
+
+Judged: 15 screenshots opened (of 2043 PNGs on the branch; the UI did not change, so I sampled the screens the refactor touches), 37 walkthrough steps. New issues: 0. Product gaps: 0.
