@@ -16,6 +16,13 @@ class RoomMappersTest {
         assertThat(room.kind).isEqualTo("KITCHEN")
         assertThat(room.color).isEqualTo(7)
         assertThat(room.notes).isEqualTo("Shutoff under the sink")
+        assertThat(room.placed).isTrue()
+    }
+
+    // AC-F48: a room typed on FL-JobEdit has no outline yet, so it is unplaced.
+    @Test fun emptyOutlineIsUnplaced() {
+        assertThat(RoomEntity(id = "r", floorId = "f", name = "Bath", createdAt = 1, updatedAt = 1).toHouseRoom().placed).isFalse()
+        assertThat(RoomEntity(id = "r", floorId = "f", name = "Bath", polygonJson = " [ ] ", createdAt = 1, updatedAt = 1).toHouseRoom().placed).isFalse()
     }
 
     // AC-C38: the list mapper keeps every room in order.

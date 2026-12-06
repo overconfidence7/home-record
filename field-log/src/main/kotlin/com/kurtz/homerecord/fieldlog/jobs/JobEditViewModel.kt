@@ -13,6 +13,8 @@ import com.kurtz.homerecord.core.data.MemberDao
 import com.kurtz.homerecord.core.data.RoomDao
 import com.kurtz.homerecord.core.data.RoomEntity
 import com.kurtz.homerecord.core.data.Sources
+import com.kurtz.homerecord.core.data.toHouseRooms
+import com.kurtz.homerecord.core.model.HouseRoom
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -191,8 +193,8 @@ class JobEditViewModel(
         }
     }
 
-    private suspend fun jobRooms(homeId: String): List<RoomEntity> =
-        floors.listFor(homeId).flatMap { rooms.listFor(it.id) }
+    private suspend fun jobRooms(homeId: String): List<HouseRoom> =
+        floors.listFor(homeId).flatMap { rooms.listFor(it.id).toHouseRooms() }
 
     /**
      * Rooms typed on the form live on the job's own home (created with its first room) as unplaced

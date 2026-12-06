@@ -3,11 +3,12 @@ package com.kurtz.homerecord.fieldlog.jobs
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.data.RoomEntity
 import com.kurtz.homerecord.core.data.RoomUsage
+import com.kurtz.homerecord.core.data.toHouseRoom
 import org.junit.Test
 
 // AC-F48, ui-standards rule 16 (cr:fl-jobedit-room-delete): only an unplaced, empty room comes off FL-JobEdit without a confirm.
 class RoomRemovalTest {
-    private fun room(polygon: String = "[]") = RoomEntity(id = "r1", floorId = "f1", name = "Kitchen", polygonJson = polygon, createdAt = 1, updatedAt = 1)
+    private fun room(polygon: String = "[]") = RoomEntity(id = "r1", floorId = "f1", name = "Kitchen", polygonJson = polygon, createdAt = 1, updatedAt = 1).toHouseRoom()
     private val none = RoomUsage(0, 0, 0)
 
     @Test fun aRoomNotSavedYetGoesAtOnce() {
