@@ -32,3 +32,13 @@ data class Item(
     val createdAt: Long,
     val source: String,
 )
+
+/** A photo on the item page (AC-H7): the hero and the photos row. Sync keys and tags stay on the entity. */
+data class ItemPhoto(
+    val id: String,
+    val itemId: String,
+    /** Where the bytes sit on this phone; "" when the photo is on another phone and not downloaded yet. */
+    val path: String,
+    val thumbPath: String?,
+    val takenAt: Long,
+)

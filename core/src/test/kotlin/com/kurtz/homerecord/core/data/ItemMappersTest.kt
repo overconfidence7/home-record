@@ -42,4 +42,15 @@ class ItemMappersTest {
         assertThat(fridge.createdAt).isEqualTo(5)
         assertThat(fridge.source).isEqualTo("field-log")
     }
+
+    // AC-H7: the item page's photos keep their path for the hero and the photos row; a room photo is not an item photo.
+    @Test fun itemPhotoCarriesPath() {
+        val photo = PhotoEntity(id = "p1", homeId = "h1", itemId = "fridge", path = "/media/p1.jpg", thumbPath = "/media/p1_t.jpg", takenAt = 42, createdAt = 1, updatedAt = 2).toItemPhoto()
+        assertThat(photo?.id).isEqualTo("p1")
+        assertThat(photo?.itemId).isEqualTo("fridge")
+        assertThat(photo?.path).isEqualTo("/media/p1.jpg")
+        assertThat(photo?.thumbPath).isEqualTo("/media/p1_t.jpg")
+        assertThat(photo?.takenAt).isEqualTo(42)
+        assertThat(PhotoEntity(id = "p2", homeId = "h1", roomId = "kitchen", path = "/media/p2.jpg", takenAt = 1, createdAt = 1, updatedAt = 1).toItemPhoto()).isNull()
+    }
 }
