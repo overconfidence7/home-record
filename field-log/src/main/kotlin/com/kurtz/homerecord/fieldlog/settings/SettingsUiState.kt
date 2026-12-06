@@ -1,6 +1,6 @@
 package com.kurtz.homerecord.fieldlog.settings
 
-import com.kurtz.homerecord.core.photo.FileStorage
+import com.kurtz.homerecord.fieldlog.files.FileStorage
 import com.kurtz.homerecord.core.units.UnitSystem
 
 /**

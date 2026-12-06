@@ -2,7 +2,7 @@ package com.kurtz.homerecord.fieldlog.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.kurtz.homerecord.core.photo.FileStorage
+import com.kurtz.homerecord.fieldlog.files.FileStorage
 import com.kurtz.homerecord.core.units.UnitSystem
 import com.kurtz.homerecord.core.units.UnitsStore
 import kotlinx.coroutines.CoroutineDispatcher

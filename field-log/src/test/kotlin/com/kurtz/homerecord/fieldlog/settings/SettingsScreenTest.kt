@@ -10,7 +10,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.google.common.truth.Truth.assertThat
 import com.kurtz.homerecord.core.company.CompanyRole
-import com.kurtz.homerecord.core.photo.FileStorage
+import com.kurtz.homerecord.fieldlog.files.FileStorage
 import com.kurtz.homerecord.core.units.UnitSystem
 import com.kurtz.homerecord.coreui.theme.Brand
 import com.kurtz.homerecord.coreui.theme.HomeRecordTheme

@@ -1,4 +1,4 @@
-package com.kurtz.homerecord.core.photo
+package com.kurtz.homerecord.fieldlog.files
 
 import com.kurtz.homerecord.core.company.ApiFailure
 import com.kurtz.homerecord.core.company.ApiResult
@@ -6,6 +6,9 @@ import com.kurtz.homerecord.core.data.HomeRecordDatabase
 import com.kurtz.homerecord.core.media.MediaCache
 import com.kurtz.homerecord.core.media.MediaTransferApi
 import com.kurtz.homerecord.core.media.MediaUploader
+import com.kurtz.homerecord.core.photo.JobFiles
+import com.kurtz.homerecord.core.photo.OnPhone
+import com.kurtz.homerecord.core.photo.UploadStatus
 import com.kurtz.homerecord.core.sync.TenantRef
 import java.io.File
 import kotlinx.coroutines.CoroutineDispatcher
@@ -14,28 +17,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
-/** Where a file's upload to R2 stands, for the row on the Files tab (AC-F19). */
-enum class UploadStatus {
-    None, Waiting, Uploading, Failed, Uploaded;
-
-    companion object {
-        /** A `media_upload` row's state as the file list shows it; "uploaded" means the bytes are already in R2. */
-        fun of(state: String?): UploadStatus = when (state) {
-            null -> None
-            "uploading" -> Uploading
-            "failed" -> Failed
-            "done", MediaUploader.STATE_UPLOADED -> Uploaded
-            else -> Waiting
-        }
-    }
-}
-
 /** Storage the app holds for job files: marked Available offline versus downloads that "Free up" can drop (AC-F20). */
 data class FileStorage(val offlineBytes: Long, val cachedBytes: Long) {
     val totalBytes get() = offlineBytes + cachedBytes
 }
-
-enum class OnPhone { Ready, NoNetwork, NotUploaded, Failed }
 
 /**
  * Moves job file bytes between the phone and R2 (AC-F19, AC-F20). Files marked Available offline live in [offlineDir];
@@ -91,7 +76,7 @@ class JobFileTransfers(
                 jobFiles.setLocal(id, true, dest.absolutePath)
             }
             !on && src.parentFile == offlineDir && row.r2Key != null -> {
-                val back = cache.fileFor(row.r2Key)
+                val back = cache.fileFor(checkNotNull(row.r2Key))
                 withContext(io) { move(src, back) }
                 jobFiles.setLocal(id, false, back.absolutePath)
             }

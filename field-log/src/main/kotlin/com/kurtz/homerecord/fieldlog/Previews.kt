@@ -366,7 +366,7 @@ fun MoreLeadPreview() = Frame { MoreScreen(MoreUiState("Kurtz Electric", Company
 fun SettingsPreview() = Frame {
     com.kurtz.homerecord.fieldlog.settings.SettingsScreen(
         com.kurtz.homerecord.fieldlog.settings.SettingsUiState(
-            storage = com.kurtz.homerecord.core.photo.FileStorage(24_500_000, 112_000_000),
+            storage = com.kurtz.homerecord.fieldlog.files.FileStorage(24_500_000, 112_000_000),
         ),
         {},
     )
@@ -378,7 +378,7 @@ fun SettingsMetricOffPreview() = Frame {
     com.kurtz.homerecord.fieldlog.settings.SettingsScreen(
         com.kurtz.homerecord.fieldlog.settings.SettingsUiState(
             com.kurtz.homerecord.core.units.UnitSystem.METRIC, notificationsOn = false,
-            storage = com.kurtz.homerecord.core.photo.FileStorage(2_400_000, 0),
+            storage = com.kurtz.homerecord.fieldlog.files.FileStorage(2_400_000, 0),
         ),
         {},
     )

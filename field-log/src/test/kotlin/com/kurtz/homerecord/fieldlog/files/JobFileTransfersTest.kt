@@ -1,4 +1,4 @@
-package com.kurtz.homerecord.core.photo
+package com.kurtz.homerecord.fieldlog.files
 
 import android.content.Context
 import androidx.room.Room
@@ -13,6 +13,9 @@ import com.kurtz.homerecord.core.media.MediaCacheSettings
 import com.kurtz.homerecord.core.media.MediaTransferApi
 import com.kurtz.homerecord.core.media.Presigned
 import com.kurtz.homerecord.core.media.PutOutcome
+import com.kurtz.homerecord.core.photo.JobFiles
+import com.kurtz.homerecord.core.photo.OnPhone
+import com.kurtz.homerecord.core.photo.UploadStatus
 import com.kurtz.homerecord.core.sync.TenantKind
 import com.kurtz.homerecord.core.sync.TenantRef
 import java.io.File

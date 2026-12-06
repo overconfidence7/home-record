@@ -1,7 +1,7 @@
 package com.kurtz.homerecord.fieldlog.settings
 
 import com.google.common.truth.Truth.assertThat
-import com.kurtz.homerecord.core.photo.FileStorage
+import com.kurtz.homerecord.fieldlog.files.FileStorage
 import com.kurtz.homerecord.core.units.UnitSystem
 import com.kurtz.homerecord.core.units.UnitsStore
 import kotlinx.coroutines.Dispatchers

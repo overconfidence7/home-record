@@ -404,7 +404,7 @@ class AppContainer(private val app: Application) {
     )
 
     val jobFileTransfers by lazy {
-        com.kurtz.homerecord.core.photo.JobFileTransfers(
+        com.kurtz.homerecord.fieldlog.files.JobFileTransfers(
             db, mediaApi, mediaCache, java.io.File(app.filesDir, "offline-files"),
             tenant = { company.current?.companyId?.let { TenantRef(TenantKind.Company, it) } }, jobFiles = jobFiles,
         )
