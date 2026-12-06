@@ -17,8 +17,10 @@ class DocumentMappersTest {
         assertThat(manual.size).isEqualTo(2_411_520)
         assertThat(manual.createdAt).isEqualTo(5)
         assertThat(manual.isPdf).isTrue()
+        assertThat(manual.path).isEqualTo("/media/d1.pdf")
         val receipt = DocumentEntity(id = "d2", homeId = "h1", name = "Receipt.jpg", path = "", mime = "image/jpeg", createdAt = 1, updatedAt = 1).toHomeDocument()
         assertThat(receipt.isPdf).isFalse()
         assertThat(receipt.itemId).isNull()
+        assertThat(receipt.path).isEmpty()
     }
 }

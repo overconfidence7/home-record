@@ -3,6 +3,7 @@ package com.kurtz.homerecord.housemodel.documents
 import com.kurtz.homerecord.core.Ids
 import com.kurtz.homerecord.core.data.DocumentEntity
 import com.kurtz.homerecord.core.data.HomeRecordDatabase
+import com.kurtz.homerecord.core.data.toHomeDocument
 import com.kurtz.homerecord.core.data.toHomeDocuments
 import com.kurtz.homerecord.core.media.DocumentFiles
 import com.kurtz.homerecord.core.model.HomeDocument
@@ -37,7 +38,7 @@ class DocumentRepository(
                 .sortedBy { it.name.lowercase() }
         }
 
-    suspend fun find(id: String): DocumentEntity? = db.documentDao().get(id)
+    suspend fun find(id: String): HomeDocument? = db.documentDao().get(id)?.toHomeDocument()
 
     /** Copies [uri] into storage and files it; null when it is not a readable PDF or image. */
     suspend fun add(homeId: String, scope: DocumentScope, uri: String, folder: String = "", name: String? = null): String? {
