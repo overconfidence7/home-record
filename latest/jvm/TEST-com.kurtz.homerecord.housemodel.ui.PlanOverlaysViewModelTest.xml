@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.ui.PlanOverlaysViewModelTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:49.583Z" hostname="runnervm5g69j" time="0.339">
+  <properties/>
+  <testcase name="switchingFloorsWhileDrawingDropsTheRun" classname="com.kurtz.homerecord.housemodel.ui.PlanOverlaysViewModelTest" time="0.056"/>
+  <testcase name="overlaysModeLeavesRoomsAloneAndNeedsARoomToDrawIn" classname="com.kurtz.homerecord.housemodel.ui.PlanOverlaysViewModelTest" time="0.042"/>
+  <testcase name="openingOnAnOverlayStartsInOverlaysModeOnItsFloorWithItPicked" classname="com.kurtz.homerecord.housemodel.ui.PlanOverlaysViewModelTest" time="0.03"/>
+  <testcase name="editingKeepsThePointsAndChangesTheFields" classname="com.kurtz.homerecord.housemodel.ui.PlanOverlaysViewModelTest" time="0.04"/>
+  <testcase name="draggingAPointMovesItAndDeleteRemovesTheOverlay" classname="com.kurtz.homerecord.housemodel.ui.PlanOverlaysViewModelTest" time="0.036"/>
+  <testcase name="aRunDrawnOnThePlanIsSavedInWholePlanInchesUnderTheRoomItStartsIn" classname="com.kurtz.homerecord.housemodel.ui.PlanOverlaysViewModelTest" time="0.034"/>
+  <testcase name="theFloorShowsOnlyItsOwnPlanOverlays" classname="com.kurtz.homerecord.housemodel.ui.PlanOverlaysViewModelTest" time="0.032"/>
+  <testcase name="aSpotOutsideEveryRoomGoesToTheNearestRoomAndPointsAreNotClampedToAWall" classname="com.kurtz.homerecord.housemodel.ui.PlanOverlaysViewModelTest" time="0.029"/>
+  <testcase name="theModeThePointsAndTheFormSurviveProcessDeath" classname="com.kurtz.homerecord.housemodel.ui.PlanOverlaysViewModelTest" time="0.035"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

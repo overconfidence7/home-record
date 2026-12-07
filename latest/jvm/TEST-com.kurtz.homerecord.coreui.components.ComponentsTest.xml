@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.coreui.components.ComponentsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:28.146Z" hostname="runnervm5g69j" time="14.123">
+  <properties/>
+  <testcase name="discardPromptAppearsWhenDirty" classname="com.kurtz.homerecord.coreui.components.ComponentsTest" time="12.214"/>
+  <testcase name="emptyStateActionFires" classname="com.kurtz.homerecord.coreui.components.ComponentsTest" time="0.127"/>
+  <testcase name="cleanFormClosesImmediately" classname="com.kurtz.homerecord.coreui.components.ComponentsTest" time="0.116"/>
+  <testcase name="errorStateRetryFires" classname="com.kurtz.homerecord.coreui.components.ComponentsTest" time="0.095"/>
+  <testcase name="linkChipOpens" classname="com.kurtz.homerecord.coreui.components.ComponentsTest" time="0.111"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.media.MediaDownloadsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:30:00.634Z" hostname="runnervm5g69j" time="0.543">
+  <properties/>
+  <testcase name="droppedFromCacheDownloadsAgain" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.045"/>
+  <testcase name="documentFromAnotherPhoneDownloadsOnce" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.038"/>
+  <testcase name="twoAsksForTheSamePhotoFetchItOnce" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.07"/>
+  <testcase name="pulledVoiceMemoDownloadsByKey" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.042"/>
+  <testcase name="pulledReceiptDownloadsByKey" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.051"/>
+  <testcase name="notUploadedOfflineAndFailedLeaveThePathEmpty" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.044"/>
+  <testcase name="photoOnPhoneIsNotDownloadedAgain" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.044"/>
+  <testcase name="missingListsPathsNotOnThePhone" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.029"/>
+  <testcase name="pulledWallPhotoDownloadsBothFilesOnce" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.08"/>
+  <testcase name="wallPhotoWithoutKeysOrOfflineKeepsItsPlainTile" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.053"/>
+  <testcase name="pulledPhotoDownloadsByKeyAndKeepsUpdatedAt" classname="com.kurtz.homerecord.core.media.MediaDownloadsTest" time="0.042"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

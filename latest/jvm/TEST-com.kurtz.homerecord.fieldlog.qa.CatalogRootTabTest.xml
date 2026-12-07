@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.qa.CatalogRootTabTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:18.311Z" hostname="runnervm5g69j" time="0.311">
+  <properties/>
+  <testcase name="rootEntriesNameTheirTabAndOthersNone" classname="com.kurtz.homerecord.fieldlog.qa.CatalogRootTabTest" time="0.053"/>
+  <testcase name="jobTabEntriesAreDrawnUnderTheJobBar" classname="com.kurtz.homerecord.fieldlog.qa.CatalogRootTabTest" time="0.108"/>
+  <testcase name="shellFrameDrawsTheBarWithTheTabSelected" classname="com.kurtz.homerecord.fieldlog.qa.CatalogRootTabTest" time="0.143"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

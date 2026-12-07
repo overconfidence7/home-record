@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.RemindersViewModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:00.618Z" hostname="runnervm5g69j" time="0.271">
+  <properties/>
+  <testcase name="openingTheTabWritesWarrantyRemindersForStoredWarranties" classname="com.kurtz.homerecord.housemanual.RemindersViewModelTest" time="0.058"/>
+  <testcase name="openFormSurvivesProcessDeath" classname="com.kurtz.homerecord.housemanual.RemindersViewModelTest" time="0.032"/>
+  <testcase name="doneRollsARecurringReminderForwardIntoUpcoming" classname="com.kurtz.homerecord.housemanual.RemindersViewModelTest" time="0.036"/>
+  <testcase name="pickingAZoneSeedsSeasonalTasksAndMarksTheChip" classname="com.kurtz.homerecord.housemanual.RemindersViewModelTest" time="0.041"/>
+  <testcase name="addReminderNeedsTitleAndDateThenListsIt" classname="com.kurtz.homerecord.housemanual.RemindersViewModelTest" time="0.027"/>
+  <testcase name="snoozeMovesADueReminderToUpcomingAndClosesTheMenu" classname="com.kurtz.homerecord.housemanual.RemindersViewModelTest" time="0.035"/>
+  <testcase name="aViewerOpeningTheTabWritesNothing" classname="com.kurtz.homerecord.housemanual.RemindersViewModelTest" time="0.03"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.coreui.shell.TabViewModelLifetimeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:52.838Z" hostname="runnervm5g69j" time="1.296">
+  <properties/>
+  <testcase name="hiddenTabsScreenAndSavedStateSurviveProcessDeath" classname="com.kurtz.homerecord.coreui.shell.TabViewModelLifetimeTest" time="0.462"/>
+  <testcase name="aScreenLeavingItsTabsStackIsCleared" classname="com.kurtz.homerecord.coreui.shell.TabViewModelLifetimeTest" time="0.39"/>
+  <testcase name="switchingToATabCreatesItsViewModelOnce" classname="com.kurtz.homerecord.coreui.shell.TabViewModelLifetimeTest" time="0.181"/>
+  <testcase name="returningToATabKeepsItsViewModel" classname="com.kurtz.homerecord.coreui.shell.TabViewModelLifetimeTest" time="0.247"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

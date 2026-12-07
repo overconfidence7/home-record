@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.material.JobMaterialsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:59.932Z" hostname="runnervm5g69j" time="0.276">
+  <properties/>
+  <testcase name="editKeepsTheIdAndDeleteHidesIt" classname="com.kurtz.homerecord.core.material.JobMaterialsTest" time="0.07"/>
+  <testcase name="receiptUploadsOnceAndKeepsItsKeyUntilReplaced" classname="com.kurtz.homerecord.core.material.JobMaterialsTest" time="0.048"/>
+  <testcase name="needsAJobAndAnAmount" classname="com.kurtz.homerecord.core.material.JobMaterialsTest" time="0.056"/>
+  <testcase name="noReceiptNoUpload" classname="com.kurtz.homerecord.core.material.JobMaterialsTest" time="0.037"/>
+  <testcase name="saveTrimsAndQueuesOneChange" classname="com.kurtz.homerecord.core.material.JobMaterialsTest" time="0.044"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

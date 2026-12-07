@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="96.083" timestamp="2026-12-07T01:31:53">
+    <testcase id="x-share" name="x-share" classname="x-share" file="/home/runner/work/home-record/home-record/qa/flows/house-manual/x-share.yaml" time="96.055" timestamp="2026-12-07T01:31:53" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

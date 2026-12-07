@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.documents.DocumentRepositoryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:45.379Z" hostname="runnervm5g69j" time="0.129">
+  <properties/>
+  <testcase name="scopesSeparateHomeRoomAndItemDocuments" classname="com.kurtz.homerecord.housemodel.documents.DocumentRepositoryTest" time="0.04"/>
+  <testcase name="foldersGroupRenameMoveAttachAndDelete" classname="com.kurtz.homerecord.housemodel.documents.DocumentRepositoryTest" time="0.052"/>
+  <testcase name="addsPdfAndImageAndRefusesOtherTypes" classname="com.kurtz.homerecord.housemodel.documents.DocumentRepositoryTest" time="0.034"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

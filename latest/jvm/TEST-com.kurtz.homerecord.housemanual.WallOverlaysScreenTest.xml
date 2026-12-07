@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:03.306Z" hostname="runnervm5g69j" time="1.148">
+  <properties/>
+  <testcase name="withoutAPhotoTheFormOffersAddPhotoAndNothingLinked" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.114"/>
+  <testcase name="aTapOnARunPicksItAndATapOnBareWallClearsThePick" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.081"/>
+  <testcase name="theFormShowsTheLinkedItemAndPhotoWithReplaceAndRemove" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.096"/>
+  <testcase name="theRoomPageListsItsOverlaysAndOpensTheirWall" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.073"/>
+  <testcase name="deleteAsksFirst" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.094"/>
+  <testcase name="theFormAsksForAKindAndOffersEveryFieldAndTheKindSheet" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.203"/>
+  <testcase name="addOverlayStartsDrawingAndTapsOnTheWallAddPointsInWallSpace" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.071"/>
+  <testcase name="aHouseWithNoItemsSaysSoInsteadOfASearch" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.047"/>
+  <testcase name="thePickedOverlayShowsTheItemItServesAndItsPhoto" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.06"/>
+  <testcase name="draggingAPointOfThePickedRunMovesItAndEditAndDeleteAreThere" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.078"/>
+  <testcase name="whileDrawingATapAddsThePointUnderTheFinger" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.059"/>
+  <testcase name="theItemSheetSearchesPicksAndOffersClearWhenNothingMatches" classname="com.kurtz.homerecord.housemanual.WallOverlaysScreenTest" time="0.163"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

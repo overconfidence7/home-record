@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:48.152Z" hostname="runnervm5g69j" time="0.013">
+  <properties/>
+  <testcase name="unencodedLitWallsOnTheLightSurfaceAreDrawn" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.003"/>
+  <testcase name="aRoomViewFilledWithWallsIsDrawnOnEitherSurface" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.001"/>
+  <testcase name="standingInsideARoomFilledWithWallsIsDrawn" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.001"/>
+  <testcase name="aBlackViewOnTheDarkSurfaceIsStillNotDrawn" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.001"/>
+  <testcase name="aBlankWhiteOrBlackFrameIsNotDrawn" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.001"/>
+  <testcase name="aFaintWashedOutSlabOnWhiteIsNotDrawn" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.0"/>
+  <testcase name="nameTagsAloneOnABlankViewAreNotDrawn" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.0"/>
+  <testcase name="wallsAndFloorOnTheBackgroundAreDrawn" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.001"/>
+  <testcase name="anAllWhiteOrAllSurfaceRoomViewIsNotDrawn" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.002"/>
+  <testcase name="aGentleGradientCountsAsOneBackground" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.001"/>
+  <testcase name="oneWallFillingTheViewIsDrawn" classname="com.kurtz.homerecord.housemodel.scene.SceneFrameCheckTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

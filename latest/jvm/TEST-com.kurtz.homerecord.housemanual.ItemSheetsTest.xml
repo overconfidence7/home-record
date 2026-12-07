@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.ItemSheetsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:48.425Z" hostname="runnervm5g69j" time="0.292">
+  <properties/>
+  <testcase name="plateSheetShowsRepeatedLinesWithoutCrashing" classname="com.kurtz.homerecord.housemanual.ItemSheetsTest" time="0.094"/>
+  <testcase name="attachSheetReachesTheLastDocumentAt200PercentText" classname="com.kurtz.homerecord.housemanual.ItemSheetsTest" time="0.191"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

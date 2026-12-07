@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.HomeRepositoryTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:34.334Z" hostname="runnervm5g69j" time="7.407">
+  <properties/>
+  <testcase name="savePlanOnlyRecordsRowsThatChanged" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="4.657"/>
+  <testcase name="attachedGarageSeedsGarageRoomOnMain" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.089"/>
+  <testcase name="skipForNowKeepsTheTypesFloorsButSeedsNoRooms" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.065"/>
+  <testcase name="deleteFloorSoftDeletesItsRooms" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.093"/>
+  <testcase name="removingARoomOrFloorHandsOnItsWallAndOverlayPhotoFiles" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.149"/>
+  <testcase name="anOverlayOnAWallThatIsGoneMovesOntoThePlanInsteadOfBeingDeleted" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.093"/>
+  <testcase name="reshapingARoomKeepsItsWallsAndTheirPhotos" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.121"/>
+  <testcase name="aSplitWallsPhotoIsCutAtTheNewCornerAndBothPartsGetTheirOwnTexture" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.163"/>
+  <testcase name="createHomeSeedsFloorsFromTemplateAndTrimsName" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.083"/>
+  <testcase name="deletingARoomTakesItsWallsOpeningsAndStairsAndMovesItsItems" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.095"/>
+  <testcase name="planCodecIgnoresDamagedJson" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.023"/>
+  <testcase name="deletingAFloorCascadesToItsRoomsAndUnlinksStairsThatLedThere" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.068"/>
+  <testcase name="doorsWindowsAndStairsRoundTripThroughWallRows" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.064"/>
+  <testcase name="moveFloorSwapsNeighboursAndStopsAtTheEnds" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.059"/>
+  <testcase name="savePlanRoundTripsAndSoftDeletesRemovedRooms" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.088"/>
+  <testcase name="noGarageMeansNoRooms" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.041"/>
+  <testcase name="wallOverlaysFollowTheirWallThroughAResizeASplitAndARemovedCorner" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.067"/>
+  <testcase name="everyWriteIsReportedForSync" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.037"/>
+  <testcase name="addFloorGoesOnTopAndUpdateWorks" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.045"/>
+  <testcase name="aRecutPhotosOldStraightenedCopyIsDeletedAfterTheRemake" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.078"/>
+  <testcase name="removedWallsPhotosAreKeptUntilTheirRoomGoesAndANewWallThereDoesNotReclaimThem" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.076"/>
+  <testcase name="aWallWhoseEdgeIsGoneIsDeletedButItsPhotosStayOnTheRoomAndItemsLeaveIt" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.071"/>
+  <testcase name="aFailedRemakeStillDeletesTheDroppedCopy" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.052"/>
+  <testcase name="seededFloorAndGarageNamesComeFromStringResources" classname="com.kurtz.homerecord.housemodel.HomeRepositoryTest" time="0.045"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

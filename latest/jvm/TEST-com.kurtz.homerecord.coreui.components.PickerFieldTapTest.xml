@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.coreui.components.PickerFieldTapTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:45.822Z" hostname="runnervm5g69j" time="1.712">
+  <properties/>
+  <testcase name="dateFieldShowsTheMediumDateNotIso" classname="com.kurtz.homerecord.coreui.components.PickerFieldTapTest" time="0.166"/>
+  <testcase name="tapOnTimeFieldBodyOpensTimePicker" classname="com.kurtz.homerecord.coreui.components.PickerFieldTapTest" time="0.496"/>
+  <testcase name="tapOnDateFieldBodyOpensDatePicker" classname="com.kurtz.homerecord.coreui.components.PickerFieldTapTest" time="1.043"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

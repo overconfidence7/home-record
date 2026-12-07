@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.media.MediaUploaderTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:30:01.187Z" hostname="runnervm5g69j" time="1.341">
+  <properties/>
+  <testcase name="failedDownloadLeavesNothingBehind" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.022"/>
+  <testcase name="freeUpKeepsAvailableOfflineFiles" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.042"/>
+  <testcase name="cacheDownloadsOnceAndEvictsOldestOverCap" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.053"/>
+  <testcase name="aFileTooLargeOrRefusedByTheServerGivesUp" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.079"/>
+  <testcase name="expiredUrlIsReplacedBeforeUpload" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.07"/>
+  <testcase name="missingFileFailsWithoutNetwork" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.084"/>
+  <testcase name="queueSurvivesProcessDeathMidUpload" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.068"/>
+  <testcase name="aFreshUrlTheServerKeepsRefusingStopsAfterTheLimit" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.114"/>
+  <testcase name="noMembershipOnServerGivesUp" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.057"/>
+  <testcase name="offlineKeepsFileQueuedAndRetriesAfterBackoff" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.075"/>
+  <testcase name="aRefusedReusedUrlDoesNotCountAgainstTheFile" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.148"/>
+  <testcase name="lapsedPlanKeepsTheFileUntilTheCompanyRenews" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.186"/>
+  <testcase name="rejectedSignatureAsksForAFreshUrlAtOnce" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.094"/>
+  <testcase name="queuingTheSameFileTwiceUploadsOnce" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.063"/>
+  <testcase name="backoffDoublesAndCaps" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.026"/>
+  <testcase name="uploadsThroughPresignedUrl" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.064"/>
+  <testcase name="repeatedServerFailureStopsThenRetryFailedRequeues" classname="com.kurtz.homerecord.core.media.MediaUploaderTest" time="0.079"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

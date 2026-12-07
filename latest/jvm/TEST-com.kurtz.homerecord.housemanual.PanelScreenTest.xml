@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.PanelScreenTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:50.715Z" hostname="runnervm5g69j" time="1.357">
+  <properties/>
+  <testcase name="aPanelItemPageOpensItsSlots" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.046"/>
+  <testcase name="theBreakerFormSaysWhatItFeeds" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.132"/>
+  <testcase name="aViewerSeesTheSlotsButCannotEditThem" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.072"/>
+  <testcase name="noBreakersYetSaysWhatTheGridHolds" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.057"/>
+  <testcase name="theBreakerFormTakesLabelAmpsPolesTypeRoomsAndItemsAndAsksBeforeDelete" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.129"/>
+  <testcase name="aBreakerThatClashesIsListedUnderTheGridAndAnEmptyPanelSaysSo" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.092"/>
+  <testcase name="tapASlotToEditItsBreakerAndTouchAndHoldForATandem" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.245"/>
+  <testcase name="aDinPanelIsOneColumnInSlotOrder" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.106"/>
+  <testcase name="aTwoPoleBreakerIsOneCellAsTallAsTwoSlots" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.097"/>
+  <testcase name="panelDetailsSayTheBreakersNeedTheSlotsAndKeepTheLayout" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.068"/>
+  <testcase name="thePanelPhotoAndEditOpenTheirFormsAndTheDetailsFormShowsWhyItRefuses" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.075"/>
+  <testcase name="aTwoPoleIntoATakenSlotSaysWhichAndATandemHasNoPoleChoice" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.125"/>
+  <testcase name="aTandemShowsBothBreakersInOneSlotAndOpenSlotsSayOpen" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.061"/>
+  <testcase name="backLeavesAndAMissingPanelSaysItIsGone" classname="com.kurtz.homerecord.housemanual.PanelScreenTest" time="0.047"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

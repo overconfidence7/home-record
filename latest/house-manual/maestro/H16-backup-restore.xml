@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="92.276" timestamp="2026-12-07T01:16:58">
+    <testcase id="H16-backup-restore" name="H16-backup-restore" classname="H16-backup-restore" file="/home/runner/work/home-record/home-record/qa/flows/house-manual/H16-backup-restore.yaml" time="92.237" timestamp="2026-12-07T01:16:58" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

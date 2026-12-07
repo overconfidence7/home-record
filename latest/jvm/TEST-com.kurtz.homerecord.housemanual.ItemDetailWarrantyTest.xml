@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:44.604Z" hostname="runnervm5g69j" time="1.783">
+  <properties/>
+  <testcase name="pickingAShutoffThatIsGoneShowsANotice" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.128"/>
+  <testcase name="addReminderFromTheItemPageSavesItForThisItem" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.104"/>
+  <testcase name="upkeepFormIsDirtyOnlyAfterAChangeAndKeepsDraftThroughProcessDeath" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.118"/>
+  <testcase name="autoLookupLeavesFoundTermsAsABadgeWithoutASheet" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.102"/>
+  <testcase name="itemPageListsThisItemsRemindersAndDoneMovesTheNextDate" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.068"/>
+  <testcase name="upkeepDeleteAsksFirstCancelKeepsAndConfirmDeletesThroughProcessDeath" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.079"/>
+  <testcase name="checkRecallsShowsMatchesNoneOfflineAndNeedsMake" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.103"/>
+  <testcase name="upkeepFormsSaveConsumableAndServiceNewestFirst" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.073"/>
+  <testcase name="duplicateAsksTheRouteToOpenTheCopyAndHandledClearsIt" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.072"/>
+  <testcase name="deleteAsksTheRouteToCloseOnceAndTheRequestSurvivesProcessDeath" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.156"/>
+  <testcase name="aGoodImportFinishingAfterARefusedOneKeepsTheRefusedNotice" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.091"/>
+  <testcase name="documentsAddAttachAndRejectUnsupportedFiles" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.097"/>
+  <testcase name="offlineQueuesThenRunPendingLeavesTermsForReview" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.093"/>
+  <testcase name="moveToRoomListsRoomsMovesTheItemAndSurvivesProcessDeath" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.142"/>
+  <testcase name="serviceFormOffersContactsAndSavesTheChosenOne" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.105"/>
+  <testcase name="lookUpShowsTermsThenEditedConfirmStoresThemAsManual" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.054"/>
+  <testcase name="discardStoresNothingAndMissingModelExplainsWhy" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.066"/>
+  <testcase name="pickingAShutoffLinksItAndNoShutoffClearsIt" classname="com.kurtz.homerecord.housemanual.ItemDetailWarrantyTest" time="0.103"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

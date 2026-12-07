@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:57.204Z" hostname="runnervm5g69j" time="1.366">
+  <properties/>
+  <testcase name="snapshotIsCachedForSixHoursAndKeptWhenARefreshFails" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.22"/>
+  <testcase name="anUnchangedReassemblyWritesAndQueuesNothing" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.095"/>
+  <testcase name="aNoteIsFiledUnderItsOwnDayNotTheViewersZone" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.095"/>
+  <testcase name="markSentRecordsTimeRecipientsAndPdfAndASecondSendReplacesThem" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.097"/>
+  <testcase name="theIdIsTheSameOnEveryPhone" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.032"/>
+  <testcase name="rangeListsEveryJobsLogOncePerDayWithItsDelays" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.075"/>
+  <testcase name="aSnapshotTakenAfterTheDayEndedIsFinal" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.118"/>
+  <testcase name="offlineWithNoSnapshotSaysNoWeather" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.075"/>
+  <testcase name="aCachedEveningForecastHandedOutAfterMidnightIsNotFinal" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.087"/>
+  <testcase name="assemblesTheDayFromRoomAndSavesTheDraft" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.067"/>
+  <testcase name="aDayOpenMeteoHasNoValuesForSaysNoWeatherNotOffline" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.057"/>
+  <testcase name="daysListNewestFirstAndMissingJobIsNull" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.063"/>
+  <testcase name="editsSavedTogetherOrDuringAssemblyAllLand" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.067"/>
+  <testcase name="reassemblingKeepsHandEditsAndPicksUpNewRecords" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.079"/>
+  <testcase name="noLocationAndTooFarAheadAreToldApart" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.057"/>
+  <testcase name="aSentLogEditedOrReassembledLaterIsChangedSinceSent" classname="com.kurtz.homerecord.core.log.DailyLogRepositoryTest" time="0.063"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

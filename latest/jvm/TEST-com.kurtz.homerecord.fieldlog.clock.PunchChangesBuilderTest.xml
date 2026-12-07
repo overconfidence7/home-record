@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.clock.PunchChangesBuilderTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:59.171Z" hostname="runnervm5g69j" time="0.012">
+  <properties/>
+  <testcase name="showsWhoWhenBeforeAfterAndWhyNewestFirst" classname="com.kurtz.homerecord.fieldlog.clock.PunchChangesBuilderTest" time="0.01"/>
+  <testcase name="everyEditOnAPunchIsItsOwnLine" classname="com.kurtz.homerecord.fieldlog.clock.PunchChangesBuilderTest" time="0.001"/>
+  <testcase name="otherWeeksDeletedAndUneditedPunchesAreLeftOut" classname="com.kurtz.homerecord.fieldlog.clock.PunchChangesBuilderTest" time="0.0"/>
+  <testcase name="aPunchMovedIntoThisWeekCountsAndAnUnknownJobReadsAsNull" classname="com.kurtz.homerecord.fieldlog.clock.PunchChangesBuilderTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

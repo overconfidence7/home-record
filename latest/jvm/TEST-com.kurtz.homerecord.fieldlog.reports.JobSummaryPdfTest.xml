@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.reports.JobSummaryPdfTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:27.673Z" hostname="runnervm5g69j" time="0.17">
+  <properties/>
+  <testcase name="laysOutOnOnePageWithTheFooterAndAFileNameForTheJob" classname="com.kurtz.homerecord.fieldlog.reports.JobSummaryPdfTest" time="0.08"/>
+  <testcase name="summaryCarriesHoursVsBudgetChangeOrdersTasksDaysAndDelays" classname="com.kurtz.homerecord.fieldlog.reports.JobSummaryPdfTest" time="0.041"/>
+  <testcase name="aNewJobSaysWhatIsMissingInsteadOfZeros" classname="com.kurtz.homerecord.fieldlog.reports.JobSummaryPdfTest" time="0.043"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

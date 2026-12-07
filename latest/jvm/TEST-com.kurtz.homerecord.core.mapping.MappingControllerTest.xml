@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.mapping.MappingControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:59.887Z" hostname="runnervm5g69j" time="0.027">
+  <properties/>
+  <testcase name="leavingStopsTheAlarmAndIgnoresTheCharger" classname="com.kurtz.homerecord.core.mapping.MappingControllerTest" time="0.012"/>
+  <testcase name="unplugWhileArmedStartsTheAlarmAndSilenceStopsIt" classname="com.kurtz.homerecord.core.mapping.MappingControllerTest" time="0.004"/>
+  <testcase name="leavingWhileArmedMeansNoAlarmOnALaterDrop" classname="com.kurtz.homerecord.core.mapping.MappingControllerTest" time="0.005"/>
+  <testcase name="resumeAfterLeavingStartsFreshAndUnarmed" classname="com.kurtz.homerecord.core.mapping.MappingControllerTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

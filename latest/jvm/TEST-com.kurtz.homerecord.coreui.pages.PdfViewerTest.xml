@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.coreui.pages.PdfViewerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:48.357Z" hostname="runnervm5g69j" time="1.047">
+  <properties/>
+  <testcase name="singlePageHasNoThumbnailStrip" classname="com.kurtz.homerecord.coreui.pages.PdfViewerTest" time="0.141"/>
+  <testcase name="pageIndicatorAndSelectedThumbnailFollowThePageInView" classname="com.kurtz.homerecord.coreui.pages.PdfViewerTest" time="0.211"/>
+  <testcase name="multiPageDocumentHasThumbnailsThatJumpToAPage" classname="com.kurtz.homerecord.coreui.pages.PdfViewerTest" time="0.229"/>
+  <testcase name="landscapeFitsThePageToTheHeight" classname="com.kurtz.homerecord.coreui.pages.PdfViewerTest" time="0.183"/>
+  <testcase name="aTapBeforeThePageHasRenderedReportsNothing" classname="com.kurtz.homerecord.coreui.pages.PdfViewerTest" time="0.267"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

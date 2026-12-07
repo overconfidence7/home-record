@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.PlanEditorRoomNodesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:54.824Z" hostname="runnervm5g69j" time="0.185">
+  <properties/>
+  <testcase name="dragOnARoomStillReachesTheCanvas" classname="com.kurtz.homerecord.housemanual.PlanEditorRoomNodesTest" time="0.06"/>
+  <testcase name="everyRoomIsANamedButtonThatSelectsIt" classname="com.kurtz.homerecord.housemanual.PlanEditorRoomNodesTest" time="0.05"/>
+  <testcase name="selectedRoomReadsAsSelected" classname="com.kurtz.homerecord.housemanual.PlanEditorRoomNodesTest" time="0.071"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

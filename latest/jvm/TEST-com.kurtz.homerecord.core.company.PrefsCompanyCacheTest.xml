@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.company.PrefsCompanyCacheTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:51.293Z" hostname="runnervm5g69j" time="0.363">
+  <properties/>
+  <testcase name="keepsTheSignedInPerson" classname="com.kurtz.homerecord.core.company.PrefsCompanyCacheTest" time="0.188"/>
+  <testcase name="aCacheFromBeforeTheRulesReadsTheDefaults" classname="com.kurtz.homerecord.core.company.PrefsCompanyCacheTest" time="0.042"/>
+  <testcase name="keepsTheClockRulesWithTheMembership" classname="com.kurtz.homerecord.core.company.PrefsCompanyCacheTest" time="0.043"/>
+  <testcase name="keepsTheEntitlementExpiry" classname="com.kurtz.homerecord.core.company.PrefsCompanyCacheTest" time="0.039"/>
+  <testcase name="keepsTheCompanyContactLine" classname="com.kurtz.homerecord.core.company.PrefsCompanyCacheTest" time="0.041"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

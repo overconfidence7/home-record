@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.photo.JobPhotosTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:30:03.791Z" hostname="runnervm5g69j" time="0.369">
+  <properties/>
+  <testcase name="missingJobSavesNothing" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.032"/>
+  <testcase name="signedOutKeepsPhotoButQueuesNoUpload" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.034"/>
+  <testcase name="noPermissionStillSavesWithoutGps" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.033"/>
+  <testcase name="shutterSavesTagsFixAndQueuesUpload" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.05"/>
+  <testcase name="afterPhotoLinksToBefore" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.053"/>
+  <testcase name="lateFixFillsOnlyMissingLocationAndKeepsOtherEdits" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.064"/>
+  <testcase name="groupsByDayNewestFirst" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.056"/>
+  <testcase name="stampsTheSignedInMemberAsAuthor" classname="com.kurtz.homerecord.core.photo.JobPhotosTest" time="0.036"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

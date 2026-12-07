@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:34.783Z" hostname="runnervm5g69j" time="0.464">
+  <properties/>
+  <testcase name="approveAllConfirmSurvivesProcessDeath" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.048"/>
+  <testcase name="approveLocksThePersonsWeekAndEditsAreRefused" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.038"/>
+  <testcase name="showsThisWeekPerPerson" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.027"/>
+  <testcase name="editFormIsDirtyOnlyAfterAChange" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.024"/>
+  <testcase name="approveAllAsksFirstThenApprovesEveryoneWithPunches" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.042"/>
+  <testcase name="overtimeRuleChangeRecomputesTheWeek" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.051"/>
+  <testcase name="editFormSurvivesProcessDeath" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.055"/>
+  <testcase name="expandedPersonSurvivesProcessDeath" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.045"/>
+  <testcase name="editNeedsAReasonAndKeepsAnAuditEntry" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.033"/>
+  <testcase name="previousWeekIsEmptyAndNextIsBlockedAtThisWeek" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.057"/>
+  <testcase name="startWeekOpensThatWeekAndSavedStateWins" classname="com.kurtz.homerecord.fieldlog.timesheets.TimesheetsViewModelTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

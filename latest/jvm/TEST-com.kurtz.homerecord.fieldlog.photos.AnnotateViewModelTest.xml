@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.photos.AnnotateViewModelTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:15.649Z" hostname="runnervm5g69j" time="0.261">
+  <properties/>
+  <testcase name="loads the photo with its aspect and reports a missing one" classname="com.kurtz.homerecord.fieldlog.photos.AnnotateViewModelTest" time="0.047"/>
+  <testcase name="drags add marks and undo removes the last" classname="com.kurtz.homerecord.fieldlog.photos.AnnotateViewModelTest" time="0.073"/>
+  <testcase name="save writes a copy and keeps the original" classname="com.kurtz.homerecord.fieldlog.photos.AnnotateViewModelTest" time="0.048"/>
+  <testcase name="nothing to save and a failed render are reported" classname="com.kurtz.homerecord.fieldlog.photos.AnnotateViewModelTest" time="0.039"/>
+  <testcase name="marks and tool survive process death" classname="com.kurtz.homerecord.fieldlog.photos.AnnotateViewModelTest" time="0.025"/>
+  <testcase name="text and measure ask for a value before adding" classname="com.kurtz.homerecord.fieldlog.photos.AnnotateViewModelTest" time="0.025"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

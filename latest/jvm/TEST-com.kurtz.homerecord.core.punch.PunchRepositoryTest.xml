@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.punch.PunchRepositoryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:30:04.836Z" hostname="runnervm5g69j" time="0.224">
+  <properties/>
+  <testcase name="openShiftThenClockOutClosesIt" classname="com.kurtz.homerecord.core.punch.PunchRepositoryTest" time="0.064"/>
+  <testcase name="editWithoutReasonIsRefused" classname="com.kurtz.homerecord.core.punch.PunchRepositoryTest" time="0.051"/>
+  <testcase name="noLocationPunchStillSaves" classname="com.kurtz.homerecord.core.punch.PunchRepositoryTest" time="0.045"/>
+  <testcase name="clockInSavesFixAndQueuesForSync" classname="com.kurtz.homerecord.core.punch.PunchRepositoryTest" time="0.031"/>
+  <testcase name="editKeepsAuditAndFlagsShiftEdited" classname="com.kurtz.homerecord.core.punch.PunchRepositoryTest" time="0.031"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.ClaimViewModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:32.576Z" hostname="runnervm5g69j" time="0.134">
+  <properties/>
+  <testcase name="signedOutAsksToSignInThenClaimsAndDownloads" classname="com.kurtz.homerecord.housemanual.ClaimViewModelTest" time="0.12"/>
+  <testcase name="anEndedSessionGoesBackToSignIn" classname="com.kurtz.homerecord.housemanual.ClaimViewModelTest" time="0.005"/>
+  <testcase name="offlineDownloadRetriesTheClaimAndDownload" classname="com.kurtz.homerecord.housemanual.ClaimViewModelTest" time="0.002"/>
+  <testcase name="expiredOrTakenLinksCannotBeRetried" classname="com.kurtz.homerecord.housemanual.ClaimViewModelTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

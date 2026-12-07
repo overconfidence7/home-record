@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.bundle.HomeBundleImporterTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:48.550Z" hostname="runnervm5g69j" time="1.369">
+  <properties/>
+  <testcase name="firstImportAddsTheHouseWithWallPhotosAndOverlays" classname="com.kurtz.homerecord.core.bundle.HomeBundleImporterTest" time="0.222"/>
+  <testcase name="entityTypesThisVersionDoesNotKnowAreSkipped" classname="com.kurtz.homerecord.core.bundle.HomeBundleImporterTest" time="0.17"/>
+  <testcase name="aFloorWithANewNameStillArrivesAsItsOwnFloor" classname="com.kurtz.homerecord.core.bundle.HomeBundleImporterTest" time="0.098"/>
+  <testcase name="aSameNamedFloorJoinsTheHomesFloorInsteadOfAddingASecond" classname="com.kurtz.homerecord.core.bundle.HomeBundleImporterTest" time="0.149"/>
+  <testcase name="retargetedBundleJoinsTheHomeAlreadyOnThisPhone" classname="com.kurtz.homerecord.core.bundle.HomeBundleImporterTest" time="0.108"/>
+  <testcase name="crewChangeOnlyUpdatesAndBothChangedIsAConflictThatKeepsMine" classname="com.kurtz.homerecord.core.bundle.HomeBundleImporterTest" time="0.199"/>
+  <testcase name="importingTheSameBundleAgainChangesNothing" classname="com.kurtz.homerecord.core.bundle.HomeBundleImporterTest" time="0.157"/>
+  <testcase name="eachWrittenRecordIsReportedForSync" classname="com.kurtz.homerecord.core.bundle.HomeBundleImporterTest" time="0.109"/>
+  <testcase name="useImportedOverwritesTheConflict" classname="com.kurtz.homerecord.core.bundle.HomeBundleImporterTest" time="0.13"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

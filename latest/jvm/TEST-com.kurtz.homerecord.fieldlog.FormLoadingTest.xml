@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.FormLoadingTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:35.847Z" hostname="runnervm5g69j" time="0.813">
+  <properties/>
+  <testcase name="companyLoadingHasClose" classname="com.kurtz.homerecord.fieldlog.FormLoadingTest" time="0.493"/>
+  <testcase name="jobEditLoadingHasCloseAndSave" classname="com.kurtz.homerecord.fieldlog.FormLoadingTest" time="0.171"/>
+  <testcase name="companyFailedHasClose" classname="com.kurtz.homerecord.fieldlog.FormLoadingTest" time="0.139"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

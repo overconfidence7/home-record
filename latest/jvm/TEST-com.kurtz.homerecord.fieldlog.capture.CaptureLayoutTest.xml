@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:43.039Z" hostname="runnervm5g69j" time="2.014">
+  <properties/>
+  <testcase name="landscapeViewfinderKeepsFullHeight" classname="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" time="0.294"/>
+  <testcase name="failureBannerOffersTryAgainAndDismiss" classname="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" time="0.126"/>
+  <testcase name="lastPhotoThumbnailShowsCountAndOpensIt" classname="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" time="0.143"/>
+  <testcase name="noteFieldIsLabelled" classname="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" time="0.497"/>
+  <testcase name="shutterIsOffWhileTheCameraStarts" classname="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" time="0.147"/>
+  <testcase name="portraitViewfinderOverHalfTheScreen" classname="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" time="0.143"/>
+  <testcase name="landscapeAt200PercentKeepsShutterAndViewfinder" classname="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" time="0.37"/>
+  <testcase name="galleryAndBackAreEvents" classname="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" time="0.113"/>
+  <testcase name="roomAndPhaseChipsAreGloveSized" classname="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" time="0.092"/>
+  <testcase name="deniedSettingsButtonIsGloveSized" classname="com.kurtz.homerecord.fieldlog.capture.CaptureLayoutTest" time="0.081"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

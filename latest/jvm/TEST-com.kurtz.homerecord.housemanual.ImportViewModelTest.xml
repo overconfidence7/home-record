@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.ImportViewModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:44.538Z" hostname="runnervm5g69j" time="0.049">
+  <properties/>
+  <testcase name="unreadableFileAndFailedImportSayWhat" classname="com.kurtz.homerecord.housemanual.ImportViewModelTest" time="0.02"/>
+  <testcase name="doneSummaryNamesOnlyTheKindsImported" classname="com.kurtz.homerecord.housemanual.ImportViewModelTest" time="0.004"/>
+  <testcase name="theSweepDeletesReadsADayOldAndKeepsNewerOnes" classname="com.kurtz.homerecord.housemanual.ImportViewModelTest" time="0.006"/>
+  <testcase name="conflictsKeepMineUnlessUseImportedIsPicked" classname="com.kurtz.homerecord.housemanual.ImportViewModelTest" time="0.008"/>
+  <testcase name="sameBundleAgainHasNothingNew" classname="com.kurtz.homerecord.housemanual.ImportViewModelTest" time="0.002"/>
+  <testcase name="leavingWithoutImportingDiscardsTheReadButAnImportDoesNot" classname="com.kurtz.homerecord.housemanual.ImportViewModelTest" time="0.008"/>
+  <testcase name="previewCountsWhatIsNewPerKind" classname="com.kurtz.homerecord.housemanual.ImportViewModelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

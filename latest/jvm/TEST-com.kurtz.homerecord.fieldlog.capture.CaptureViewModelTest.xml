@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" tests="30" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:45.069Z" hostname="runnervm5g69j" time="2.572">
+  <properties/>
+  <testcase name="cameraThatWillNotBindSaysSoAndKeepsTheShutterOff" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.409"/>
+  <testcase name="ghostOffTakesAPlainShot" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.232"/>
+  <testcase name="noCameraAtAllSaysSo" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.143"/>
+  <testcase name="resumeWhileAskingKeepsAsking" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.089"/>
+  <testcase name="leavingRightAfterTheShutterKeepsThePhotoAndAddsTheFixLater" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.105"/>
+  <testcase name="shutterWaitsUntilTheCameraIsBound" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.079"/>
+  <testcase name="deniedMicrophoneSaysSo" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.057"/>
+  <testcase name="blankNoteSavesNothingAndKeepsTheDialogOpen" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.07"/>
+  <testcase name="missingJobReportsItAndSavesNothing" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.091"/>
+  <testcase name="voiceTapRecordsThenSavesTheMemoWithoutATranscript" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.08"/>
+  <testcase name="importedGalleryPhotosAreAllSaved" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.091"/>
+  <testcase name="loadsRoomsAndPhasesForTheJob" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.062"/>
+  <testcase name="resumeRereadsTheCameraPermission" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.073"/>
+  <testcase name="captureFailureNamesCameraStorageOrGallery" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.056"/>
+  <testcase name="ghostOnlyFromTheSelectedRoomAndOneAfterPerBefore" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.092"/>
+  <testcase name="flipWorksWhenBothLensesExist" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.051"/>
+  <testcase name="recorderThatCannotStartShowsAMessageAndDoesNotRecord" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.058"/>
+  <testcase name="withoutLocationPermissionPhotoIsStillSaved" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.055"/>
+  <testcase name="retryAfterCameraFailedAsksForAnotherBind" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.051"/>
+  <testcase name="ghostFromAnotherPhoneDownloadsBeforeShowing" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.078"/>
+  <testcase name="singleCameraDeviceHidesFlipAndUsesTheBackLens" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.041"/>
+  <testcase name="typedNoteSavesToTheJobAndClosesTheDialog" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.04"/>
+  <testcase name="flashCyclesOffAutoOn" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.037"/>
+  <testcase name="shutterSavesPhotoWithJobRoomPhaseAndFix" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.037"/>
+  <testcase name="emptyRecordingSavesNoNote" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.046"/>
+  <testcase name="afterShotLinksToTheGhostedBefore" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.047"/>
+  <testcase name="chipsAreRememberedBetweenShots" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.082"/>
+  <testcase name="leavingWhileRecordingSavesTheMemo" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.102"/>
+  <testcase name="lastShotIsTheNewestSavedPhoto" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.056"/>
+  <testcase name="deniedPermissionShowsTheDeniedState" classname="com.kurtz.homerecord.fieldlog.capture.CaptureViewModelTest" time="0.027"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

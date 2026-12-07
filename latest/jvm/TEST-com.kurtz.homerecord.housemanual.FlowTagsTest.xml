@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.FlowTagsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:38.559Z" hostname="runnervm5g69j" time="0.596">
+  <properties/>
+  <testcase name="addFloorDialogFieldsAndSaveHaveIds" classname="com.kurtz.homerecord.housemanual.FlowTagsTest" time="0.508"/>
+  <testcase name="sheetOptionsHaveIdsFromTheirOptionId" classname="com.kurtz.homerecord.housemanual.FlowTagsTest" time="0.082"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

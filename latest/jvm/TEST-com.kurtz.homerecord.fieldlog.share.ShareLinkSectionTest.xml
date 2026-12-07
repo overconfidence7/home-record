@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.share.ShareLinkSectionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:30.233Z" hostname="runnervm5g69j" time="0.272">
+  <properties/>
+  <testcase name="shareLinkThenTurnOffAsksFirst" classname="com.kurtz.homerecord.fieldlog.share.ShareLinkSectionTest" time="0.124"/>
+  <testcase name="crewSeeNoShareLinkAndWorkingDisablesIt" classname="com.kurtz.homerecord.fieldlog.share.ShareLinkSectionTest" time="0.084"/>
+  <testcase name="aLinkBeingMadeCannotBeTappedTwiceAndAFailureSaysSo" classname="com.kurtz.homerecord.fieldlog.share.ShareLinkSectionTest" time="0.061"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

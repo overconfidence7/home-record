@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.house.JobItemScreenTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:06.849Z" hostname="runnervm5g69j" time="0.303">
+  <properties/>
+  <testcase name="theJobsRoomListsItsItemsAndOffersAddOnlyWhenAllowed" classname="com.kurtz.homerecord.fieldlog.house.JobItemScreenTest" time="0.089"/>
+  <testcase name="deleteAsksFirst" classname="com.kurtz.homerecord.fieldlog.house.JobItemScreenTest" time="0.089"/>
+  <testcase name="crewReadTheItemWithoutEditLookupOrDelete" classname="com.kurtz.homerecord.fieldlog.house.JobItemScreenTest" time="0.046"/>
+  <testcase name="aLeadSeesMakeModelSerialAndCanLookUpEditPlaceAndDelete" classname="com.kurtz.homerecord.fieldlog.house.JobItemScreenTest" time="0.076"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

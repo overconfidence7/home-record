@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.CloudCopyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:32.719Z" hostname="runnervm5g69j" time="0.971">
+  <properties/>
+  <testcase name="aFailureSaysWhyAndCanBeTriedAgain" classname="com.kurtz.homerecord.housemanual.CloudCopyTest" time="0.128"/>
+  <testcase name="theConfirmDialogSurvivesProcessDeath" classname="com.kurtz.homerecord.housemanual.CloudCopyTest" time="0.121"/>
+  <testcase name="afterTheDeleteTheSignInFormSaysTheHomeIsStillHere" classname="com.kurtz.homerecord.housemanual.CloudCopyTest" time="0.164"/>
+  <testcase name="signedInAccountOffersDeleteCloudCopyAndAsksFirst" classname="com.kurtz.homerecord.housemanual.CloudCopyTest" time="0.45"/>
+  <testcase name="asksFirstThenDeletesAndRemembersItWasDeleted" classname="com.kurtz.homerecord.housemanual.CloudCopyTest" time="0.096"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

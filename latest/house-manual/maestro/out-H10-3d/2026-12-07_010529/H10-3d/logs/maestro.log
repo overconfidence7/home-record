@@ -1,0 +1,128 @@
+01:05:36.946 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+01:05:36.950 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+01:05:36.951 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+01:05:36.951 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+01:05:36.952 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.kurtz.homerecord.housemanual" with clear state RUNNING
+01:05:36.953 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.kurtz.homerecord.housemanual
+01:05:38.795 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.android.vending.BILLING for app com.kurtz.homerecord.housemanual: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.android.vending.BILLING
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted(PermissionService.kt:985)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(PermissionService.kt:108)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted(PermissionService.kt:883)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(PermissionService.kt:788)
+	at com.android.server.permission.access.permission.PermissionService.grantRuntimePermission(PermissionService.kt:750)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:599)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:680)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:643)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2704)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:317)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:6684)
+	at android.os.Binder.shellCommand(Binder.java:1151)
+	at android.os.Binder.onTransact(Binder.java:953)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4729)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6668)
+	at android.os.Binder.execTransactInternal(Binder.java:1426)
+	at android.os.Binder.execTransact(Binder.java:1365)
+
+01:05:38.875 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.kurtz.homerecord.housemanual
+01:05:38.875 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.kurtz.homerecord.housemanual app during launch
+01:05:39.060 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.kurtz.homerecord.housemanual" with clear state COMPLETED
+01:05:39.061 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop com.kurtz.homerecord.housemanual RUNNING
+01:05:39.062 [ INFO] maestro.Maestro.stopApp$lambda$7: Stopping app com.kurtz.homerecord.housemanual
+01:05:39.226 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop com.kurtz.homerecord.housemanual COMPLETED
+01:05:39.227 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open homerecord-qa-hm://seed?scenario=3d-reference RUNNING
+01:05:39.244 [ INFO] maestro.Maestro.openLink: Opening link homerecord-qa-hm://seed?scenario=3d-reference for app: com.kurtz.homerecord.housemanual with autoVerify config as false
+01:05:40.867 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open homerecord-qa-hm://seed?scenario=3d-reference COMPLETED
+01:05:40.868 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_tab_house is visible RUNNING
+01:05:46.005 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_tab_house is visible COMPLETED
+01:05:46.005 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: hm_tab_house RUNNING
+01:05:46.138 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=hm_tab_house, clickable=true, bounds=[221,2127][420,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[258,2211][384,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=House, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[272,2253][369,2295], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[289,2169][352,2232], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[247,2138][394,2264], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[221,2127][420,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=221, y=2127, width=199, height=210))
+01:05:47.350 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+01:05:47.354 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (320, 2232) using hierarchy based logic for wait
+01:05:48.531 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+01:05:48.532 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: hm_tab_house COMPLETED
+01:05:48.533 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Kitchen" RUNNING
+01:05:48.731 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Kitchen, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=true, bounds=[105,862][322,1048], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=105, y=862, width=217, height=186))
+01:05:49.982 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+01:05:49.984 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (213, 955) using hierarchy based logic for wait
+01:05:51.379 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+01:05:51.379 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Kitchen" COMPLETED
+01:05:51.379 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_room_view_3d is visible RUNNING
+01:05:51.454 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_room_view_3d is visible COMPLETED
+01:05:51.455 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: hm_room_view_3d RUNNING
+01:05:51.596 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=hm_room_view_3d, clickable=true, bounds=[42,451][425,577], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=View in 3D, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[189,488][362,541], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[42,451][425,577], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=42, y=451, width=383, height=126))
+01:05:52.876 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+01:05:52.877 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (233, 514) using hierarchy based logic for wait
+01:05:54.631 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+01:05:54.632 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: hm_room_view_3d COMPLETED
+01:05:54.632 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Kitchen in 3D" is visible RUNNING
+01:05:54.723 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Kitchen in 3D" is visible COMPLETED
+01:05:54.723 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_scene is visible RUNNING
+01:05:54.935 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_scene is visible COMPLETED
+01:05:54.936 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_stage_finished is visible RUNNING
+01:05:55.156 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_stage_finished is visible COMPLETED
+01:05:55.157 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Finished photos on 4 of 4 walls" is visible RUNNING
+01:05:55.339 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Finished photos on 4 of 4 walls" is visible COMPLETED
+01:05:55.340 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_ghost_hint is not visible RUNNING
+01:05:56.039 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_ghost_hint is not visible COMPLETED
+01:05:56.040 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_scene_drawn is visible RUNNING
+01:06:01.214 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_scene_drawn is visible COMPLETED
+01:06:01.215 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot H10-kitchen-3d RUNNING
+01:06:01.217 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+01:06:01.218 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:06:01.581 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot H10-kitchen-3d COMPLETED
+01:06:01.584 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in LEFT direction on id: hm_3d_scene RUNNING
+01:06:01.711 [ INFO] maestro.Maestro.swipe: Swiping LEFT from point: Point(x=540, y=1517)
+01:06:03.707 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in LEFT direction on id: hm_3d_scene COMPLETED
+01:06:03.708 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: hm_3d_reset RUNNING
+01:06:03.810 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=hm_3d_reset, clickable=true, bounds=[650,1959][1038,2085], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=Reset view, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[797,1996][975,2049], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[650,1959][1038,2085], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=650, y=1959, width=388, height=126))
+01:06:05.106 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+01:06:05.107 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (844, 2022) using hierarchy based logic for wait
+01:06:08.695 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: hm_3d_reset COMPLETED
+01:06:08.696 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Kitchen in 3D" is visible RUNNING
+01:06:08.847 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Kitchen in 3D" is visible COMPLETED
+01:06:08.847 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: hm_3d_back_to_floor RUNNING
+01:06:08.966 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=hm_3d_back_to_floor, clickable=true, bounds=[211,1959][629,2085], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=Back to floor, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[358,1996][566,2049], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[211,1959][629,2085], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=211, y=1959, width=418, height=126))
+01:06:10.167 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+01:06:10.168 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (420, 2022) using hierarchy based logic for wait
+01:06:13.314 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+01:06:13.314 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: hm_3d_back_to_floor COMPLETED
+01:06:13.315 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Main in 3D" is visible RUNNING
+01:06:13.423 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Main in 3D" is visible COMPLETED
+01:06:13.423 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_back_to_floor is not visible RUNNING
+01:06:14.098 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_back_to_floor is not visible COMPLETED
+01:06:14.099 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_scene_drawn is visible RUNNING
+01:06:14.230 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_scene_drawn is visible COMPLETED
+01:06:14.230 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_label_.* is visible RUNNING
+01:06:14.332 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_label_.* is visible COMPLETED
+01:06:14.332 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Kitchen" is visible RUNNING
+01:06:14.483 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Kitchen" is visible COMPLETED
+01:06:14.484 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot H10-floor-3d RUNNING
+01:06:14.484 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+01:06:14.485 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:06:14.643 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot H10-floor-3d COMPLETED
+01:06:14.644 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: hm_3d_floor_all RUNNING
+01:06:14.796 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=hm_3d_floor_all, clickable=true, bounds=[702,325][981,451], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[684,326][810,452], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=All floors, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[791,362][939,415], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[702,325][981,451], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.CheckBox, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=702, y=325, width=279, height=126))
+01:06:16.046 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+01:06:16.047 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (841, 388) using hierarchy based logic for wait
+01:06:17.543 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+01:06:17.543 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: hm_3d_floor_all COMPLETED
+01:06:17.544 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "All floors in 3D" is visible RUNNING
+01:06:17.664 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "All floors in 3D" is visible COMPLETED
+01:06:17.665 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_3d_scene_drawn is visible RUNNING
+01:06:24.798 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_3d_scene_drawn is visible COMPLETED
+01:06:24.798 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot H10-all-floors-3d RUNNING
+01:06:24.799 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+01:06:24.800 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:06:24.962 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot H10-all-floors-3d COMPLETED
+01:06:24.962 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: hm_back RUNNING
+01:06:25.098 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=hm_back, clickable=true, bounds=[12,158][138,284], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=Back, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[43,189][106,252], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[22,168][127,273], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=12, y=158, width=126, height=126))
+01:06:26.320 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+01:06:26.321 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (75, 221) using hierarchy based logic for wait
+01:06:27.445 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+01:06:27.446 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: hm_back COMPLETED
+01:06:27.446 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: hm_room_view_3d is visible RUNNING
+01:06:27.572 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: hm_room_view_3d is visible COMPLETED

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="183.966" timestamp="2026-12-07T00:47:54">
+    <testcase id="H03-blueprint-room" name="H03-blueprint-room" classname="H03-blueprint-room" file="/home/runner/work/home-record/home-record/qa/flows/house-manual/H03-blueprint-room.yaml" time="183.916" timestamp="2026-12-07T00:47:54" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

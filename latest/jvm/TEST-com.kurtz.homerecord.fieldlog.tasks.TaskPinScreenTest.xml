@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.tasks.TaskPinScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:31.697Z" hostname="runnervm5g69j" time="0.376">
+  <properties/>
+  <testcase name="pinOnTheHouseTabOpensItsTask" classname="com.kurtz.homerecord.fieldlog.tasks.TaskPinScreenTest" time="0.087"/>
+  <testcase name="formShowsWhereTheTaskIsPinnedAndOpensThePicker" classname="com.kurtz.homerecord.fieldlog.tasks.TaskPinScreenTest" time="0.124"/>
+  <testcase name="tapOnThePlanPlacesThePinAndDoneAndRemoveWork" classname="com.kurtz.homerecord.fieldlog.tasks.TaskPinScreenTest" time="0.048"/>
+  <testcase name="pickerWithoutAPinSaysWhereToTapAndOffersNoRemove" classname="com.kurtz.homerecord.fieldlog.tasks.TaskPinScreenTest" time="0.037"/>
+  <testcase name="noPlanHidesThePinField" classname="com.kurtz.homerecord.fieldlog.tasks.TaskPinScreenTest" time="0.075"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.items.ItemCategoryLabelsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:45.526Z" hostname="runnervm5g69j" time="0.039">
+  <properties/>
+  <testcase name="everyCategoryHasItsOwnNonBlankName" classname="com.kurtz.homerecord.housemodel.items.ItemCategoryLabelsTest" time="0.019"/>
+  <testcase name="aStoredIdTheAppDoesNotKnowReadsAsOther" classname="com.kurtz.homerecord.housemodel.items.ItemCategoryLabelsTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

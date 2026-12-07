@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.more.DeleteAccountRowTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:14.324Z" hostname="runnervm5g69j" time="0.343">
+  <properties/>
+  <testcase name="confirmDeletesTheAccount" classname="com.kurtz.homerecord.fieldlog.more.DeleteAccountRowTest" time="0.12"/>
+  <testcase name="cancelDeletesNothing" classname="com.kurtz.homerecord.fieldlog.more.DeleteAccountRowTest" time="0.096"/>
+  <testcase name="anOfflineTrySaysSo" classname="com.kurtz.homerecord.fieldlog.more.DeleteAccountRowTest" time="0.123"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

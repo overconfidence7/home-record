@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:50.371Z" hostname="runnervm5g69j" time="0.828">
+  <properties/>
+  <testcase name="aSignedOrderCannotBeEditedOrDeleted" classname="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" time="0.179"/>
+  <testcase name="addKeepsEveryFieldComputesTheTotalAndQueuesOneChange" classname="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" time="0.067"/>
+  <testcase name="deleteRemovesADraftAndListIsNewestFirst" classname="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" time="0.127"/>
+  <testcase name="duplicateMakesADraftCopyWithoutTheSignature" classname="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" time="0.091"/>
+  <testcase name="signStoresSignerTimeAndImageAndLocksTheOrder" classname="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" time="0.063"/>
+  <testcase name="photosKeepTheJobsOwnInOrderOnce" classname="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" time="0.058"/>
+  <testcase name="signatureStrokesSyncAndAWebSignedOrderGetsItsImageDrawnOnce" classname="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" time="0.061"/>
+  <testcase name="blankTitleOrMissingJobSavesNothing" classname="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" time="0.043"/>
+  <testcase name="updateSavesADraftAndRecomputesTheTotal" classname="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" time="0.06"/>
+  <testcase name="emptyLinesAreDroppedAndBlankFieldsCleared" classname="com.kurtz.homerecord.core.changeorder.JobChangeOrdersTest" time="0.067"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

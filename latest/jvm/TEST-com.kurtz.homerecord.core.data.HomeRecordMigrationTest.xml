@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:52.627Z" hostname="runnervm5g69j" time="4.012">
+  <properties/>
+  <testcase name="v11ToV12GivesEveryChangeOrderNoPhotos" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.35"/>
+  <testcase name="v2ToV3AddsR2KeyToPhotoAndNote" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.139"/>
+  <testcase name="v3ToV4MovesBeforeOutOfThePhase" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.121"/>
+  <testcase name="v14ToV15AddsAnEmptyImportLedger" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.222"/>
+  <testcase name="v15ToV16AddsDocumentKey" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.159"/>
+  <testcase name="v7ToV8AddsTheWallPhotoKeys" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.115"/>
+  <testcase name="v8ToV9AddsTheItemWallSpot" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.266"/>
+  <testcase name="v12ToV13AddsSignatureStrokesAndLinkTargets" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.157"/>
+  <testcase name="v4ToV5AddsTaskOrderAndDoneTime" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.095"/>
+  <testcase name="v1ToV2DropsTheSingleCursorAndKeepsConfirmedRows" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.143"/>
+  <testcase name="v6ToV7AddsTheDailyLogSectionColumns" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.139"/>
+  <testcase name="latestIsTheCompiledVersion" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.096"/>
+  <testcase name="v5ToV6AddsTheConflictLog" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.109"/>
+  <testcase name="everyReleasedVersionMigratesToTheLatest" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="1.436"/>
+  <testcase name="v9ToV10GivesEveryWallPhotoItsRoom" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.154"/>
+  <testcase name="v13ToV14AddsMaterialReceiptKey" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.138"/>
+  <testcase name="v10ToV11AddsANullPhotoAuthor" classname="com.kurtz.homerecord.core.data.HomeRecordMigrationTest" time="0.149"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

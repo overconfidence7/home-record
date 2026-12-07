@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="71.394" timestamp="2026-12-07T00:43:22">
+    <testcase id="F04c-today-clock-in" name="F04c-today-clock-in" classname="F04c-today-clock-in" file="/home/runner/work/home-record/home-record/qa/flows/field-log/F04c-today-clock-in.yaml" time="71.366" timestamp="2026-12-07T00:43:22" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

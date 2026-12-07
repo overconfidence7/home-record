@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.coreui.account.DeleteAccountViewModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:27.434Z" hostname="runnervm5g69j" time="0.206">
+  <properties/>
+  <testcase name="offlineAndServerFailuresAreTold" classname="com.kurtz.homerecord.coreui.account.DeleteAccountViewModelTest" time="0.185"/>
+  <testcase name="theOpenDialogAndTheDeletedNoteSurviveProcessDeath" classname="com.kurtz.homerecord.coreui.account.DeleteAccountViewModelTest" time="0.007"/>
+  <testcase name="confirmDeletesOnceEvenWhenTappedTwice" classname="com.kurtz.homerecord.coreui.account.DeleteAccountViewModelTest" time="0.008"/>
+  <testcase name="deleteAsksAndDismissDeletesNothing" classname="com.kurtz.homerecord.coreui.account.DeleteAccountViewModelTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

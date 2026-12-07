@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.data.RoomMappersTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:29:57.106Z" hostname="runnervm5g69j" time="0.004">
+  <properties/>
+  <testcase name="emptyOutlineIsUnplaced" classname="com.kurtz.homerecord.core.data.RoomMappersTest" time="0.003"/>
+  <testcase name="listKeepsOrder" classname="com.kurtz.homerecord.core.data.RoomMappersTest" time="0.0"/>
+  <testcase name="roomCarriesFields" classname="com.kurtz.homerecord.core.data.RoomMappersTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

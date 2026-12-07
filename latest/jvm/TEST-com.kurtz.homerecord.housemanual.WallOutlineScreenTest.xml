@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.WallOutlineScreenTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:02.850Z" hostname="runnervm5g69j" time="0.45">
+  <properties/>
+  <testcase name="crossedCornersExplainThemselves" classname="com.kurtz.homerecord.housemanual.WallOutlineScreenTest" time="0.054"/>
+  <testcase name="draggingAHandleSendsItsMovesAndTheLoupeShowsWhileDragging" classname="com.kurtz.homerecord.housemanual.WallOutlineScreenTest" time="0.043"/>
+  <testcase name="anUnreadablePhotoOffersBack" classname="com.kurtz.homerecord.housemanual.WallOutlineScreenTest" time="0.04"/>
+  <testcase name="savingWaitsAndAnErrorSaysWhatToDo" classname="com.kurtz.homerecord.housemanual.WallOutlineScreenTest" time="0.041"/>
+  <testcase name="showsFourHandlesTheWallsShapeAndUse" classname="com.kurtz.homerecord.housemanual.WallOutlineScreenTest" time="0.062"/>
+  <testcase name="photographOpensTheCameraOrGallerySheet" classname="com.kurtz.homerecord.housemanual.WallOutlineScreenTest" time="0.206"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.clock.ClockTargetsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:57.324Z" hostname="runnervm5g69j" time="0.788">
+  <properties/>
+  <testcase name="breakButtonsAre64" classname="com.kurtz.homerecord.fieldlog.clock.ClockTargetsTest" time="0.111"/>
+  <testcase name="explainDialogButtonsAre56" classname="com.kurtz.homerecord.fieldlog.clock.ClockTargetsTest" time="0.129"/>
+  <testcase name="clockInIs64" classname="com.kurtz.homerecord.fieldlog.clock.ClockTargetsTest" time="0.096"/>
+  <testcase name="farReasonSaveIs56" classname="com.kurtz.homerecord.fieldlog.clock.ClockTargetsTest" time="0.19"/>
+  <testcase name="gpsSettingsIs56" classname="com.kurtz.homerecord.fieldlog.clock.ClockTargetsTest" time="0.133"/>
+  <testcase name="workingButtonsAre64" classname="com.kurtz.homerecord.fieldlog.clock.ClockTargetsTest" time="0.073"/>
+  <testcase name="todayClockActionIs64" classname="com.kurtz.homerecord.fieldlog.clock.ClockTargetsTest" time="0.05"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

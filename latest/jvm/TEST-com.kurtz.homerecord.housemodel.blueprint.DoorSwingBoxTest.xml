@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemodel.blueprint.DoorSwingBoxTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:41.783Z" hostname="runnervm5g69j" time="0.004">
+  <properties/>
+  <testcase name="nameMovesOffTheDoorSwing" classname="com.kurtz.homerecord.housemodel.blueprint.DoorSwingBoxTest" time="0.002"/>
+  <testcase name="boxFollowsScaleAndOrigin" classname="com.kurtz.homerecord.housemodel.blueprint.DoorSwingBoxTest" time="0.0"/>
+  <testcase name="doorOnTheLeftWallSwingsIntoTheRoom" classname="com.kurtz.homerecord.housemodel.blueprint.DoorSwingBoxTest" time="0.0"/>
+  <testcase name="windowsLeaveNoSwing" classname="com.kurtz.homerecord.housemodel.blueprint.DoorSwingBoxTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

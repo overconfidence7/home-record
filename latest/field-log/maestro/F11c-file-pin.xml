@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="47.702" timestamp="2026-12-07T01:14:05">
+    <testcase id="F11c-file-pin" name="F11c-file-pin" classname="F11c-file-pin" file="/home/runner/work/home-record/home-record/qa/flows/field-log/F11c-file-pin.yaml" time="47.687" timestamp="2026-12-07T01:14:05" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.sync.SyncEngineTest" tests="37" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:30:07.450Z" hostname="runnervm5g69j" time="2.472">
+  <properties/>
+  <testcase name="pushedChangeAppearsOnTheOtherDevice" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.047"/>
+  <testcase name="expiredCompanyKeepsTheQueueAndStillPulls" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.049"/>
+  <testcase name="largeOutboxIsSplitIntoPushesThatFitTheBodyLimit" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.495"/>
+  <testcase name="secondTenantOnTheSamePhonePullsItsRowsFromTheStart" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.1"/>
+  <testcase name="photoPathStaysOnThePhoneAndTheR2KeySyncs" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.071"/>
+  <testcase name="punchEditLogIsTheOnlyUnionedList" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.026"/>
+  <testcase name="aRefusedChangeIsLoggedAndClearEmptiesTheLog" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.107"/>
+  <testcase name="forgottenTenantPullsFromTheStartAndPushesWholeRows" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.081"/>
+  <testcase name="localColumnRule" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.015"/>
+  <testcase name="pendingRowTakesServerValueForFieldsThisDeviceDidNotChange" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.011"/>
+  <testcase name="pulledBackRowsArePrunedRefusedAndUnsentRowsStay" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.089"/>
+  <testcase name="anOlderEditThatLosesIsLoggedWithTheRecordName" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.054"/>
+  <testcase name="oversizedChangeIsSetAsideWithoutBlockingTheRest" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.055"/>
+  <testcase name="unsentLocalEditNewerThanServerSurvivesAPull" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.068"/>
+  <testcase name="aSwipeDoneWhileTheUndoIsInFlightStaysDone" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.053"/>
+  <testcase name="outboxIdsAreNotReusedAfterPruning" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.07"/>
+  <testcase name="anExceptionDuringSyncEndsAsFailedNotStuckSyncing" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.059"/>
+  <testcase name="pulledLocalColumnsFromAnOlderBuildAreIgnored" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.032"/>
+  <testcase name="endedTenantsEmitsTheTenantLeft" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.025"/>
+  <testcase name="pullWhileAnEditIsPendingKeepsOnlyTheEditedField" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.089"/>
+  <testcase name="mergeKeepsOnlyFieldsChangedHere" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.012"/>
+  <testcase name="refusedOpIsSetAsideAndLaterChangesStillSync" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.057"/>
+  <testcase name="jobFileOfflineAndPathAreKeptWhenTheOtherPhoneEdits" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.066"/>
+  <testcase name="pulledRowWithoutALocalColumnKeepsTheLocalValue" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.014"/>
+  <testcase name="refusedChangesAreListedOncePerRecordAndClear" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.041"/>
+  <testcase name="editsToDifferentFieldsOnTwoDevicesBothSurvive" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.069"/>
+  <testcase name="undoWhileTheTickIsInFlightStaysUndone" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.133"/>
+  <testcase name="theConflictLogAndClearAreScopedToOneCompany" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.062"/>
+  <testcase name="pullKeepsALocalEditNewerThanTheServerValue" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.015"/>
+  <testcase name="confirmedChangesNoLongerWidenThePayload" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.04"/>
+  <testcase name="softDeletePropagates" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.067"/>
+  <testcase name="offlineChangesWaitThenSyncOnceWithoutDuplicates" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.072"/>
+  <testcase name="unknownColumnsAndUnstorableRowsDoNotBlockThePull" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.052"/>
+  <testcase name="movedRoomKeepsOnlyItsNewCornersOnTheOtherDevice" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.07"/>
+  <testcase name="sameFieldEditedOnTwoDevicesLatestWriteWins" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.051"/>
+  <testcase name="removedPhaseDoesNotComeBackOnPull" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.012"/>
+  <testcase name="redactedTaskStubMovesAKnownTaskAwayAndNeverInsertsOne" classname="com.kurtz.homerecord.core.sync.SyncEngineTest" time="0.025"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

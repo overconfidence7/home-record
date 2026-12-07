@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.fieldlog.reports.ListRowsLayoutTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:27.850Z" hostname="runnervm5g69j" time="0.33">
+  <properties/>
+  <testcase name="emptyTimesheetWeekHasHeadline" classname="com.kurtz.homerecord.fieldlog.reports.ListRowsLayoutTest" time="0.074"/>
+  <testcase name="reportsRowsShowNameAndHoursAndExportsAreEnabled" classname="com.kurtz.homerecord.fieldlog.reports.ListRowsLayoutTest" time="0.058"/>
+  <testcase name="todayJobsAndOnSiteAreRowsAndAJobRowOpensTheJob" classname="com.kurtz.homerecord.fieldlog.reports.ListRowsLayoutTest" time="0.069"/>
+  <testcase name="emptyReportsRangeHasHeadlineAndDisablesExports" classname="com.kurtz.homerecord.fieldlog.reports.ListRowsLayoutTest" time="0.05"/>
+  <testcase name="reportsTimeWithNoJobUsesTheStringResource" classname="com.kurtz.homerecord.fieldlog.reports.ListRowsLayoutTest" time="0.067"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

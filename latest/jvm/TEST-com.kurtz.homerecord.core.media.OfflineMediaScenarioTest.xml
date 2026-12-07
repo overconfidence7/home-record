@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.core.media.OfflineMediaScenarioTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:30:02.533Z" hostname="runnervm5g69j" time="0.37">
+  <properties/>
+  <testcase name="dyingBetweenThePutAndTheKeyReplaysOnlyTheKey" classname="com.kurtz.homerecord.core.media.OfflineMediaScenarioTest" time="0.111"/>
+  <testcase name="photosTakenOfflineUploadOnceEachAfterARestart" classname="com.kurtz.homerecord.core.media.OfflineMediaScenarioTest" time="0.118"/>
+  <testcase name="aRowWhosePutFinishedShowsAsUploadedBeforeItsKeyIsRecorded" classname="com.kurtz.homerecord.core.media.OfflineMediaScenarioTest" time="0.136"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

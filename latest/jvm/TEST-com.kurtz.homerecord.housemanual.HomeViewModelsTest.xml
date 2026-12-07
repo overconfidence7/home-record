@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kurtz.homerecord.housemanual.HomeViewModelsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:31:39.993Z" hostname="runnervm5g69j" time="0.369">
+  <properties/>
+  <testcase name="drawPlanCreatesHomeWithTemplateFloors" classname="com.kurtz.homerecord.housemanual.HomeViewModelsTest" time="0.152"/>
+  <testcase name="drawPlanWithoutNameOrTypeShowsErrorsAndCreatesNothing" classname="com.kurtz.homerecord.housemanual.HomeViewModelsTest" time="0.05"/>
+  <testcase name="skipKeepsTheTypesFloors" classname="com.kurtz.homerecord.housemanual.HomeViewModelsTest" time="0.055"/>
+  <testcase name="floorsViewModelAddsMovesEditsAndDeletes" classname="com.kurtz.homerecord.housemanual.HomeViewModelsTest" time="0.08"/>
+  <testcase name="answersSurviveProcessDeathThroughSavedState" classname="com.kurtz.homerecord.housemanual.HomeViewModelsTest" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
